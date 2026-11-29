@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuiz Percubaan STPM Bahasa Melayu (910/1)</title>
+  <style>
+    :root { --primary: #1d4ed8; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #475569; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); max-width: 820px; margin: 0 auto; padding: 24px 16px; line-height: 1.55; }
+    .header { background: var(--card); padding: 24px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px; }
+    h1 { margin: 0 0 6px; font-size: 1.45rem; color: var(--primary); }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    @media (max-width: 600px) { .controls { grid-template-columns: 1fr; } }
+    input, select, textarea { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.98rem; width: 100%; box-sizing: border-box; font-family: inherit; }
+    textarea { min-height: 85px; resize: vertical; margin-top: 8px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+    .tab-btn { flex: 1; padding: 12px; border: 1.5px solid #cbd5e1; background: var(--card); color: var(--text); border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .card { background: var(--card); padding: 20px 24px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); margin-bottom: 16px; }
+    .q-title { font-weight: 600; margin-bottom: 12px; white-space: pre-line; }
+    .opt-btn { display: block; width: 100%; text-align: left; padding: 10px 14px; margin: 8px 0; border: 1.5px solid #e2e8f0; border-radius: 8px; background: #fff; cursor: pointer; font-size: 0.95rem; transition: 0.15s; }
+    .opt-btn:hover:not(:disabled) { background: #f8fafc; border-color: #94a3b8; }
+    .opt-btn.selected { border-color: var(--primary); background: #eff6ff; font-weight: 600; }
+    .opt-btn.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; font-weight: 600; }
+    .opt-btn.wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+    .action-btn { background: var(--primary); color: #fff; border: none; padding: 13px 18px; width: 100%; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 10px; }
+    .action-btn:hover { background: #1e40af; }
+    .skema-btn { background: #0f766e; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-top: 10px; }
+    .skema-btn:hover { background: #115e59; }
+    .skema-box { display: none; margin-top: 12px; padding: 14px; background: #f0fdfa; border-left: 4px solid #0d9488; border-radius: 6px; white-space: pre-line; font-size: 0.93rem; color: #134e4a; }
+    .passage-box { background: #fffbeb; border: 1px solid #fde68a; padding: 18px 20px; border-radius: 12px; margin-bottom: 18px; white-space: pre-line; font-size: 0.95rem; }
+    #result-box { display: none; background: #1e293b; color: #fff; padding: 24px; border-radius: 12px; text-align: center; margin-top: 24px; }
+    #result-box h2 { margin: 0 0 8px; font-size: 1.6rem; }
+    .section-heading { font-size: 1.15rem; font-weight: 700; margin: 24px 0 12px; color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Latihan Percubaan STPM Bahasa Melayu 910/1</h1>
+    <p style="margin:0; color:var(--muted);">Pilih set kertas percubaan dan bahagian (Bahagian A objektif atau Bahagian B &amp; C latihan kendiri).</p>
+    <div class="controls">
+      <input type="text" id="student-name" placeholder="Nama Penuh Pelajar" />
+      <select id="set-selector" onchange="renderCurrentView()">
+        <option value="set1">Set 1: SMK Tinggi Bukit Mertajam</option>
+        <option value="set2">Set 2: SMK Three Rivers, Mukah</option>
+        <option value="set3">Set 3: SMK Balai Ringin</option>
+        <option value="set4">Set 4: Percubaan Negeri Sarawak 2026</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-a" onclick="switchTab('a')">Bahagian A (30 Objektif)</button>
+    <button class="tab-btn" id="tab-bc" onclick="switchTab('bc')">Bahagian B &amp; C (Latihan Kendiri)</button>
+  </div>
+
+  <div id="view-a">
+    <div id="quiz-container"></div>
+    <button class="action-btn" id="submit-btn" onclick="submitQuiz()">Hantar Jawapan Bahagian A</button>
+    <div id="result-box">
+      <h2 id="score-text"></h2>
+      <p id="student-summary"></p>
+      <button onclick="renderPartA()" style="margin-top:12px; padding:10px 20px; border-radius:8px; border:none; cursor:pointer; font-weight:600;">Ulang Semula Bahagian A</button>
+    </div>
+  </div>
+
+  <div id="view-bc" style="display:none;">
+    <div id="bc-container"></div>
+  </div>
+
+  <script>
+    const allSets = {
+      set1: {
+        partA: [
+          { q: "1. Apakah yang dikaji dalam bidang fonetik?", opts: ["A. Sistem ejaan bagi sesuatu bahasa.", "B. Fungsi bunyi dalam sesuatu bahasa.", "C. Makna perkataan dalam sesuatu bahasa.", "D. Penghasilan bunyi-bunyi bahasa oleh organ pertuturan manusia."], ans: 3 },
+          { q: "2. Yang manakah alat pertuturan aktif?", opts: ["A. Lidah, bibir bawah.", "B. Lidah, lelangit lembut.", "C. Bibir bawah, pita suara.", "D. Lelangit lembut, bibir bawah."], ans: 0 },
+          { q: "3. Perkataan yang manakah bermula dengan bunyi konsonan letupan dua bibir tak bersuara dan berakhir dengan bunyi konsonan sengauan dua bibir bersuara?", opts: ["A. Pitam", "B. Pohon", "C. Badam", "D. Binatang"], ans: 0 },
+          { q: "4. Apakah yang menentukan penghasilan bunyi vokal?\nI. Bahagian lidah dan ketinggian lidah\nII. Keadaan bibir sama ada hampar atau bundar\nIII. Keadaan pita suara sama ada bergetar atau tidak\nIV. Keadaan rongga hidung sama ada terbuka atau tertutup", opts: ["A. I dan II", "B. I dan III", "C. II dan IV", "D. III dan IV"], ans: 0 },
+          { q: "5. Kumpulan perkataan yang manakah yang mengandungi bunyi diftong?", opts: ["A. Amboi, pantau, santai", "B. Konvoi, santau, naik", "C. Jauh, laut, langkau", "D. Saat, gulai, aurat"], ans: 0 },
+          { q: "6. Kumpulan perkataan yang manakah yang mengandungi digraf?", opts: ["A. Bunyi, ungu, bank", "B. Syak, langit, konkrit", "C. Ghaib, nganga, khabar", "D. Kompleks, khemah, syabas"], ans: 2 },
+          { q: "7. Pasangan perkataan yang manakah yang kedua-duanya mengandungi vokal depan separuh sempit?", opts: ["A. Novel, kadet", "B. Stesen, belon", "C. Akademik, opera", "D. Generasi, strategi"], ans: 1 },
+          { q: "8. 'Bahagian di dalam rongga mulut tempat artikulasi bersentuhan atau hampir bersentuhan untuk menghasilkan bunyi bahasa.'\nPernyataan di atas berkaitan dengan", opts: ["A. pita suara", "B. aliran udara", "C. alat artikulasi", "D. titik atau daerah artikulasi"], ans: 3 },
+          { q: "9. Apakah kedudukan bibir yang tepat ketika menghasilkan bunyi [m]?", opts: ["A. digerakkan", "B. bibir menjadi bundar", "C. udara disekat di bibir", "D. bibir menjadi hampar"], ans: 2 },
+          { q: "10. Antara pernyataan berikut, yang manakah benar tentang aspek artikulasi bunyi vokal?", opts: ["A. udara disekat di bibir bagi membentuk bunyi vokal bundar", "B. pita suara digetarkan untuk menghasilkan getaran bunyi asas", "C. lelangit lembut dinaikkan untuk menyekat laluan udara ke rongga hidung", "D. bibir sama ada dihamparkan atau dibundarkan, bergantung pada vokal"], ans: 3 },
+          { q: "11. Pernyataan yang manakah yang benar tentang vokal rangkap?\nI. membentuk suku kata\nII. berlaku geluncuran pada vokal kedua\nIII. vokal kedua berubah menjadi konsonan\nIV. kedua-dua vokal mempunyai puncak kelantangan", opts: ["A. I dan III", "B. I dan IV", "C. II dan III", "D. II dan IV"], ans: 1 },
+          { q: "12. Pasangan perkataan yang berikut mengandungi vokal rangkap kecuali", opts: ["A. bau, saing", "B. daun, kain", "C. laut, sungai", "D. kaum, main"], ans: 2 },
+          { q: "13. Perkataan yang manakah yang mengandungi digraf?", opts: ["A. ghaib, nganga", "B. stesen, nyamuk", "C. ghairah, aiskrim", "D. strawberi, ghazal"], ans: 0 },
+          { q: "14. Persamaan bagi bunyi konsonan [k], [g], dan [ŋ] ialah ketiga-tiganya dihasilkan dengan", opts: ["A. pita suara bergetar", "B. keadaan rongga hidung tertutup", "C. cara udara dilepaskan serta-merta", "D. sekatan dibuat pada titik artikulasi yang sama"], ans: 3 },
+          { q: "15. • Depan lidah ditentukan pada daerah lelangit keras dan lelangit lembut dinaikkan rapat ke belakang rongga tekak.\n• Udara dari paru-paru melalui rongga mulut dan dibiarkan tersekat pada pertemuan di antara depan lidah dengan lelangit keras. Sekatan itu dilepaskan secara perlahan-lahan sambil menggetarkan pita suara.\nKonsonan yang terhasil terdapat pada perkataan", opts: ["A. sah", "B. jam", "C. lulus", "D. kasih"], ans: 1 },
+          { q: "16. Yang manakah yang benar tentang fonem?", opts: ["A. Unit bahasa yang mempunyai makna", "B. Unit bahasa yang boleh berdiri sendiri", "C. Unit bahasa yang membezakan makna", "D. Unit bahasa yang tidak mempunyai makna"], ans: 2 },
+          { q: "17. Perkataan yang manakah yang semua suku katanya ialah suku kata tertutup?", opts: ["A. Universiti", "B. Konduktor", "C. Intelektual", "D. Cendekiawan"], ans: 1 },
+          { q: "18. Perkataan yang manakah yang mengandungi konsonan pinjaman?", opts: ["A. Maghrib", "B. Politik", "C. Perabot", "D. Budaya"], ans: 0 },
+          { q: "19. Pernyataan yang manakah yang benar tentang sebutan baku?\nI. Intonasi suara hendaklah berdasarkan ragam ayat\nII. Setiap perkataan hendaklah dieja mengikut sebutan\nIII. Setiap huruf hendaklah dilafazkan mengikut bunyinya\nIV. Sebutan kata hendaklah berdasarkan penyukuan suku kata", opts: ["A. I dan II", "B. I dan IV", "C. II dan III", "D. III dan IV"], ans: 3 },
+          { q: "20. Perkataan yang manakah yang kata dasarnya mempunyai pola suku kata KVK + KVK?\nI. Penjajahan\nII. Perkahwinan\nIII. Pembahagian\nIV. Perbandaran", opts: ["A. I dan II", "B. I dan IV", "C. II dan III", "D. II dan IV"], ans: 3 },
+          { q: "21. Antara berikut yang manakah merupakan perkataan yang terdiri daripada tiga suku kata terbuka dan dua suku kata tertutup?", opts: ["A. bendahara", "B. kapitalis", "C. kosmopolitan", "D. singgahsana"], ans: 2 },
+          { q: "22. Perkataan yang manakah yang mengalami proses pengguguran?", opts: ["A. bercakap", "B. bersilat", "C. menukar", "D. membaca"], ans: 2 },
+          { q: "23. Perkataan yang manakah yang mengalami penyisipan glotis ketika membunyikannya?\nI. soalan\nII. lautan\nIII. muatan\nIV. keadaan", opts: ["A. I dan III", "B. I dan IV", "C. II dan III", "D. II dan IV"], ans: 1 },
+          { q: "25. Perkataan yang manakah yang mengalami proses penyisipan schwa?", opts: ["A. mengelap", "B. mengetam", "C. mengetuai", "D. mengetahui"], ans: 0 },
+          { q: "26. Perkataan yang manakah yang ejaannya menepati pola keselarasan vokal bahasa Melayu?\nI. bukit\nII. calon\nIII. pamer\nIV. babak", opts: ["A. I dan II", "B. I dan IV", "C. II dan III", "D. III dan IV"], ans: 1 },
+          { q: "27. Perkataan yang manakah yang mengandungi suku kata pinjaman KKVK?", opts: ["A. Blok", "B. Bank", "C. Teks", "D. Golf"], ans: 0 },
+          { q: "28. Perkataan yang manakah dieja dengan betul?", opts: ["A. Di-Pertua", "B. Se-Malaysia", "C. Pro-Kerajaan", "D. Auto-Dinamik"], ans: 0 },
+          { q: "29. Kata majmuk yang berikut dieja dengan betul kecuali\nI. setiausaha\nII. tanda tangan\nIII. lebuhraya\nIV. suruhanjaya", opts: ["A. I dan III", "B. I dan IV", "C. II dan III", "D. II dan IV"], ans: 2 },
+          { q: "30. Pernyataan yang manakah yang benar tentang pola keselarasan vokal bahasa Melayu?\nI. Suku kata sebelum praakhir tidak diambil kira\nII. Suku kata akhir boleh dihadiri oleh semua vokal\nIII. Suku kata akhir hendaklah berakhir dengan konsonan\nIV. Suku kata praakhir boleh terdiri daripada suku kata tertutup", opts: ["A. I dan II", "B. I dan III", "C. II dan IV", "D. III dan IV"], ans: 1 }
+        ],
+        passage: "Petikan Bahagian C (Lagu 'Hijau' Zainal Abidin & Pemuliharaan Alam Sekitar):\nJika kita mendengar lagu 'Hijau' dendangan Zainal Abidin yang pernah hangat suatu ketika dahulu, pasti kita sedar bahawa mesej yang ingin diutarakan adalah tentang betapa eratnya hubungan alam sekitar dengan manusia. Bait-bait awal dalam lagu tersebut, iaitu bumi yang tiada rimba, seumpama hamba, dia dicemar manusia, yang jahil ketawa, memberikan isyarat yang jelas kepada kita sebagai manusia atau makhluk yang mempunyai akal untuk berfikir dan bertindak sewarasnya untuk menjaga warisan alam sekitar. Selagi kita terus mengamalkan sikap negatif dan acuh tak acuh dalam memelihara alam sekitar yang bersih, indah, dan tidak tercemar, maka kita sendiri akan menerima padahnya. Sebagai buktinya, kenaikan suhu global dapat menjejaskan kesihatan kita. Banjir kilat pula dapat memusnahkan harta benda kita.\n\nKebanyakan pihak yakin bahawa satu daripada cara terbaik untuk memulihara alam sekitar adalah dengan melalui pendidikan awal kepada golongan kanak-kanak. Hal ini dikatakan demikian kerana kanak-kanak lebih mudah menerima pelajaran berbanding dengan orang dewasa. Pada usia muda, sel-sel otak kanak-kanak lebih cepat berhubung antara satu dengan yang lain, sekali gus meningkatkan keupayaan mereka untuk menyerap maklumat baharu. Selain itu, daya ingatan kanak-kanak masih kuat. Kanak-kanak mempunyai sifat ingin tahu yang tinggi juga. Seperkara lagi, kanak-kanak kurang mengalami tekanan hidup berbanding dengan orang dewasa yang perlu memikirkan soal kerja, keluarga, dan kewangan. Banyak inisiatif yang dapat diambil oleh ibu bapa untuk memberikan kesedaran tentang peri pentingnya penjagaan alam sekitar kepada anak-anak. Antara inisiatif tersebut termasuklah ibu bapa perlu menjadi suri teladan kepada anak-anak. Contohnya, ibu bapa tidak sepatutnya membuang sampah di merata-rata tempat. Ibu bapa perlu ingat bahawa setiap perbuatan mereka akan menjadi ikutan anak-anak, bak kata pepatah, bagaimana acuan begitulah kuihnya, bagaimana contoh begitulah gubahannya. Ibu bapa boleh membeli bahan bacaan yang berkaitan dengan alam sekitar untuk anak-anak juga. Selain itu, ibu bapa boleh membawa anak-anak menyertai aktiviti gotong-royong membersihkan kawasan kediaman. Langkah ini penting supaya mereka mempunyai rasa tanggungjawab untuk sama-sama menjaga kebersihan alam sekitar. Alternatif lain yang dapat diusahakan ialah ibu bapa boleh mengajak anak-anak melayari laman sesawang seperti www.kitarsemula.com yang sarat dengan maklumat, panduan, dan petua penjagaan alam sekitar. Melalui maklumat seperti ini, secara umumnya anak-anak akan dapat menghayati konsep 3R, iaitu reduce (pengurangan), reuse (penggunaan semula) dan recycle (kitar semula). Ibu bapa perlu memberitahu anak-anak tentang fakta-fakta menarik berkaitan dengan alam sekitar juga. Sebagai contohnya, dua tin minuman yang dikitar semula dapat menjimatkan tenaga untuk menghidupkan televisyen selama enam jam.",
+        partBC: [
+          { q: "31. (a) Bezakan konsep fon dengan huruf. [2m]\n(b) Jelaskan konsep alat pertuturan aktif. [1m]", skema: "(a) Fon ialah unit bahasa bagi fonetik manakala huruf ialah lambang kepada fon.\n(b) Alat pertuturan yang boleh digerakkan." },
+          { q: "32. (a) Berikan dua contoh perkataan mengandungi digraf (pilih 2 daripada: nganga, syarikat, khabar, ghaib, nyamuk). [2m]\n(b) Bezakan konsonan rangkap dan digraf. [2m]", skema: "(a) Contoh: nganga, syarikat (atau khabar, ghaib, nyamuk).\n(b) Konsonan rangkap: gabungan dua konsonan yang hadir secara berturutan dalam satu suku kata.\nDigraf: dua konsonan yang hadir secara berturutan yang menghasilkan satu bunyi yang membentuk satu fonem." },
+          { q: "33. (a) Namakan P (haiwan) dan Q (kail). [2m]\n(b) Jelaskan perbezaan diftong dan vokal rangkap. [2m]", skema: "(a) P: Diftong | Q: Vokal Rangkap.\n(b) Diftong ialah rentetan dua bunyi vokal yang mempunyai satu puncak kelantangan manakala vokal rangkap pula mempunyai dua puncak kelantangan." },
+          { q: "34. Transkripsikan perkataan 'payung' dengan IPA. [1m]", skema: "[pa.juŋ]" },
+          { q: "35. Transkripsikan frasa 'Kerbau menguak kuat' dengan IPA. [3m]", skema: "[kər.baw mə.ŋu.waʔ ku.wat]" },
+          { q: "36. (a) Definisi pasangan minimal. [1m]\n(b) Berikan dua contoh pasangan minimal. [2m]", skema: "(a) Sepasang perkataan yang mempunyai perbezaan hanya pada satu fonem yang mampu membezakan makna perkataan.\n(b) Contoh (pilih 2): Bagi - baki; Parang - barang; Karam - garam." },
+          { q: "37. (a) Proses fonologi pada penyisipan geluncuran. [1m]\n(b) Syarat lingkungan bagi proses tersebut. [1m]", skema: "(a) Penyisipan geluncuran.\n(b) Bermula dengan vokal tinggi/sempit (contoh: vokal belakang tinggi/sempit dengan vokal hadapan tinggi/sempit atau rendah/luas)." },
+          { q: "38. Tulis struktur suku kata bagi: (a) Penyongsangan (b) Masyghul (c) Bankuet (d) Perkhabaran (e) Pendaulatan. [5m]", skema: "(a) KV+KVK+KV+KVK\n(b) KVK+KVK\n(c) KVK+KV+KVK\n(d) KVK+KV+KV+KVK\n(e) KVK+KVV+KV+KVK" },
+          { q: "39. (a) Tulis semula dengan tanda baca betul: Kata Dr. Ali, ubat ini memang ada kesan sampingannya tetapi manfaatnya lebih banyak. [2m]\n(b) Dua contoh perkataan bermula dengan e pepet yang menepati keselarasan vokal. [2m]", skema: "(a) Kata Dr. Ali, \"Ubat ini memang ada kesan sampingannya tetapi manfaatnya lebih banyak.\"\n(b) kesan, lebih." },
+          { q: "40. (Bahagian C) Jelaskan maksud frasa '...mesej yang ingin diutarakan'. [2m]", skema: "Pengajaran yang dikemukakan / harapan yang sangat tinggi atau besar terhadap sesuatu." },
+          { q: "41. (Bahagian C) Jelaskan dua kesan sikap acuh tak acuh memelihara alam sekitar. [4m]", skema: "(a) Kenaikan suhu global dapat menjejaskan kesihatan manusia.\n(b) Banjir kilat dapat memusnahkan harta benda." },
+          { q: "42. (Bahagian C) Nyatakan empat sebab kanak-kanak lebih mudah menerima pelajaran berbanding orang dewasa. [4m]", skema: "1. Pada usia muda sel-sel otak kanak-kanak lebih cepat berhubung antara satu dengan yang lain.\n2. Daya ingatan kanak-kanak masih kuat.\n3. Kanak-kanak mempunyai sifat ingin tahu.\n4. Kanak-kanak kurang mengalami tekanan hidup berbanding orang dewasa." },
+          { q: "43. (Bahagian C) Nyatakan lima inisiatif ibu bapa memberikan kesedaran penjagaan alam sekitar. [5m]", skema: "1. Menjadi suri teladan kepada anak-anak.\n2. Membeli bahan bacaan berkaitan alam sekitar.\n3. Membawa anak-anak menyertai aktiviti gotong-royong membersihkan kawasan kediaman.\n4. Mengajak anak-anak melayari laman sesawang seperti www.kitarsemula.com.\n5. Memberitahu anak-anak tentang fakta-fakta menarik berkaitan alam sekitar." },
+          { q: "44. (Bahagian C - Ulasan <= 200 patah perkataan) Kebaikan program kitar semula. [25m]", skema: "Isi utama (IU) + Huraian (HI) + Contoh (CT) + Kesan/Harapan (HC):\n- S1: Membendung masalah alam sekitar (kertas, kaca, plastik tidak dibuang sesuka hati).\n- S2: Menjana pendapatan (besi, kertas, kaca, plastik dijual kepada pusat kitar semula).\n- S3: Memupuk nilai murni (berjimat cermat, bertanggungjawab, mencintai alam sekitar).\n- S4: Menjimatkan sumber alam yang semakin berkurangan.\n- S5: Mendidik masyarakat tentang kelestarian alam sekitar.\n- S6: Menjana peluang pekerjaan." }
+        ]
+      },
+      set2: {
+        partA: [
+          { q: "1. Bidang fonetik ialah bidang yang mengkaji", opts: ["A. Proses pembentukan sesuatu kata", "B. Bunyi yang terhasil oleh alat pertuturan", "C. Bunyi yang terhasil daripada ujaran manusia", "D. Makna ujaran dalam konteks budaya sesuatu bahasa"], ans: 1 },
+          { q: "2. Berikut merupakan alat pertuturan aktif kecuali\nI. Gusi\nII. Gigi\nIII. Bibir\nIV. Lelangit lembut", opts: ["A. I dan II", "B. I dan IV", "C. II dan III", "D. III dan IV"], ans: 0 },
+          { q: "3. Jenis-jenis vokal ditentukan berdasarkan kriteria berikut kecuali\nI. tinggi atau rendah kedudukan lidah\nII. kedudukan bibir, sama ada bundar atau hampar\nIII. keadaan pita suara, sama ada bergetar atau tidak bergetar\nIV. keadaan lelangit lembut sama ada dinaikkan atau diturunkan", opts: ["A. I dan II", "B. I dan III", "C. II dan IV", "D. III dan IV"], ans: 3 },
+          { q: "4. Perkataan yang manakah yang mengandungi semua vokal separuh sempit?", opts: ["A. lekas", "B. serak", "C. bersih", "D. conteng"], ans: 1 },
+          { q: "5. Perkataan yang manakah yang mengandungi semua vokal separuh sempit?", opts: ["A. boleh", "B. simpul", "C. sumbat", "D. sembang"], ans: 0 },
+          { q: "6. • Lidah berada pada kedudukan separuh sempit\n• Udara keluar dari paru-paru melalui rongga mulut tanpa sekatan\n• Pita suara bergetar\nYang manakah perkataan yang kedua-dua suku katanya mengandungi bunyi vokal tersebut?", opts: ["A. teko", "B. kayu", "C. debu", "D. kotak"], ans: 0 },
+          { q: "7. Pasangan perkataan yang manakah yang kedua-duanya mengandungi konsonan geseran bersuara?", opts: ["A. asli, hanyut", "B. balik, santan", "C. ghaib, vokal", "D. maghrib, feri"], ans: 2 },
+          { q: "8. Perkataan yang manakah yang kesemuanya mengandungi konsonan bersuara?", opts: ["A. kucing", "B. burung", "C. musang", "D. tenggiling"], ans: 1 },
+          { q: "9. Perkataan yang manakah yang kesemuanya mengandungi konsonan letupan tidak bersuara?", opts: ["A. tebal", "B. petak", "C. bantu", "D. kubis"], ans: 1 },
+          { q: "10. • Kedua-dua bibir dirapatkan\n• Lelangit lembut dinaikkan\n• Udara keluar dari paru-paru melalui rongga mulut\n• Pita suara tidak bergetar\nPerkataan yang manakah terhasil daripada pernyataan di atas?", opts: ["A. pantau", "B. mentol", "C. tembok", "D. kencang"], ans: 0 },
+          { q: "11. Perkataan yang manakah yang mengandungi konsonan pinjaman?", opts: ["A. drama", "B. akhbar", "C. warkah", "D. kenyang"], ans: 1 },
+          { q: "12. Kumpulan perkataan yang manakah mengandungi bunyi diftong?", opts: ["A. baung, siulan, gulai", "B. lemau, lugai, kaitan", "C. taufan, sampai, kacau", "D. hairan, siuman, kiasan"], ans: 2 },
+          { q: "13. • Kedudukan lidah berada pada posisi vokal depan luas\n• digeluncurkan ke arah vokal depan sempit\n• Pita suara bergetar\nPernyataan di atas merujuk kepada perkataan", opts: ["A. mulai", "B. pantau", "C. permai", "D. sempoi"], ans: 2 },
+          { q: "14. Kata yang mengandungi vokal rangkap terdapat dalam ayat yang berikut, kecuali", opts: ["A. Makan dan minumnya semakin terabai setelah ditinggalkan isteri sejak 4 bulan yang lalu.", "B. Cerita itu tiada kaitan dengan individu yang hidup ataupun yang telah meninggal dunia.", "C. Umair bercita-cita ingin menjadi pemain bola profesional apabila dewasa nanti.", "D. Keindahan alam ini akan hilang jika kita tidak tahu menghargainya."], ans: 0 },
+          { q: "15. Ayat yang manakah mengandungi konsonan geseran bersuara yang betul?", opts: ["A. Selendang itu diperbuat daripada sutera.", "B. Dia selalu membeli makanan yang tidak berzat.", "C. Majikannya memberikan beberapa syarat yang mesti dipatuhi.", "D. Kakak berfikir dahulu sebelum bersetuju dengan cadangan ibu."], ans: 1 },
+          { q: "16. Struktur suku kata yang manakah menepati perkataan 'psikologi' mengikut ejaan dan sebutan baku?", opts: ["A. KV + KV + KV + KV", "B. KVK + KV + KV + KV", "C. KV + KVK + KVK + KV", "D. KVK + KV + KVK + KV"], ans: 0 },
+          { q: "17. Padanan jenis konsonan dengan contoh perkataan:\nI. Letupan gusi bersuara (S: datang)\nII. Letupan gusi tak bersuara (R: tali)\nIII. Letupan lelangit lembut bersuara (P: gabus)\nIV. Letupan lelangit lembut tak bersuara (Q: klik)", opts: ["A. I-P, II-R, III-S, IV-Q", "B. I-Q, II-S, III-P, IV-R", "C. I-S, II-R, III-P, IV-Q", "D. I-Q, II-P, III-S, IV-R"], ans: 2 },
+          { q: "18. Pernyataan yang manakah yang benar tentang diftong dalam bahasa Melayu?\nI. Diftong hanya boleh muncul pada awal suku kata.\nII. Diftong berlaku pada vokal belakang bundar sahaja.\nIII. Semua diftong terdiri daripada cantuman dua bunyi vokal.\nIV. Bunyi /ai/, /au/ dan /oi/ ialah diftong asli dalam bahasa Melayu.", opts: ["A. I dan II", "B. I dan III", "C. II dan IV", "D. III dan IV"], ans: 3 },
+          { q: "19. Yang manakah pernyataan yang benar tentang fonologi?", opts: ["A. Kajian tentang fungsi atau struktur bunyi bahasa itu", "B. Unit terkecil abstrak yang membezakan makna berdasarkan fungsi", "C. Mengkaji bunyi bahasa sesuatu bahasa dan fungsinya dalam sistem bahasa tersebut", "D. Bidang yang mengkaji penyebutan bunyi manusia, terutama bunyi yang digunakan dalam pertuturan"], ans: 2 },
+          { q: "20. Contoh pasangan perkataan yang paling sesuai digunakan untuk menerangkan konsep pasangan minimal ialah", opts: ["A. pagi, palu", "B. Cuai, keldai", "C. Cawan, kawan", "D. Kerbau, kerdas"], ans: 2 },
+          { q: "21. Perkataan yang manakah yang mengandungi tiga suku kata terbuka dan dua suku kata tertutup?", opts: ["A. persenjataan", "B. mendaratkan", "C. penstrukturan", "D. terkebelakang"], ans: 3 },
+          { q: "22. Yang manakah maklumat yang paling tepat tentang alofon?", opts: ["A. Anggota fonem", "B. Tingkat bunyi yang mampu membezakan makna", "C. Unit bahasa yang terkecil dan boleh dipenggal-penggalkan", "D. Dua kata yang mempunyai perbezaan hanya pada satu bunyi"], ans: 0 },
+          { q: "23. Perkataan yang akan mengalami penyisipan schwa apabila menerima imbuhan meN- ialah", opts: ["A. mop", "B. surut", "C. kongsi", "D. mantap"], ans: 0 },
+          { q: "23b. Pasangan perkataan yang manakah yang kedua-duanya menepati pola keselarasan vokal?\nI. gembleng, bangku\nII. sangkal, perabot\nIII. masuk, paling\nIV. berus, keras", opts: ["A. I dan II", "B. II dan III", "C. II dan IV", "D. III dan IV"], ans: 3 },
+          { q: "24. 'Huruf pertama perkataan yang bermula huruf p, t, k dan s akan digugurkan apabila didahului oleh imbuhan meN-.'\nApakah proses fonologi yang berkaitan dengan situasi di atas?", opts: ["A. Pengguguran", "B. Penyengauan", "C. Asimilasi nasal", "D. Penyisipan schwa"], ans: 0 },
+          { q: "25. Perkataan yang manakah yang susunan suku katanya mengandungi pola KKVK dan KVK?", opts: ["A. Praktis | Arkitek", "B. Struktur | Klasik", "C. Kritikal | Khutbah", "D. Kondominium | Atlet"], ans: 2 },
+          { q: "26. Yang manakah pernyataan yang benar tentang pola keselarasan vokal mengikut Sistem Ejaan Baharu Bahasa Melayu?\nI. terdapat 16 pola keselarasan vokal\nII. pola a-e taling adalah antara yang terkecuali\nIII. pola dibina berdasarkan suku kata pertama dan suku kata terbuka\nIV. dibina berdasarkan kesesuaian dua vokal yang membentuk dua suku kata pada kata dasar", opts: ["A. I dan II", "B. I dan III", "C. II dan III", "D. II dan IV"], ans: 0 },
+          { q: "27. Ayat yang manakah yang mengandungi perkataan yang dieja dengan salah?", opts: ["A. Puan Pengetua baru pulang dari Madinah.", "B. Menteri Besar Selangor melawat mangsa banjir.", "C. Perdana Menteri akan berada di Kelantan hari ini.", "D. Yang Dipertuan Agong akan berangkat mencemar duli."], ans: 3 },
+          { q: "28. Antara perkataan yang berikut, yang manakah tidak mematuhi pola keselarasan vokal bahasa Melayu?", opts: ["A. diesel", "B. halaman", "C. lembayung", "D. sumbangsih"], ans: 0 },
+          { q: "29. Pernyataan yang manakah tidak benar tentang fungsi tanda baca koma (,)?", opts: ["A. Hadir selepas penanda wacana", "B. Untuk menamatkan ayat penyata", "C. Hadir selepas kata seruan, contohnya 'Wah,'", "D. Memisahkan unsur kata atau frasa yang hadir secara berturutan"], ans: 2 },
+          { q: "30. Yang manakah ayat yang betul penggunaan tanda bacanya?", opts: ["A. Buku yang bertajuk \"Susur Galur Bahasa Melayu\" sungguh laris.", "B. Wah! begitu bijaksana penulis cerpen 'Suatu Subuh yang Bening'.", "C. Pelajar Tingkatan Enam Sains perlu berada di dalam kelas, hanya 12 orang dibenarkan berada di kantin.", "D. Semua pelajar SMK Anchi perlulah membawa makanan sendiri; semasa perkhemahan di Gua Niah."], ans: 0 }
+        ],
+        passage: "Petikan Bahagian C (Dewan Bahasa dan Pustaka & Pemerkasaan Bahasa Melayu):\nMeniti usia 65 tahun pada tahun ini, Dewan Bahasa dan Pustaka (DBP) membuka lembaran sejarah tanah air bagi menggerak dan memartabatkan bahasa Melayu sebagai bahasa kebangsaan, bahasa rasmi dan bahasa ilmu. Dengan namanya dahulu dikenali sebagai Balai Pustaka, DBP tidak pernah pudar semangatnya membajai pepohonan ilmu bahasa Melayu, yang kini makin sirna dibadai arus kebaratan. Fungsinya lebih unggul untuk mengukuhkan akar kebudayaan dan pembangunan tamadun bangsa Malaysia yang berilmu. Ketua Pengarah DBP, Datuk Abang Sallehuddin Abang Shokeran mengatakan bahawa institusi ini juga diamanahkan dengan tanggungjawab besar memelihara perlembagaan. Perkara 152 Perlembagaan negara dengan jelas menyatakan bahawa bahasa Melayu itu ialah bahasa kebangsaan dan juga bahasa rasmi negara.\n\nSelaras dengan amanah yang dipikul demi menjadikan bahasa Melayu sebagai bahasa ilmu, DBP telah mencipta berjuta-juta istilah. Sudah lebih sejuta istilah yang dibina dan pada masa yang sama, dari segi ejaan, DBP memperkukuh kedudukan bahasa Melayu dengan mencipta ejaan-ejaan baharu. Pada masa dahulu, DBP tiada satu sistem ejaan dan kemudian DBP bekerjasama dengan Indonesia pada tahun 1972, bagi mewujudkan satu sistem ejaan baru yang diguna pakai hingga sekarang. Sehubungan dengan itu, kini bahasa Melayu telah berjaya diperkasakan pada kedudukan yang sangat kukuh. Sebagai bahasa bagi negara bangsa kita yang juga bahasa ilmu yang telah melahirkan insan-insan Malaysia yang berjaya dalam pelbagai lapangan, bahasa Melayu kini berada dalam kedudukan yang sangat kukuh malah tiada beza dengan bahasa lain.\n\nKelemahan bahasa kita sekarang ini ialah kelemahan penuturnya, bukan kelemahan bahasa itu sendiri. Bahasa kita sudah lengkap malah berevolusi sesuai dengan arus moden apabila melahirkan istilah-istilah yang popular sesuai dengan generasi terkini, seperti swafoto bagi maksud selfie sebagai contohnya. Apabila kerajaan memutuskan untuk menjadikan bahasa Melayu sebagai bahasa pengantar dalam sistem pendidikan iaitu yang menggantikan bahasa Inggeris, perkara ini telah membawa kesan yang besar kepada negara. Sejak merdeka, apabila sekolah-sekolah menggunakan bahasa Melayu sebagai bahasa pengantar telah terbukti bahawa bahasa Melayu memainkan peranan sangat penting dalam menyampaikan ilmu dan memandaikan bangsa Malaysia.",
+        partBC: [
+          { q: "31. (a) Bezakan fon dengan huruf. [2m]\n(b) Bezakan alat pertuturan aktif dengan alat pertuturan pasif. [2m]", skema: "(a) Fon merupakan bunyi bahasa yang dihasilkan oleh alat pertuturan manusia, manakala huruf ialah lambang dalam sesuatu tulisan.\n(b) Alat pertuturan aktif boleh digerakkan secara bebas manakala alat pertuturan pasif tidak boleh digerakkan semasa menghasilkan bunyi bahasa." },
+          { q: "32. (a) Nyatakan perkataan terhasil daripada geluncuran I dan II pada keratan rentas lidah. [2m]\n(b) Nyatakan dua ciri diftong. [2m]", skema: "(a) I: hairan/permai/pantai | II: amboi/boikot/sekoi.\n(b) Pilih 2: cantuman dua bunyi vokal dengan satu hembusan nafas; dua deretan vokal serentak; satu puncak kelantangan; satu suku kata; berlaku geluncuran." },
+          { q: "33. (a) Namakan konsonan I [n] dan II [f]. [2m]\n(b) Jelaskan cara penghasilan bunyi I. [2m]", skema: "(a) I: Konsonan sengauan gusi bersuara | II: Konsonan geseran bibir-gigi tidak bersuara.\n(b) Lelangit lembut diturunkan untuk membuka rongga hidung, pita suara bergetar, depan lidah menyentuh gusi membuat sekatan, udara keluar melalui mulut dan hidung." },
+          { q: "34. Transkripsikan frasa 'menebang pokok' dengan IPA. [2m]", skema: "[mə.nə.baŋ po.koʔ]" },
+          { q: "35. Transkripsikan frasa 'Dia sering ke pantai' dengan IPA. [3m]", skema: "[di.ja sə.riŋ kə pan.taj]" },
+          { q: "36. (a) Fungsi lelangit lembut dinaikkan atau diturunkan semasa menghasilkan konsonan. [2m]\n(b) Dua contoh perkataan mengandungi konsonan apabila lelangit lembut diturunkan. [2m]", skema: "(a) Dinaikkan dan diturunkan untuk membuka dan menutup rongga hidung.\n(b) Contoh: makan, lambang (sebarang konsonan sengauan)." },
+          { q: "37. (a) Perkataan terhasil daripada urutan fonem diberi. [1m]\n(b) Transkripsi IPA perkataan tersebut. [1m]\n(c) Betulkan transkripsi fonetik bagi [jam.ban.an]. [1m]", skema: "(a) kerajaan\n(b) [kə.ra.dʒa.?an]\n(c) [dʒam.ban.an]" },
+          { q: "38. Nyatakan pola suku kata bagi: (a) Berbuah (b) Hairan. [2m]", skema: "(a) KVK+KV+KVK\n(b) KVK+KVK" },
+          { q: "39. Berikan satu contoh perkataan bagi: (a) Penyisipan geluncuran (b) Pembentukan hentian glotis. [2m]", skema: "(a) kuih / [ku.jih]\n(b) kakak / [ka.kaʔ]" },
+          { q: "40. (a) Satu penggunaan tanda sempang selain kata ganda. (b) Contohnya. [2m]", skema: "(a) Contoh: merangkaikan imbuhan dengan kata nama khas / merangkaikan imbuhan dengan angka / menggantikan perkataan 'hingga'.\n(b) Contoh: se-Malaysia / ke-3 / Mei – November." },
+          { q: "41. (Bahagian C) Jelaskan maksud frasa: (a) '...membajai pepohonan ilmu...' (b) '...sirna dibadai arus kebaratan.' [2m]", skema: "(a) Menggalakkan kemajuan ilmu.\n(b) Musnah akibat pengaruh budaya barat." },
+          { q: "42. (Bahagian C) Nyatakan tiga fungsi bahasa Melayu yang perlu dimartabatkan oleh DBP. [3m]", skema: "1. Bahasa kebangsaan\n2. Bahasa rasmi\n3. Bahasa ilmu" },
+          { q: "43. (Bahagian C) Jelaskan dua bukti bahasa Melayu berjaya diperkukuh oleh DBP. [4m]", skema: "1. Menjadi bahasa ilmu yang melahirkan insan Malaysia berjaya dalam pelbagai lapangan.\n2. Berada dalam kedudukan kukuh dan tiada beza dengan bahasa lain." },
+          { q: "44. (Bahagian C) Nyatakan empat perkara yang menyebabkan bahasa Melayu bahasa yang lengkap. [4m]", skema: "1. Melahirkan istilah popular sesuai generasi terkini.\n2. Melahirkan masyarakat yang berjaya.\n3. Menjadi bahasa pengantar dalam sistem pendidikan.\n4. Menyampaikan ilmu dan memandaikan bangsa Malaysia." },
+          { q: "45. (Bahagian C - Ulasan <= 200 patah perkataan) Usaha meningkatkan kemahiran masyarakat dalam pertuturan bahasa Melayu. [25m]", skema: "Isi utama (ISI) + Huraian (H) + Contoh (C):\n- Bertutur bahasa Melayu dengan anak-anak di rumah.\n- Menggalakkan komunikasi antara kaum menggunakan bahasa Melayu.\n- Menambah baik kemahiran lisan di sekolah.\n- Menganjurkan pertandingan pidato, forum, syarahan, bahas.\n- Penguatkuasaan/denda dalam urusan rasmi." }
+        ]
+      },
+      set3: {
+        partA: [
+          { q: "1. Bidang yang mengkaji bunyi-bunyi bahasa yang dihasilkan oleh manusia dan memberikan lambang kepada bunyi-bunyi tersebut.", opts: ["A. semantik", "B. pragmatik", "C. fonetik", "D. fonologi"], ans: 2 },
+          { q: "2. Yang manakah bukan titik artikulasi?", opts: ["A. Hujung lidah", "B. Rahang", "C. gusi", "D. Pita suara"], ans: 0 },
+          { q: "3. • Turut dikenali sebagai daerah artikulasi\n• bahagian dalam rongga mulut yang menjadi tempat pertemuan atau sekatan udara\nMaklumat di atas berkaitan dengan", opts: ["A. titik artikulasi", "B. alat artikulasi", "C. rongga mulut", "D. kawasan pita suara"], ans: 0 },
+          { q: "4. • Dua bibir dirapatkan menghalang udara sepenuhnya.\n• Lelangit lembut dinaikkan.\n• Pita suara bergetar.\n• Udara dilepaskan serta-merta.\nKonsonan ini terdapat pada perkataan", opts: ["A. syampu, losen", "B. kasut, sikat", "C. seluar, sarung", "D. berus, sabun"], ans: 3 },
+          { q: "5. Vokal depan tinggi + letupan lelangit lembut tidak bersuara + sisian gigi-gusi bersuara + nasal gusi bersuara + vokal depan rendah.\nUrutan fonem di atas menghasilkan perkataan", opts: ["A. ombak", "B. antik", "C. iklan", "D. asyik"], ans: 2 },
+          { q: "6. Kumpulan perkataan yang manakah yang kesemuanya mengandungi bunyi diftong?", opts: ["A. Oidin, pantai, buih", "B. Meterai, mulai, pantau", "C. Rantai, aurat, sepoi", "D. Raut, salat, amboi"], ans: 1 },
+          { q: "7. Pasangan perkataan yang manakah yang kedua-duanya mengandungi vokal belakang tinggi?", opts: ["A. Ikan, itik", "B. Obor, sotong", "C. Udang, kuda laut", "D. Ayam, angsa"], ans: 2 },
+          { q: "8. Konsonan geseran bibir-gigi bersuara terdapat dalam perkataan:", opts: ["A. swafoto", "B. zirafah", "C. ekamatra", "D. universiti"], ans: 3 },
+          { q: "9. Yang manakah kata yang mempunyai konsonan pinjaman [ɣ]?", opts: ["A. Khutbah, khalifah, khazanah", "B. Syariat, syukur, syair", "C. maghrib, ghairah, ghazal", "D. dzikir, dzalim, dzohor"], ans: 2 },
+          { q: "10. Yang manakah kumpulan bunyi yang terhasil apabila bibir bawah menjadi artikulator?", opts: ["A. [p], [v], [n]", "B. Nyawa", "C. Hitam", "D. [b], [p], [v]"], ans: 3 },
+          { q: "11. Yang manakah perkataan yang kesemua konsonannya dihasilkan dengan getaran pita suara?", opts: ["A. mengkarung", "B. beruang", "C. tenggiling", "D. sesumpah"], ans: 1 },
+          { q: "12. Perkataan yang manakah yang mengandungi digraf?", opts: ["A. Teknik, proses", "B. Stereng, klinik", "C. Tarikh, nyaring", "D. Eksport, import"], ans: 2 },
+          { q: "13. Kesemua pasangan perkataan di bawah mengandungi konsonan rangkap, kecuali", opts: ["A. Struktur, transkrip", "B. Konflik, instrumen", "C. Praktikal, frasa", "D. Klasik, muzium"], ans: 3 },
+          { q: "14. I. keadaan   II. buah\nYang manakah proses fonologi yang terdapat pada I dan II?", opts: ["A. Penyisipan glotis - Penyisipan schwa", "B. Penyisipan glotis - Penyisipan geluncuran", "C. Penyisipan schwa - Penyisipan geluncuran", "D. Penyisipan geluncuran - Penyangauan"], ans: 1 },
+          { q: "15. Yang manakah pasangan kata yang suku katanya mengandungi dua atau lebih konsonan rangkap?", opts: ["A. Skru, sektor", "B. Straw, nyaman", "C. Praktik, warung", "D. Elektrik, struktur"], ans: 3 },
+          { q: "16. Dua fonem yang berkontras dalam dua perkataan boleh mempunyai makna yang berbeza dikenali sebagai", opts: ["A. alofon", "B. pasangan minimal", "C. variasi bebas", "D. fonemik"], ans: 1 },
+          { q: "17. Antara pernyataan berikut, yang manakah benar tentang konsep suku kata dalam bahasa Melayu?", opts: ["A. Suku kata merupakan unit yang lebih kecil daripada satu bunyi tetapi lebih besar daripada perkataan.", "B. Suku kata hanya boleh terbina daripada gabungan konsonan tanpa vokal.", "C. Suku kata yang berakhir dengan vokal dikategorikan sebagai suku kata terbuka.", "D. Suku kata VK dan KV termasuk dalam kategori suku kata pinjaman."], ans: 2 },
+          { q: "18. Yang manakah transkripsi fonetik yang betul bagi perkataan 'perkhidmatan'?", opts: ["A. [pər.ɦid.ma.tan]", "B. [per.ɦid.ma.tan]", "C. [pər.xid.ma.tan]", "D. [per.xid.ma.tan]"], ans: 2 },
+          { q: "19. Padanan yang manakah yang betul antara perkataan dengan transkripsi fonetiknya?", opts: ["A. Mithali [mi.θa.li]", "B. Ghazal [xa.zal]", "C. Khalifah [θa.li.fah]", "D. Masyhur [mas.hur]"], ans: 0 },
+          { q: "20. Antara yang berikut, manakah padanan yang tidak benar tentang penggunaan tanda dalam analisis linguistik?", opts: ["A. Garis miring /.../ digunakan untuk fonem", "B. Kurungan siku [...] digunakan untuk bunyi fonetik sebenar", "C. Kurungan lengkung (...) digunakan untuk transkripsi fonetik", "D. Kurungan keriting {...} digunakan untuk menunjukkan morfem"], ans: 2 },
+          { q: "21. Dalam situasi berikut, yang manakah paling memerlukan penggunaan sebutan baku secara konsisten?", opts: ["A. Amir membentangkan laporan projek kepada rakan sekelas dalam sesi pembelajaran.", "B. Laila membaca skrip drama sekolah yang akan dipentaskan pada hari kokurikulum.", "C. Razif menolak undangan sebagai pengacara majlis perasmian program rasmi peringkat daerah.", "D. Siti berbual dengan pelanggan di kaunter pertanyaan lapangan kapal terbang."], ans: 0 },
+          { q: "22. Mengapakah bunyi vokal tinggi /i/ dan /u/ pada suku kata akhir tertutup tidak boleh dilafazkan sebagai [e] atau [o] dalam sebutan baku?", opts: ["A. Kerana [e] dan [o] tidak termasuk dalam sistem vokal bahasa Melayu moden.", "B. Kerana sebutan baku mengekalkan nilai huruf dan bunyi asal seperti yang dilambangkan dalam ejaan.", "C. Kerana suku kata akhir tertutup tidak boleh mengandungi vokal tinggi.", "D. Kerana perubahan kepada [e] dan [o] hanya berlaku dalam dialek Sabah dan Sarawak sahaja."], ans: 1 },
+          { q: "23. Pernyataan yang berikut menepati konsep penyengauan atau nasalisasi semasa penghasilannya, kecuali", opts: ["A. lelangit lembut dan anak tekak tidak dinaikkan", "B. udara keluar melalui rongga hidung dan rongga mulut", "C. berlaku pada vokal yang mengikut bunyi konsonan sengau", "D. apabila terdapat dua vokal jenis yang sama hadir berturutan"], ans: 3 },
+          { q: "24. Perkataan yang manakah yang menepati pola keselarasan vokal dalam sistem ejaan bahasa Melayu?", opts: ["A. telus", "B. atom", "C. meter", "D. simen"], ans: 0 },
+          { q: "25. Apakah perbezaan utama antara struktur suku kata dan pola suku kata dalam sistem fonologi bahasa Melayu?", opts: ["A. Struktur suku kata merujuk kepada jumlah huruf, manakala pola suku kata merujuk kepada makna.", "B. Struktur suku kata menentukan ejaan rumi, manakala pola suku kata menentukan ejaan jawi.", "C. Struktur suku kata melihat kedudukan fonem vokal dan konsonan dalam suku kata, manakala pola suku kata merujuk kepada susunan fonem dalam perkataan.", "D. Struktur suku kata digunakan untuk kata pinjaman, manakala pola suku kata hanya untuk kata asli."], ans: 2 },
+          { q: "26. Bagaimanakah kata dasar ekasuku (mengecat, mengepam, mengebom) dilafazkan dalam sebutan baku apabila menerima awalan meN- atau peN-?", opts: ["A. Dilafazkan dengan menggugurkan suku kata pertama.", "B. Dilafazkan dengan mengekalkan bunyi awalan tetapi memendekkan kata dasar.", "C. Dilafazkan dengan mengubah bunyi vokal kata dasar menjadi vokal e pepet.", "D. Dilafazkan mengikut cara pemenggalan suku kata ejaan tanpa mengubah struktur kata dasar."], ans: 3 },
+          { q: "27. Dalam sebutan kata serapan daripada bahasa Inggeris, salah satu konsonan dalam gugusan konsonan bagi semua perkataan di bawah digugurkan, kecuali?", opts: ["A. insurans", "B. standart", "C. uniform", "D. konsert"], ans: 2 },
+          { q: "28. Yang manakah berikut bukan contoh gugusan nasal-obstruen berhomorganik?", opts: ["A. /nampak/ → [năm.paʔ]", "B. /pinggan/ → [piŋ.gan]", "C. /punca/ → [pun.tʃa]", "D. /pasir/ → [pa.sir]"], ans: 3 },
+          { q: "29. Apakah yang menyebabkan penyisipan glotis berlaku dalam kata terbitan?", opts: ["A. Penambahan akhiran yang mewujudkan vokal rangkap /aa/ atau /ai/", "B. Wujudnya konsonan sengau di hadapan vokal", "C. Gabungan vokal tinggi dan konsonan letup bersuara", "D. Kehadiran gugusan nasal-obstruen dalam bentuk dalaman kata"], ans: 0 },
+          { q: "30. Yang manakah bukan fungsi tanda seru (!) dalam ayat bahasa Melayu?", opts: ["A. Sebagai pengganti kata seru dalam ayat formal.", "B. Sebagai penanda perasaan seperti marah, kagum atau terkejut.", "C. Sebagai penanda dalam ayat tanya yang berbentuk keluhan.", "D. Sebagai penanda penegasan atau penekanan maklumat."], ans: 0 }
+        ],
+        passage: "Petikan Bahagian C (Kecerdasan Buatan / AI di Malaysia):\nMalaysia menjadikan kecerdasan buatan (AI) sebagai antara keutamaan dalam pembangunan teknologi negara. Menurut laporan Malaysian Investment Development Authority (MIDA), negara berada pada kedudukan ke-29 daripada 181 negara dalam 'Government AI Readiness Index 2022'. Perkara ini menunjukkan potensi Malaysia untuk muncul sebagai hab serantau dalam penyelidikan dan aplikasi AI. Melalui Pelan Industri Utama Negara (NIMP 2030), kerajaan berhasrat memperkukuh penyelesaian generatif AI serta membangunkan ekosistem mikroelektronik yang menyokong teknologi ini.\n\nDalam sektor pekerjaan, AI semakin mempengaruhi struktur kerjaya moden. Kajian oleh International Institute for Strategic Studies (ISIS) Malaysia mendapati bahawa sekitar 28% tenaga kerja berada dalam kategori 'sangat terdedah' kepada teknologi generatif AI manakala 17% lagi dalam kategori 'sederhana-tinggi'. Situasi seperti ini membuka peluang peningkatan produktiviti, namun pada masa sama menimbulkan kebimbangan terhadap kehilangan pekerjaan dan jurang kemahiran.\n\nPenulis berpendapat bahawa AI bukan sekadar alat menggantikan manusia, tetapi penguat potensi manusia. Dengan kemahiran insaniah seperti kreativiti dan pemikiran kritis, manusia dapat memanfaatkan AI sebagai rakan strategik. Namun, tanpa latihan semula dan peningkatan kemahiran, pelaksanaan AI berisiko melebarkan ketidakseimbangan sosial. Hal ini menuntut masyarakat memupuk nilai manusiawi yang tidak dapat ditiru mesin.\n\nWalau bagaimanapun, beberapa cabaran perlu ditangani. Antara isu utama ialah infrastruktur digital luar bandar yang belum sekata serta persoalan etika dan tadbir urus AI. Laporan Khazanah Research Institute (KRI) menegaskan pentingnya garis panduan tentang privasi data, bias algoritma dan tanggungjawab sekiranya berlaku kegagalan sistem. Bagi memastikan rakyat tidak ketinggalan, pelajar dan pekerja perlu meningkatkan literasi digital serta mengikuti latihan berkaitan AI. Program pembelajaran sepanjang hayat perlu diperluas agar semua lapisan masyarakat mampu menyesuaikan diri. Secara keseluruhan, kejayaan Malaysia dalam era AI bergantung pada keseimbangan antara kemajuan teknologi dan pembinaan modal insan yang progresif.",
+        partBC: [
+          { q: "31. Nyatakan satu ciri bagi alofon dan satu ciri variasi bebas yang membezakan kedua-duanya. [2m]", skema: "Alofon: kelainan bunyi yang bergantung kepada lingkungan fonologi / aturan fonologi.\nVariasi bebas: dipilih oleh individu / tidak bergantung lingkungan fonologi / bebas tanpa mengubah makna." },
+          { q: "32. (a) Apakah X? [1m]\n(b) Senaraikan tiga contoh bagi Y (konsonan pinjaman) berserta lambang fonetik. [3m]", skema: "(a) Diftong.\n(b) Contoh (pilih 3): Geseran bibir-gigi tak bersuara /f/, Geseran bibir-gigi bersuara /v/, Geseran gigi tak bersuara /θ/, Geseran gusi bersuara /z/, Geseran lelangit lembut tak bersuara /x/, Geseran lelangit lembut bersuara /ɣ/." },
+          { q: "33. Nyatakan Proses II dan Proses V bagi penghasilan konsonan separuh vokal lelangit keras. [2m]", skema: "Proses II: Lelangit lembut dinaikkan untuk menutup rongga hidung supaya udara keluar melalui mulut.\nProses V: Pita suara bergetar untuk menghasilkan bunyi bersuara." },
+          { q: "34. (a) Apakah X dan Y? [2m]\n(b) Nyatakan dua bidang kajian X. [2m]", skema: "(a) X: Fonologi | Y: Fonemik.\n(b) Fonologi segmental dan fonologi suprasegmental." },
+          { q: "35. Nyatakan tiga fungsi intonasi (X). [3m]", skema: "Pilih 3: fungsi emosional, fungsi gramatis, fungsi struktur maklumat, fungsi tekstual, fungsi psikologis, fungsi indeksikal." },
+          { q: "36. Nyatakan dua cara sebutan baku bagi 'berangan-angan' dalam transkripsi fonetik. [2m]", skema: "[bə.ra.ŋan.ra.ŋan] dan [bər.a.ŋan.a.nan]" },
+          { q: "37. Nyatakan empat pola suku kata asli bahasa Melayu. [4m]", skema: "V, VK, KV, KVK" },
+          { q: "38. Nyatakan tiga bentuk pola keselarasan vokal dalam sistem ejaan bahasa Melayu. [3m]", skema: "Bentuk setara, bentuk sehala, bentuk timbal balik." },
+          { q: "39. Nyatakan dua contoh bagi X (Penyisipan Schwa) dan dua contoh bagi Y (Penyisipan Geluncuran). [4m]", skema: "X: mengepam, mengebom.\nY: biawak [bi.ja.waʔ], beruang [bə.ru.waŋ]." },
+          { q: "40. Bina ayat yang menggunakan tanda seru (!) dengan betul. [2m]", skema: "Contoh: \"Alamak, masa menjawab sudah tamat!\" / \"Wah, cantiknya pemandangan ini!\"" },
+          { q: "41. (Bahagian C) Jelaskan maksud frasa: (a) '...menimbulkan kebimbangan terhadap kehilangan...' (b) '...dapat memanfaatkan AI sebagai rakan strategik.' [2m]", skema: "(a) Menimbulkan rasa risau/gusar akan kehilangan pekerjaan/pendapatan/peluang.\n(b) Menggunakan AI untuk membantu, menyokong, atau bekerjasama dengan manusia." },
+          { q: "42. (Bahagian C) Nyatakan pencapaian Malaysia dalam bidang pembangunan AI. [2m]", skema: "1. Kedudukan ke-29 daripada 181 negara dalam Government AI Readiness Index 2022.\n2. Berpotensi menjadi hab serantau penyelidikan dan aplikasi AI / hasrat NIMP 2030 & ekosistem mikroelektronik." },
+          { q: "43. (Bahagian C) Mengapakah Malaysia perlu memberi perhatian serius terhadap pembangunan AI? [3m]", skema: "Pilih 3: mempengaruhi struktur kerjaya moden & produktiviti; kebimbangan kehilangan pekerjaan/jurang kemahiran; penguat potensi manusia; risiko ketidakseimbangan sosial tanpa latihan; keperluan garis panduan etika/tadbir urus/privasi." },
+          { q: "44. (Bahagian C) Apakah kesan jika pembangunan AI tidak dikendalikan dengan teliti di Malaysia? [4m]", skema: "Pilih 4: melebarkan ketidakseimbangan sosial; risiko kehilangan pekerjaan & jurang kemahiran; menjejaskan privasi data; kegagalan sistem; isu etika & tadbir urus; gagal menyesuaikan diri dengan perubahan digital." },
+          { q: "45. (Bahagian C) Mesej penulis tentang keperluan mengurus perkembangan AI dengan berkesan. [4m]", skema: "Gunakan frasa 'perlu/harus/wajib ... jika ingin ...' — contoh: Malaysia perlu menyediakan latihan semula jika ingin memanfaatkan AI secara optimum; harus menekankan nilai manusiawi; wajib mematuhi etika & privasi; harus meningkatkan literasi digital." },
+          { q: "46. (Bahagian C - Ulasan <= 200 patah perkataan) Kepentingan program penerokaan bidang AI dalam pendidikan. [25m]", skema: "4 isi bernas + huraian + contoh (<= 200 patah perkataan): merangsang pemikiran kritis; mempersiapkan kerjaya masa depan; membina kemahiran digital; merapatkan jurang digital; pendedahan etika AI." }
+        ]
+      },
+      set4: {
+        partA: [
+          { q: "1. Pernyataan yang manakah benar tentang bidang fonetik?", opts: ["A. Sistem ejaan bagi sesuatu bahasa.", "B. Fungsi bunyi dalam sesuatu bahasa.", "C. Makna perkataan bagi sesuatu bahasa.", "D. Cara penghasilan bunyi-bunyi bahasa oleh alat pertuturan manusia."], ans: 3 },
+          { q: "2. Yang manakah yang kedua-dua bukan alat pertuturan pasif?", opts: ["A. Lidah, bibir bawah", "B. Gusi, lelangit lembut.", "C. Lelangit keras, gigi atas", "D. Bibir bawah, pita suara"], ans: 0 },
+          { q: "3. Yang manakah pernyataan yang benar tentang vokal dalam bahasa Melayu?", opts: ["A. Satu vokal membentuk dua suku kata", "B. Kesemua bunyi vokal adalah bunyi bersuara", "C. Terdapat lima jenis vokal dalam bahasa Melayu", "D. Berlaku sekatan udara semasa penghasilan bunyi vokal"], ans: 1 },
+          { q: "4. Yang manakah yang menentukan penghasilan bunyi vokal?\nI. Bahagian lidah dan ketinggian lidah\nII. Keadaan bibir sama ada hampar atau bundar\nIII. Keadaan pita suara sama ada bergetar atau tidak\nIV. Kedudukan lelangit lembut sama ada dinaikkan atau diturunkan.", opts: ["A. I dan II", "B. I dan III", "C. II dan IV", "D. III dan IV"], ans: 0 },
+          { q: "5. • I. Depan lidah dinaikkan paling tinggi ke arah lelangit keras tetapi tidak menyentuhnya.\n• II. Lelangit lembut dinaikkan untuk menutup rongga hidung\n• III. Bibir dalam keadaan hampar.\nPasangan perkataan yang manakah yang mengandungi vokal yang dihasilkan dengan cara di atas?", opts: ["A. keras, biras", "B. kucing, burung", "C. larian, seniman", "D. berang, perang"], ans: 2 },
+          { q: "6. Pernyataan yang manakah benar tentang penghasilan bunyi konsonan?\nI. Keadaan bibir sama ada hampar atau bundar.\nII. Cara arus udara yang keluar dari paru-paru dilepaskan.\nIII. Keadaan lelangit lembut sama ada dinaikkan atau diturunkan.\nIV. Penghasilan bunyi konsonan mempunyai satu puncak kelantangan.", opts: ["A. I dan II", "B. I dan IV", "C. II dan III", "D. III dan IV"], ans: 2 },
+          { q: "7. Perkataan yang manakah yang kesemua konsonannya merupakan konsonan bersuara?\nI. Garam\nII. Dagang\nIII. Pantang\nIV. Kandang", opts: ["A. I dan II", "B. I dan IV", "C. II dan III", "D. III dan IV"], ans: 0 },
+          { q: "8. Padanan jenis konsonan letupan dengan lambang fonetiknya:\nI. Letupan dua bibir tak bersuara — W: [g]\nII. Letupan lelangit lembut tak bersuara — X: [p]\nIII. Letupan dua bibir bersuara — Y: [k]\nIV. Letupan lelangit lembut bersuara — Z: [b]\nYang manakah padanan yang betul antara jenis konsonan letupan dengan lambang fonetiknya?", opts: ["A. I-X, II-Y, III-Z, IV-W", "B. I-Y, II-W, III-Z, IV-X", "C. I-W, II-Z, III-X, IV-Y", "D. I-Z, II-X, III-Y, IV-W"], ans: 0 },
+          { q: "9. • Dua bibir dirapatkan\n• Udara keluar dari paru-paru melalui rongga hidung\n• Pita suara bergetar\nYang manakah pasangan perkataan yang kedua-duanya mengandungi bunyi konsonan yang terhasil dengan cara di atas?", opts: ["A. kulat, lebam", "B. pusing, harap", "C. wang, semak", "D. taman, saman"], ans: 3 },
+          { q: "10. Letupan dua bibir tak bersuara + vokal depan luas + getaran gusi bersuara + vokal belakang sempit + letusan gusi tak bersuara\nCantuman bunyi di atas terdapat pada perkataan", opts: ["A. barat", "B. larut", "C. parut", "D. dekad"], ans: 2 },
+          { q: "11. Padanan yang manakah yang betul bagi perkataan yang mengandungi bunyi konsonan I (/ɣ/) dan II (/x/)?", opts: ["A. Masyghul | Syarat", "B. Tarikh | Ghaib", "C. Maghrib | khairat", "D. Syarahan | Akhlak"], ans: 2 },
+          { q: "12. Yang manakah perkataan yang mengandungi bunyi geseran gusi - lelangit keras tak bersuara?", opts: ["A. fakir", "B. syarat", "C. zaman", "D. khamis"], ans: 1 },
+          { q: "13. Ayat yang manakah yang tidak mengandungi perkataan yang menggunakan diftong?", opts: ["A. Keluarga Elisa telah melancong ke pulau Tioman.", "B. Emak saya memasak gulai daging pada petang tadi.", "C. Masyarakat setempat tidak harus memboikot kempen Cintai Sungai Kita.", "D. Dia telah mengetuai rombongan itu melawat ke Universiti Malaysia Sarawak."], ans: 3 },
+          { q: "14. • I. Lelangit lembut dinaikkan hingga menutup rongga hidung\n• II. Depan lidah pada mulanya diletakkan pada keadaan menghasilkan vokal depan luas\n• III. Kemudian kedudukan lidah digeluncurkan ke arah penghasilan vokal belakang sempit\nPasangan perkataan manakah yang mengandungi bunyi yang dihasilkan dengan cara di atas?", opts: ["A. aurat, raudah", "B. amboi, aising", "C. pulau, boikot", "D. pantai, haiwan"], ans: 0 },
+          { q: "15. Yang manakah pasangan perkataan yang mengandungi vokal rangkap?", opts: ["A. hairan, saing", "B. bau, daun", "C. laut, silau", "D. baik, salai"], ans: 1 },
+          { q: "16. Pasangan perkataan yang berikut mengandungi bunyi konsonan rangkap kecuali", opts: ["A. drama, kontra", "B. stesen, traktor", "C. praktikal, struktur", "D. nyamuk, masyarakat"], ans: 3 },
+          { q: "17. Yang manakah transkripsi fonetik yang betul bagi perkataan berjadual?", opts: ["A. [bər.dʒa.du.wal]", "B. [bər.ja.du.wal]", "C. [ber.dʒa.du.al]", "D. [ber.ja.du.al]"], ans: 0 },
+          { q: "18. Pernyataan yang manakah tidak benar tentang fonem?", opts: ["A. Tidak mempunyai makna", "B. Boleh membezakan makna", "C. Unit tatabahasa yang terkecil.", "D. Kelainan bunyi bagi sesuatu bahasa"], ans: 3 },
+          { q: "19. Yang manakah bukan pasangan minimal?\nI. [patik] - [balik]\nII. [balang] - [palang]\nIII. [agama] - [ugama]\nIV. [perang] - [berang]", opts: ["A. I dan II", "B. I dan III", "C. II dan IV", "D. III dan IV"], ans: 1 },
+          { q: "20. Yang manakah perkataan yang mengandungi satu suku kata terbuka dan dua suku kata tertutup?", opts: ["A. sendiri", "B. terlajak", "C. sekolah", "D. cemburu"], ans: 1 },
+          { q: "21. Situasi yang manakah penggunaan sebutan baku yang sesuai kecuali ?", opts: ["A. Seorang penyampai berita yang sedang bersiaran dalam rancangan televisyen.", "B. Seorang pelajar yang sedang menyampaikan pidatonya semasa pertandingan pidato peringkat negeri.", "C. Seorang ketua kampung yang sedang mengarahkan anak buahnya untuk menyambut kedatangan pegawai kerajaan.", "D. Seorang guru pelatih yang sedang menjalani latihan mengajar di sebuah kelas yang pelajarnya seramai 30 orang."], ans: 0 },
+          { q: "22. Pilih perkataan yang struktur suku kata akhirnya terdiri daripada KVK dan KKVK.", opts: ["A. Hantar | Kontraktor", "B. Lantar | Intelektual", "C. Burung | Elektrik", "D. Pantai | kelompok"], ans: 2 },
+          { q: "23. Proses pembentukan hentian glotis | Proses Asimilasi\nPerkataan yang manakah betul dengan proses fonologi di atas?", opts: ["A. [mã.kan] | [năm.paʔ]", "B. [mã.yaŋ] | [mã.saʔ]", "C. [tegaʔ.kan] | [naŋ.ka]", "D. [tom.baʔ] | [bu.wih]"], ans: 2 },
+          { q: "24. Yang manakah pasangan perkataan yang boleh mengalami proses penyisipan geluncuran?", opts: ["A. /saat/, /taun/", "B. /baik/, /tiup/", "C. /kuah/, /harian/", "D. /tiup/, /mengelap/"], ans: 2 },
+          { q: "25. Yang manakah perkataan yang menepati syarat lingkungan proses penyengauan secara progresif?", opts: ["A. [ã.ŋin]", "B. [ma.ta]", "C. [naŋ.ka]", "D. [mẽ.wah]"], ans: 3 },
+          { q: "26. Perkataan yang manakah yang menepati pola keselarasan vokal bahasa Melayu?\nI. korum, kabaret\nII. selekeh, embun\nIII. gelombang, simbol\nIV. lembayung, pelosok", opts: ["A. I dan III", "B. I dan IV", "C. II dan III", "D. II dan IV"], ans: 3 },
+          { q: "27. Yang manakah pasangan perkataan yang mengandungi pola kekecualian vokal ?", opts: ["A. pegun, percik", "B. hipokrit, teater", "C. subjek, selempang", "D. perajurit, temenggung"], ans: 3 },
+          { q: "28. Ayat yang manakah yang menggunakan ejaan kata majmuk yang betul?\nI. Pihak polis telah memberikan kerjasama yang erat kepada pihak sekolah.\nII. Makanan tengah hari telah disediakan oleh pihak dapur kepada pelajar asrama yang hendak balik pada hari Jumaat.\nIII. Rombongan pelancong itu telah menikmati makanan tengahari di restoran yang terkenal di Saratok.\nIV. Temubual wartawan itu dengan pempengaruh media sosial itu mendapat liputan yang meluas.", opts: ["A. I dan II", "B. I dan III", "C. II dan IV", "D. III dan IV"], ans: 0 },
+          { q: "29. Yang manakah pernyataan yang tidak benar mengenai peraturan pengejaan kata pinjaman?", opts: ["A. Bentuk visual atau bentuk hurufiah ejaan kata pinjaman dikekalkan dan perubahan fonem dilakukan jika perlu.", "B. Kata pinjaman daripada bahasa Inggeris dan bahasa Eropah yang lain perlu mematuhi pola keselarasan vokal bahasa Melayu.", "C. Rangkap konsonan yang terdapat dalam kata pinjaman dikekalkan bentuknya tetapi dengan penyesuaian tertentu.", "D. Unsur asing selain rangkap konsonan yang telah diserap ke dalam bahasa Melayu tidak diubah ejaannya."], ans: 1 },
+          { q: "30. Padanan yang manakah yang betul antara jenis tanda baca dengan penggunaannya?\nI. Tanda koma — P: Untuk memberikan penegasan atau penekanan\nII. Tanda noktah — Q: Untuk memisahkan unsur kata dan frasa yang berturutan\nIII. Tanda seru — R: Untuk menandakan akhir ayat tanya dalam ragam ayat pindah.\nIV. Tanda noktah bertindih — S: Untuk menandakan sesuatu senarai atau butiran tentang sesuatu.", opts: ["A. I-P, II-Q, III-R, IV-S", "B. I-Q, II-R, III-P, IV-S", "C. I-S, II-P, III-Q, IV-R", "D. I-R, II-S, III-P, IV-Q"], ans: 1 }
+        ],
+        passage: "Petikan Bahagian C (Teknologi Kecerdasan Buatan / AI dalam Sektor Pekerjaan):\nChatGPT kini telah menjadi aplikasi percuma yang popular dalam menyelesaikan tugasan penulisan dan pencarian maklumat melalui jalan pintas. Teknologi di sebalik semua kemudahan ini merupakan aplikasi Artificial Intelligence (AI) atau kecerdasan buatan. AI telah lama wujud, namun mengalami lonjakan hasil pembangunan pesat teknologi cip, kemajuan teknik pengaturcaraan komputer, pengolahan data, dan pemodelan statistik. AI merupakan teknologi yang meniru kepintaran otak manusia dengan kemampuan untuk belajar dan memperbaik mutu kerjanya dari semasa ke semasa hingga dapat berfungsi lebih cekap dan sempurna dalam melaksanakan tugasan. AI mampu membuat keputusan berdasarkan data yang diterimanya tanpa memerlukan manusia untuk memberikan arahan secara langsung juga. Kini, AI tidak asing lagi dalam kehidupan manusia, bahkan penggunaannya telah tersebar luas ke pelbagai sektor industri seperti automotif, kesihatan, dan kewangan. Revolusi Industri 4.0 (IR 4.0) yang berasaskan sistem digital kini berkembang pesat di serata dunia, didorong oleh kemampuan AI sebagai satu daripada kunci pemacu utama.\n\nKini, AI telah membuat manusia kagum dengan hasil kerjanya. Namun demikian, teknologi ini turut mengundang rasa gusar tentang ancaman terhadap pekerjaan yang sedia ada dan etika penggunaannya. Menurut Laporan Masa Depan Pekerjaan Forum Dunia 2023, AI akan memberikan impak besar terhadap hampir semua jenis pekerjaan. Laporan ini melibatkan kajian yang dilakukan terhadap 803 syarikat dengan jumlah pekerja lebih 11.3 juta orang dalam 27 kluster industri dan 45 sektor ekonomi di serata pelosok dunia. Dapatan kajian menunjukkan lebih 75 peratus syarikat bersiap sedia untuk menggunakan teknologi AI dalam tempoh lima tahun akan datang. Suka atau tidak, masyarakat dunia hari ini harus menyesuaikan cara hidup dengan kehadiran AI yang akan memansuhkan beberapa pekerjaan tetapi turut mencipta pekerjaan baharu. Seperti cara kerja kini yang telah banyak berubah daripada manual kepada automatik. AI perlahan-lahan akan mengukuhkan pasaknya dalam dunia yang didominasi oleh era digitalisasi. Secara perlahan-lahan sekiranya dahulu banyak yang gusar dengan ledakan teknologi Internet, namun lama-kelamaan masyarakat seluruh dunia sedikit demi sedikit beradaptasi dengan penggunaannya. Pandemik COVID-19 juga telah memaksa semua orang untuk memanfaatkan dunia digitalisasi hingga hampir meninggalkan mereka yang tidak dapat turut serta bersamanya. AI menjadi semakin penting dalam kehidupan masyarakat dunia kerana AI dapat meningkatkan kualiti hidup mereka.\n\nSekiranya manusia tidak mahu memanfaatkan perkembangan semasa, kelak mereka akan diubah oleh teknologi tersebut. Waima secanggih atau sebaik apa pun sesuatu teknologi, pengurusan dan penggunaannya harus dilakukan secara beretika dan berhati-hati. Di sebalik tabir AI, ada manusia yang mengawal kemasukan data dan pengaturcaraan. Penyalahgunaannya dapat menimbulkan masalah etika, kebocoran maklumat sulit, dan penggunaan data peribadi secara tidak sah. Penggunaan AI yang tidak dikawal dapat menyebabkan pengambilan keputusan yang bersifat diskriminasi. Kebergantungan kepada teknologi AI dapat juga membuat manusia mengabaikan kemampuan dan keterampilan yang diperlukan dalam pelbagai bidang, bukan semudah kalkulator menggantikan kemampuan manusia untuk mengira formula matematik mudah. Di samping itu, penting untuk memastikan AI digunakan dengan cara yang bertanggungjawab dan beretika di bawah kawalan manusia agar tidak menjadi ancaman. AI ialah teknologi yang menjanjikan potensi besar untuk mengubah dunia, namun teknologi ini harus digunakan hanya untuk menyempurnakan kelangsungan kehidupan makhluk dan alam.\n\n(Disesuaikan daripada Teknologi Kecerdasan Buatan (AI) Beri Impak Besar dalam Sektor Pekerjaan oleh Basmin Maarof, Bernama, 13 Jun 2023)",
+        partBC: [
+          { q: "31. (a) Jelaskan maksud alat pertuturan aktif. [1m]\n(b) Berikan dua contoh alat pertuturan aktif. [2m]", skema: "(a) Alat pertuturan aktif ialah organ/alat pertuturan (artikulator) yang boleh digerakkan [1] / tidak bersifat statik [1].\n(b) (i) Bibir (bibir bawah) [1]\n(ii) Lidah (hujung lidah / mana-mana bahagian lidah) [1]\n(Catatan: bibir atas = 0 markah)" },
+          { q: "32. Rajah Keratan Rentas Lidah (Trapezium Vokal):\n   [I: Depan Sempit] ──────┬────── [Belakang Sempit]\n         \\                 │               |\n          \\────────────────┼─────── [II: Belakang Separuh Sempit]\n           \\               │               |\n     [III: Depan Separuh Luas]─────┼───────|\n             \\─────────────┴───────────────|\n\nBerdasarkan rajah keratan rentas lidah di atas:\n(a) Berikan satu contoh perkataan yang mengandungi bunyi I dan satu contoh perkataan yang mengandungi bunyi II. [2m]\n(b) Nyatakan nama bunyi III. [1m]", skema: "(a) (i) I: ikan / pisang / kali [1] (sungai = diftong, 0 markah)\n(ii) II: orang / borong [1]\n(b) Vokal depan separuh luas [1] / Vokal depan separuh rendah [1]\n(Catatan: Istilah mesti lengkap)" },
+          { q: "33. Diberi dua lambang konsonan:\nI: [ɲ]     II: [dʒ]\n(a) Nyatakan nama konsonan bagi I dan II. [2m]\n(b) Jelaskan cara penghasilan bunyi I. [3m]", skema: "(a) (i) I: Sengauan lelangit keras bersuara / Sengauan lelangit keras / Nasal lelangit keras [1]\n(ii) II: Letusan lelangit keras bersuara [1]\n(b) Cara penghasilan bunyi I (terima mana-mana 3 pernyataan betul):\n- Hujung/depan lidah dirapatkan pada lelangit keras bagi menyekat udara [1]\n- Lelangit lembut diturunkan untuk membuka ruang udara ke rongga hidung [1]\n- Pita suara bergetar [1]\n- Udara keluar melalui rongga hidung [1]" },
+          { q: "34. Perkataan P: sa[ng]ang (sayang — 'ng'/'ny' bergaris)     Perkataan Q: [kl]asik ('kl' bergaris)\n(a) Nyatakan istilah bagi bunyi yang bergaris pada perkataan P dan Q. [2m]\n(b) Jelaskan satu perbezaan bunyi yang bergaris pada perkataan P dan Q. [2m]", skema: "(a) (P) Digraf [1]\n(Q) Konsonan rangkap [1]\n(b) Digraf merujuk kepada dua huruf konsonan yang diwakili oleh satu lambang fonetik/bunyi bahasa [1] manakala konsonan rangkap ialah gugusan konsonan atau deretan dua atau lebih bunyi konsonan dalam satu suku kata [1]. (Atau: Digraf dilambangkan dengan satu bunyi bahasa/lambang fonetik manakala setiap konsonan rangkap boleh berdiri sendiri sebagai satu bunyi konsonan.)" },
+          { q: "35. (a) Transkripsikan perkataan 'Pantai Klebang' dengan menggunakan Abjad Fonetik Antarabangsa (IPA). [2m]\n(b) Nyatakan perkataan bagi transkripsi fonetik [dʒa.ŋan pər.tʃa.ja]. [2m]", skema: "(a) [pan.taj kle.baŋ] [2]\n(b) Jangan percaya [2]" },
+          { q: "36. (a) Nyatakan definisi bagi setiap istilah yang berikut:\n(i) Fonemik [1m]\n(ii) Variasi bebas [1m]\n(b) Berikan satu contoh variasi bebas. [1m]", skema: "(a) (i) Fonemik: Bidang fonologi yang mengkaji/menganalisis/menghuraikan fungsi fonem dalam sistem bunyi bahasa [1] (atau kajian tentang sistem bunyi bahasa).\n(ii) Variasi bebas: Kebolehgantian satu bunyi dengan bunyi yang lain dalam sesuatu perkataan tanpa mengubah makna perkataan tersebut [1].\n(b) Contoh (pilih 1): /pikir/ - /fikir/; /paham/ - /faham/; /fajar/ - /pajar/; /jawab/ - /jawap/ [1]" },
+          { q: "37. Rajah Dasar Sebutan Baku:\n[ I: X ]  ────  [ II: Y ]  ────  [ III: Intonasi ]\n\nNyatakan X dan Y di atas. [2m]", skema: "(i) X: Sebutan huruf [1]\n(ii) Y: Sebutan kata [1]" },
+          { q: "38. Tulis satu contoh perkataan bagi setiap struktur suku kata di bawah:\n(a) I: VK + KVK [1m]\n(b) II: VKK + KKVK [1m]", skema: "(a) I: aspek / umpan / ombak / angkat [1]\n(b) II: ekstrak / ekstrim / ekspres / eksploit [1]" },
+          { q: "39. Berdasarkan contoh perkataan dalam I dan II, nyatakan proses penyisipan yang berlaku:\n(a) I: /di+edza/ → [di.ʔe.dʒa] [1m]\n(b) II: /meN+bom/ → [mə.ŋə.bom] [1m]", skema: "(a) I: Penyisipan glotis [1]\n(b) II: Penyisipan schwa [1]" },
+          { q: "40. Tulis semula ayat di bawah dengan menggunakan tanda baca yang betul:\nKata Dr. Syida merokok boleh menyebabkan gigi rosak dan berwarna kekuningan. [2m]", skema: "Kata Dr. Syida, \"Merokok boleh menyebabkan gigi rosak dan berwarna kekuningan.\" [2]\n(Pemarkahan: tanda koma ',', tanda petik '\"...\"', dan huruf besar 'M' — pilih mana-mana dua tanda baca yang betul)" },
+          { q: "41. (Bahagian C) Jelaskan maksud frasa '...lonjakan hasil pembangunan pesat...' (baris 3 hingga 4). [2m]", skema: "Peningkatan secara mendadak [1] kesan daripada proses kemajuan yang berlaku dengan cepat [1]\n(Atau: Peningkatan ketara [1] akibat daripada pembangunan yang cepat [1])" },
+          { q: "42. (Bahagian C) Nyatakan dua ciri teknologi AI. [4m]", skema: "i. AI dapat belajar dan memperbaiki mutu kerjanya [1] dari semasa ke semasa untuk menjadi lebih cekap dan sempurna dalam melaksanakan tugasan [1].\nii. AI mampu membuat keputusan berdasarkan data yang diterimanya [1] tanpa memerlukan manusia untuk memberikan arahan secara langsung [1]." },
+          { q: "43. (Bahagian C) Jelaskan empat kesan penyalahgunaan teknologi AI. [4m]", skema: "i. Menimbulkan masalah etika [1]\nii. Menyebabkan kebocoran maklumat sulit [1] / penggunaan data peribadi secara tidak sah [1] (pilih salah satu)\niii. Menyebabkan pengambilan keputusan yang bersifat diskriminasi [1]\niv. Mengabaikan kemampuan dan keterampilan yang diperlukan dalam pelbagai bidang [1]" },
+          { q: "44. (Bahagian C) Nyatakan lima impak teknologi AI pada peringkat global. [5m]", skema: "Terima mana-mana 5 impak teknologi AI:\ni. Memberikan kesan besar kepada hampir semua jenis pekerjaan [1]\nii. Lebih 75% syarikat bersiap sedia untuk menggunakan AI dalam lima tahun akan datang [1]\niii. AI akan memansuhkan pekerjaan lama [1]\niv. AI akan mencipta pekerjaan baharu [1]\nv. Masyarakat dunia akan terpaksa menggunakan AI / sedikit demi sedikit beradaptasi dengan penggunaannya [1]\nvi. AI menjadi semakin penting dalam kehidupan masyarakat dunia kerana dapat meningkatkan kualiti hidup [1]" },
+          { q: "45. (Bahagian C - Ulasan <= 200 patah perkataan) \"Di samping itu, penting untuk memastikan AI digunakan dengan cara yang bertanggungjawab dan beretika di bawah kawalan manusia agar tidak menjadi ancaman.\" (baris 34 hingga 36)\nBerikan ulasan anda tentang kesan positif penggunaan teknologi kecerdasan buatan (AI) terhadap masyarakat. [25m]", skema: "Pemarkahan: 4 Isi (4 x 5m = 20m: IU 2m + Huraian Isi 1m + Contoh 1m + Huraian Contoh 1m) + Bahasa (5m):\n- IS 1: Meningkatkan kecekapan kerja (bidang pekerjaan) — menyelesaikan kerja rutin dengan cepat; cth: penggunaan chatbot dalam perkhidmatan pelanggan memberi respons pantas.\n- IS 2: Dapat menganalisis imej/data kesihatan pesakit dengan cepat (bidang kesihatan) — mempercepat diagnosis penyakit & mengurangkan kesilapan manusia; cth: menganalisis sinar-X dan imbasan MRI.\n- IS 3: Membantu meningkatkan pembelajaran pelajar / pengajaran guru (bidang pendidikan) — menyesuaikan kandungan pelajaran ikut keperluan pelajar; cth: platform pembelajaran dalam talian dan ChatGPT.\n- IS 4: Memudahkan urusan perniagaan (bidang perniagaan) — menganalisis data untuk meramalkan trend pasaran & mengurus risiko; cth: StoreHub, Square POS, atau Canva.\n- Isi tambahan diterima: mempercepat pembuatan keputusan; memudahkan kehidupan seharian; meningkatkan tahap keselamatan; menambah baik akses kepada maklumat; meningkatkan inovasi dalam ekonomi; mewujudkan peluang pekerjaan." }
+        ]
+      }
+    };
+
+    let activeTab = "a";
+    let userAnswers = {};
+    let submitted = false;
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById("tab-a").classList.toggle("active", tab === "a");
+      document.getElementById("tab-bc").classList.toggle("active", tab === "bc");
+      document.getElementById("view-a").style.display = tab === "a" ? "block" : "none";
+      document.getElementById("view-bc").style.display = tab === "bc" ? "block" : "none";
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      if (activeTab === "a") renderPartA();
+      else renderPartBC();
+    }
+
+    function renderPartA() {
+      const setKey = document.getElementById("set-selector").value;
+      const questions = allSets[setKey].partA;
+      userAnswers = {};
+      submitted = false;
+      document.getElementById("result-box").style.display = "none";
+      document.getElementById("submit-btn").style.display = "block";
+
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+
+      questions.forEach((item, qIdx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.id = `card-${qIdx}`;
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.textContent = item.q;
+        card.appendChild(title);
+
+        item.opts.forEach((optText, oIdx) => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.textContent = optText;
+          btn.onclick = () => selectOption(qIdx, oIdx);
+          card.appendChild(btn);
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function selectOption(qIdx, oIdx) {
+      if (submitted) return;
+      userAnswers[qIdx] = oIdx;
+      const buttons = document.getElementById(`card-${qIdx}`).querySelectorAll(".opt-btn");
+      buttons.forEach((btn, idx) => btn.classList.toggle("selected", idx === oIdx));
+    }
+
+    function submitQuiz() {
+      const setKey = document.getElementById("set-selector").value;
+      const questions = allSets[setKey].partA;
+      const name = document.getElementById("student-name").value.trim() || "Pelajar";
+      submitted = true;
+      let score = 0;
+
+      questions.forEach((item, qIdx) => {
+        const buttons = document.getElementById(`card-${qIdx}`).querySelectorAll(".opt-btn");
+        buttons.forEach((btn, oIdx) => {
+          btn.disabled = true;
+          btn.classList.remove("selected");
+          if (oIdx === item.ans) btn.classList.add("correct");
+          if (userAnswers[qIdx] === oIdx && oIdx !== item.ans) btn.classList.add("wrong");
+        });
+        if (userAnswers[qIdx] === item.ans) score++;
+      });
+
+      const percent = Math.round((score / questions.length) * 100);
+      document.getElementById("score-text").textContent = `Markah: ${score} / ${questions.length} (${percent}%)`;
+      document.getElementById("student-summary").textContent = `Tahniah ${name}! Semak jawapan berwarna hijau untuk pembetulan.`;
+      document.getElementById("result-box").style.display = "block";
+      document.getElementById("submit-btn").style.display = "none";
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    }
+
+    function renderPartBC() {
+      const setKey = document.getElementById("set-selector").value;
+      const data = allSets[setKey];
+      const container = document.getElementById("bc-container");
+      container.innerHTML = "";
+
+      const passageCard = document.createElement("div");
+      passageCard.className = "passage-box";
+      passageCard.textContent = data.passage;
+      container.appendChild(passageCard);
+
+      data.partBC.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.textContent = item.q;
+        card.appendChild(title);
+
+        const ta = document.createElement("textarea");
+        ta.placeholder = "Taip jawapan anda di sini untuk latihan kendiri...";
+        card.appendChild(ta);
+
+        const btn = document.createElement("button");
+        btn.className = "skema-btn";
+        btn.textContent = "Semak Skema Jawapan";
+
+        const skemaBox = document.createElement("div");
+        skemaBox.className = "skema-box";
+        skemaBox.textContent = item.skema;
+
+        btn.onclick = () => {
+          skemaBox.style.display = skemaBox.style.display === "block" ? "none" : "block";
+        };
+
+        card.appendChild(btn);
+        card.appendChild(skemaBox);
+        container.appendChild(card);
+      });
+    }
+
+    renderPartA();
+  </script>
+</body>
+</html>
