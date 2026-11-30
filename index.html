@@ -3,182 +3,490 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kuiz Percubaan STPM Bahasa Melayu (910/1)</title>
+  <title>Portal Latihan Percubaan STPM Bahasa Melayu (910/1)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#f6f8f7',
+            surface: '#ffffff',
+            tealbrand: {
+              DEFAULT: '#0f5c6e',
+              dark: '#0b4452',
+              light: '#e8f3f6',
+            },
+            amberbrand: {
+              DEFAULT: '#d97706',
+              light: '#fef6e7',
+            },
+            emeraldbrand: {
+              DEFAULT: '#15803d',
+              light: '#dcfce7',
+            },
+            crimsonbrand: {
+              DEFAULT: '#b91c1c',
+              light: '#fee2e2',
+            },
+          },
+        },
+      },
+    };
+  </script>
   <style>
     :root {
       color-scheme: light;
-      --primary: #155e75;
-      --primary-dark: #164e63;
-      --accent: #f59e0b;
-      --bg: #f3f7f8;
-      --card: #ffffff;
-      --text: #142b3b;
-      --muted: #617586;
-      --line: #dce7eb;
-      --shadow: 0 14px 40px rgba(19, 54, 70, 0.08);
     }
-
-    * { box-sizing: border-box; }
 
     body {
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(ellipse at 10% 0%, #e2f1f1 0, transparent 34%), var(--bg);
-      color: var(--text);
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 32px 22px;
-      line-height: 1.65;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f6f8f7;
+      background-image:
+        radial-gradient(circle at 8% 0%, rgba(15, 92, 110, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 92% 12%, rgba(217, 119, 6, 0.06) 0%, transparent 34%);
+      color: #132936;
+      line-height: 1.7;
+      overflow-x: hidden;
     }
 
-    h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.25; color: var(--primary-dark); letter-spacing: -0.035em; }
-    p { color: var(--muted); }
-
-    .header {
-      position: relative;
-      overflow: hidden;
-      background: var(--card);
-      padding: 30px;
-      border: 1px solid rgba(220, 231, 235, 0.9);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 22px;
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
     }
 
-    .header::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--primary), #2aa198, var(--accent));
+    .q-text {
+      white-space: pre-line;
+      line-height: 1.75;
     }
 
-    .header > p { max-width: 720px; margin: 0; }
-    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
-    #student-name { grid-column: 1 / -1; }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 13px 15px;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      background: #fbfdfe;
-      color: var(--text);
-      font: inherit;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    .passage-text {
+      white-space: pre-line;
+      line-height: 1.85;
     }
 
-    input:hover, select:hover, textarea:hover { border-color: #a9c3cd; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: #2a8794; background: #fff; box-shadow: 0 0 0 4px rgba(42, 135, 148, 0.13); }
-    select:disabled { background: #f1f5f6; color: #8798a3; cursor: not-allowed; }
-    textarea { min-height: 105px; resize: vertical; margin-top: 8px; }
+    .skema-text {
+      white-space: pre-line;
+      line-height: 1.75;
+    }
 
-    .tabs { display: flex; gap: 10px; margin: 0 0 20px; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: #e9f0f2; }
-    .tab-btn { flex: 1; padding: 12px 16px; border: 0; background: transparent; color: var(--muted); border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; transition: 0.18s ease; }
-    .tab-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.7); color: var(--text); }
-    .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(21, 94, 117, 0.2); }
+    /* Custom subtle scrollbar for sidebar question palette */
+    .palette-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
 
-    .card { background: var(--card); padding: 24px 28px; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 5px 20px rgba(19, 54, 70, 0.045); margin-bottom: 16px; }
-    .q-title { font-weight: 700; margin-bottom: 16px; white-space: pre-line; line-height: 1.7; }
-
-    .opt-btn { display: block; width: 100%; text-align: left; padding: 12px 15px; margin: 9px 0; border: 1px solid var(--line); border-radius: 10px; background: #fcfefe; color: var(--text); cursor: pointer; font: inherit; font-size: 0.96rem; transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; }
-    .opt-btn:hover:not(:disabled) { transform: translateY(-1px); background: #f3f9fa; border-color: #91b7c2; }
-    .opt-btn:focus-visible, button:focus-visible { outline: 3px solid rgba(42, 135, 148, 0.35); outline-offset: 2px; }
-    .opt-btn.selected { border-color: var(--primary); background: #eaf5f6; box-shadow: inset 4px 0 var(--primary); font-weight: 700; }
-    .opt-btn.correct { border-color: #35a66f; background: #e7f7ed; color: #14532d; font-weight: 700; }
-    .opt-btn.wrong { border-color: #dc6b6b; background: #fff0ef; color: #7f1d1d; }
-
-    .action-btn, .continue-btn { background: var(--primary); color: #fff; border: 0; border-radius: 11px; font: inherit; font-weight: 750; cursor: pointer; transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; }
-    .action-btn { padding: 14px 20px; width: 100%; font-size: 1rem; margin-top: 10px; box-shadow: 0 6px 16px rgba(21, 94, 117, 0.17); }
-    .action-btn:hover, .continue-btn:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(21, 94, 117, 0.2); }
-    .skema-btn { background: #147d74; color: #fff; border: 0; padding: 9px 15px; border-radius: 9px; font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; margin-top: 10px; transition: background 0.15s ease; }
-    .skema-btn:hover { background: #10635c; }
-    .skema-box { display: none; margin-top: 14px; padding: 16px; background: #eef9f6; border: 1px solid #cbece0; border-left: 4px solid #168477; border-radius: 10px; white-space: pre-line; font-size: 0.95rem; color: #174d48; }
-
-    .passage-box { background: #fffaf0; border: 1px solid #f0dba7; border-left: 5px solid var(--accent); padding: 22px 24px; border-radius: 14px; margin-bottom: 18px; white-space: pre-line; font-size: 0.96rem; line-height: 1.8; box-shadow: 0 5px 16px rgba(119, 83, 17, 0.04); }
-    #result-box { display: none; background: linear-gradient(135deg, #173d50, #1d5966); color: #fff; padding: 28px; border-radius: 16px; text-align: center; margin-top: 24px; box-shadow: var(--shadow); }
-    #result-box h2 { margin: 0 0 8px; font-size: 1.7rem; }
-    #result-box p { color: #d8e9ed; }
-    .section-heading { font-size: 1.2rem; font-weight: 800; margin: 24px 0 14px; color: var(--primary-dark); }
-    #selection-message { background: #e9f4f7; color: #174e60; border: 1px solid #cfe5ea; padding: 15px 18px; border-radius: 12px; margin-bottom: 20px; }
-
-    .welcome-screen { min-height: calc(100vh - 64px); display: grid; place-items: center; text-align: center; }
-    .welcome-card { position: relative; overflow: hidden; width: min(100%, 700px); box-sizing: border-box; background: var(--card); padding: 58px 42px; border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 24px 70px rgba(19, 54, 70, 0.12); }
-    .welcome-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 7px; background: linear-gradient(90deg, var(--primary), #2aa198, var(--accent)); }
-    .welcome-card h1 { margin-bottom: 16px; font-size: clamp(1.8rem, 5vw, 2.7rem); }
-    .welcome-card p { max-width: 520px; margin: 0 auto 28px; font-size: 1.05rem; }
-    .continue-btn { padding: 14px 34px; font-size: 1rem; box-shadow: 0 6px 16px rgba(21, 94, 117, 0.18); }
-
-    @media (max-width: 600px) {
-      body { padding: 18px 14px; }
-      .welcome-screen { min-height: calc(100vh - 36px); }
-      .welcome-card { padding: 42px 22px; border-radius: 18px; }
-      .header { padding: 24px 20px; border-radius: 16px; }
-      .controls { grid-template-columns: 1fr; gap: 10px; }
-      #student-name { grid-column: auto; }
-      .tabs { flex-direction: column; }
-      .tab-btn { width: 100%; }
-      .card { padding: 20px 18px; }
-      .passage-box { padding: 18px; }
+    .palette-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
-<body>
+<body class="min-h-screen text-[#132936] antialiased">
 
-  <section id="welcome-screen" class="welcome-screen" aria-labelledby="welcome-title">
-    <div class="welcome-card">
-      <h1 id="welcome-title">Selamat Datang Ke Latihan Percubaan STPM Bahasa Melayu 910/1</h1>
-      <p>Bersedia untuk menguji pengetahuan anda? Pilih tahun dan set kertas untuk memulakan latihan.</p>
-      <button class="continue-btn" type="button" onclick="startPractice()">Teruskan</button>
+  <!-- ==================== SKRIN SELAMAT DATANG ==================== -->
+  <section id="welcome-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6" aria-labelledby="welcome-title">
+    <div class="relative overflow-hidden w-full max-w-2xl bg-white border border-slate-200/90 rounded-3xl p-7 sm:p-12 shadow-[0_24px_70px_rgba(15,92,110,0.11)]">
+      <!-- Garis aksen atas portal -->
+      <div class="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-[#0f5c6e] via-[#1b8399] to-[#d97706]"></div>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e8f3f6] text-[#0f5c6e] text-xs sm:text-sm font-bold tracking-wide mb-5">
+        <span>KOD KERTAS 910/1</span>
+        <span aria-hidden="true">•</span>
+        <span>BAHASA MELAYU STPM</span>
+      </div>
+
+      <h1 id="welcome-title" class="text-2xl sm:text-4xl font-extrabold text-[#0b4452] tracking-tight leading-tight mb-4">
+        Selamat Datang Ke Portal Latihan Percubaan STPM Bahasa Melayu 910/1
+      </h1>
+
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-7">
+        Portal pembelajaran kendiri berstruktur untuk calon STPM. Akses koleksi lengkap set percubaan tahun 2026 dan 2027 merangkumi <strong class="text-slate-800 font-semibold">Bahagian A (Objektif)</strong> dengan semakan automatik serta <strong class="text-slate-800 font-semibold">Bahagian B &amp; C (Latihan Kendiri)</strong> lengkap dengan petikan dan skema jawapan.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 text-left">
+        <div class="p-3.5 rounded-2xl bg-[#f6f8f7] border border-slate-200/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#0f5c6e] mb-1">14 Set Kertas</div>
+          <div class="text-xs text-slate-600">Koleksi percubaan negeri &amp; sekolah tahun 2026–2027.</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-[#f6f8f7] border border-slate-200/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#0f5c6e] mb-1">Bahagian A Interaktif</div>
+          <div class="text-xs text-slate-600">Penandaan jawapan segera, peratus markah &amp; palet soalan.</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-[#f6f8f7] border border-slate-200/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#d97706] mb-1">Skema &amp; Ulasan</div>
+          <div class="text-xs text-slate-600">Ruang jawapan tersimpan &amp; pembilang patah perkataan ulasan.</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          id="btn-teruskan"
+          type="button"
+          onclick="startPractice()"
+          class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-[#0f5c6e] hover:bg-[#0b4452] active:scale-[0.99] text-white font-bold text-base shadow-[0_8px_20px_rgba(15,92,110,0.22)] transition cursor-pointer"
+        >
+          <span>Teruskan</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
     </div>
   </section>
 
-  <main id="app-shell" style="display:none;">
-  <div class="header">
-    <h1>Latihan Percubaan STPM Bahasa Melayu 910/1</h1>
-    <p style="margin:0; color:var(--muted);">Langkah 1: pilih tahun. Langkah 2: pilih set kertas yang tersedia. Soalan set pilihan anda akan dipaparkan selepas itu.</p>
-    <div class="controls">
-      <select id="year-selector" onchange="updateSetOptions()" aria-label="Tahun kertas">
-        <option value="" selected>Pilih tahun kertas</option>
-        <option value="2026">Tahun 2026</option>
-        <option value="2027">Tahun 2027</option>
-      </select>
-      <select id="set-selector" onchange="renderCurrentView()" aria-label="Set kertas" disabled>
-        <option value="" selected>Pilih tahun dahulu</option>
-      </select>
-      <input id="student-name" type="text" placeholder="Nama pelajar (pilihan)" autocomplete="name" aria-label="Nama pelajar">
+  <!-- ==================== KERANGKA PORTAL UTAMA ==================== -->
+  <div id="app-shell" class="min-h-screen flex flex-col" style="display: none;">
+
+    <!-- Top Bar Portal -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/90 shadow-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button
+            id="mobile-drawer-btn"
+            type="button"
+            onclick="toggleMobileSidebar()"
+            aria-label="Buka panel navigasi set dan soalan"
+            aria-expanded="false"
+            class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-[#e8f3f6] text-[#0f5c6e] transition cursor-pointer shrink-0"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-[#0f5c6e] text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs">
+              910/1
+            </div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-sm sm:text-base text-[#0b4452] truncate">
+                Portal Latihan Percubaan STPM Bahasa Melayu 910/1
+              </div>
+              <p id="topbar-status" class="text-xs text-slate-500 truncate">
+                Belum memilih set kertas
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="topbar-student-badge" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#fef6e7] text-[#b45309] border border-amber-200/80 text-xs font-semibold">
+            Calon: <span id="topbar-student-name">Pelajar</span>
+          </span>
+
+          <button
+            type="button"
+            onclick="confirmOrResetAllProgress()"
+            class="px-3 py-2 rounded-xl border border-slate-200 hover:border-rose-300 hover:bg-rose-50 text-xs sm:text-sm font-semibold text-slate-600 hover:text-rose-700 transition cursor-pointer"
+          >
+            Set Semula
+          </button>
+
+          <button
+            type="button"
+            onclick="returnToWelcome()"
+            class="px-3 py-2 rounded-xl border border-slate-200 hover:border-[#0f5c6e]/40 hover:bg-[#e8f3f6] text-xs sm:text-sm font-semibold text-[#0f5c6e] transition cursor-pointer"
+          >
+            Halaman Utama
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Notifikasi Dalaman (Pengganti alert/confirm) -->
+    <div id="portal-toast" role="status" aria-live="polite" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#0b4452] text-white text-sm shadow-md">
+        <span id="portal-toast-msg"></span>
+        <div id="portal-toast-actions" class="flex items-center gap-2 shrink-0"></div>
+      </div>
+    </div>
+
+    <!-- Badan Utama: Sidebar + Main Stage -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+        <!-- Latar Belakang Gelap Drawer Mudah Alih -->
+        <div
+          id="sidebar-backdrop"
+          onclick="closeMobileSidebar()"
+          class="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-[1px] lg:hidden hidden"
+          aria-hidden="true"
+        ></div>
+
+        <!-- ==================== SIDEBAR NAVIGATOR ==================== -->
+        <aside
+          id="portal-sidebar"
+          aria-label="Navigator Set dan Soalan"
+          class="fixed inset-y-0 left-0 z-50 w-80 max-w-[88vw] bg-[#f6f8f7] lg:bg-transparent p-4 lg:p-0 overflow-y-auto lg:overflow-visible transition-transform duration-200 -translate-x-full lg:translate-x-0 lg:static lg:w-auto lg:max-w-none lg:col-span-4 xl:col-span-4 space-y-5"
+        >
+          <!-- Tutup Drawer pada Skrin Kecil -->
+          <div class="flex items-center justify-between lg:hidden pb-2 border-b border-slate-200">
+            <span class="font-display font-bold text-sm text-[#0b4452]">Navigator Kertas &amp; Soalan</span>
+            <button
+              type="button"
+              onclick="closeMobileSidebar()"
+              aria-label="Tutup panel navigasi"
+              class="p-2 rounded-lg text-slate-600 hover:bg-slate-200/70 cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Kad Pilihan Tahun, Set & Profil Calon -->
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-[0_8px_24px_rgba(19,41,54,0.05)] space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display font-bold text-base text-[#0b4452]">Pemilihan Kertas</h2>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#e8f3f6] text-[#0f5c6e]">14 Set</span>
+            </div>
+
+            <!-- Langkah 1: Tahun -->
+            <div>
+              <label for="year-selector" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                Langkah 1: Pilih Tahun Kertas
+              </label>
+              <select
+                id="year-selector"
+                onchange="updateSetOptions()"
+                aria-label="Tahun kertas"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-[#0f5c6e]/50 focus:outline-none focus:border-[#0f5c6e] focus:ring-4 focus:ring-[#0f5c6e]/10 text-sm font-medium text-slate-800 transition"
+              >
+                <option value="" selected>Pilih tahun kertas</option>
+                <option value="2026">Tahun 2026 (9 Set Tersedia)</option>
+                <option value="2027">Tahun 2027 (5 Set Tersedia)</option>
+              </select>
+            </div>
+
+            <!-- Langkah 2: Set Kertas -->
+            <div>
+              <label for="set-selector" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                Langkah 2: Pilih Set Kertas
+              </label>
+              <select
+                id="set-selector"
+                onchange="onSetSelectorChange()"
+                aria-label="Set kertas"
+                disabled
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#fbfdfd] disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed hover:border-[#0f5c6e]/50 focus:outline-none focus:border-[#0f5c6e] focus:ring-4 focus:ring-[#0f5c6e]/10 text-sm font-medium text-slate-800 transition"
+              >
+                <option value="" selected>Pilih tahun dahulu</option>
+              </select>
+            </div>
+
+            <!-- Senarai Pantas Set Mengikut Tahun -->
+            <div id="quick-set-list-wrap" class="hidden pt-1">
+              <div class="text-xs font-semibold text-slate-500 mb-2">Senarai Set Tahun Dipilih:</div>
+              <div id="quick-set-list" class="max-h-48 overflow-y-auto palette-scroll space-y-1.5 pr-0.5"></div>
+            </div>
+
+            <!-- Nama Pelajar -->
+            <div class="pt-1 border-t border-slate-100">
+              <label for="student-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                Nama Calon / Pelajar (Pilihan)
+              </label>
+              <input
+                id="student-name"
+                type="text"
+                placeholder="Contoh: Nurul Aina Binti Razak"
+                autocomplete="name"
+                aria-label="Nama pelajar"
+                oninput="handleStudentNameInput()"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-[#0f5c6e]/50 focus:outline-none focus:border-[#0f5c6e] focus:ring-4 focus:ring-[#0f5c6e]/10 text-sm text-slate-800 transition"
+              />
+            </div>
+          </div>
+
+          <!-- Palet Soalan & Kemajuan Bahagian A -->
+          <div id="question-palette-card" class="hidden bg-white border border-slate-200/90 rounded-2xl p-5 shadow-[0_8px_24px_rgba(19,41,54,0.05)]">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-display font-bold text-sm text-[#0b4452]">Palet Soalan Bahagian A</h3>
+              <span id="palette-progress-text" class="text-xs font-bold text-[#0f5c6e]">0 / 0 dijawab</span>
+            </div>
+
+            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden mb-3.5">
+              <div id="palette-progress-bar" class="h-full bg-[#0f5c6e] rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 text-[11px] font-medium text-slate-600 mb-3">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-[#0f5c6e] inline-block"></span> Dijawab
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Belum dijawab
+              </span>
+              <span id="legend-graded" class="hidden items-center gap-3">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded bg-[#15803d] inline-block"></span> Betul
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded bg-[#b91c1c] inline-block"></span> Salah
+                </span>
+              </span>
+            </div>
+
+            <div id="question-palette-grid" class="grid grid-cols-6 gap-1.5 max-h-56 overflow-y-auto palette-scroll pr-0.5"></div>
+          </div>
+        </aside>
+
+        <!-- ==================== LAMAN KANDUNGAN UTAMA ==================== -->
+        <main class="lg:col-span-8 xl:col-span-8 min-w-0">
+
+          <!-- Mesej Panduan Awal / Pemilihan -->
+          <div
+            id="selection-message"
+            role="status"
+            aria-live="polite"
+            class="bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 shadow-[0_8px_24px_rgba(19,41,54,0.05)]"
+          >
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-[#e8f3f6] text-[#0f5c6e] flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="font-display font-bold text-lg text-[#0b4452] mb-1">Mulakan Sesi Latihan Anda</h2>
+                <p id="selection-message-text" class="text-sm sm:text-base text-slate-600">
+                  Pilih tahun kertas untuk melihat set yang tersedia.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sepanduk Konteks Set & Tab Bahagian -->
+          <div id="active-workspace-header" class="hidden space-y-4 mb-6">
+            <div class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-[0_8px_24px_rgba(19,41,54,0.05)]">
+              <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                  <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#d97706] mb-1">
+                    <span id="active-year-badge">TAHUN</span>
+                    <span aria-hidden="true">•</span>
+                    <span>STPM BAHASA MELAYU 910/1</span>
+                  </div>
+                  <h2 id="selected-set-heading" class="font-display font-extrabold text-xl sm:text-2xl text-[#0b4452] leading-snug"></h2>
+                  <p id="active-section-subtitle" class="text-xs sm:text-sm text-slate-500 mt-1"></p>
+                </div>
+
+                <!-- Kawalan Pantas Mengikut Bahagian -->
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    id="btn-jump-unanswered"
+                    type="button"
+                    onclick="jumpToNextUnanswered()"
+                    class="px-3.5 py-2 rounded-xl border border-[#0f5c6e]/25 bg-[#e8f3f6] hover:bg-[#d8ebf0] text-[#0b4452] text-xs font-bold transition cursor-pointer"
+                  >
+                    Soalan Belum Dijawab
+                  </button>
+
+                  <button
+                    id="btn-toggle-all-skema"
+                    type="button"
+                    onclick="toggleAllSkema()"
+                    class="hidden px-3.5 py-2 rounded-xl border border-teal-700/25 bg-teal-50 hover:bg-teal-100 text-teal-900 text-xs font-bold transition cursor-pointer"
+                  >
+                    Buka / Tutup Semua Skema
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab Bahagian A / B / C -->
+            <nav id="quiz-tabs" aria-label="Pilihan Bahagian Kertas" class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#e7eff1] border border-slate-200/80">
+              <button
+                id="tab-a"
+                type="button"
+                onclick="switchTab('a')"
+                aria-current="page"
+                class="tab-btn py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-center transition cursor-pointer bg-[#0f5c6e] text-white shadow-sm"
+              >
+                Bahagian A (Objektif)
+              </button>
+              <button
+                id="tab-b"
+                type="button"
+                onclick="switchTab('b')"
+                class="tab-btn py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-center transition cursor-pointer text-slate-600 hover:bg-white/80 hover:text-slate-900"
+              >
+                Bahagian B (Latihan Kendiri)
+              </button>
+              <button
+                id="tab-c"
+                type="button"
+                onclick="switchTab('c')"
+                class="tab-btn py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-center transition cursor-pointer text-slate-600 hover:bg-white/80 hover:text-slate-900"
+              >
+                Bahagian C (Latihan Kendiri)
+              </button>
+            </nav>
+          </div>
+
+          <!-- ==================== BAHAGIAN A (OBJEKTIF) ==================== -->
+          <section id="view-a" class="hidden space-y-4" aria-label="Soalan Bahagian A">
+            <div id="quiz-container" class="space-y-4"></div>
+
+            <div class="pt-2">
+              <button
+                id="submit-btn"
+                type="button"
+                onclick="submitQuiz()"
+                class="w-full py-4 px-6 rounded-2xl bg-[#0f5c6e] hover:bg-[#0b4452] active:scale-[0.995] text-white font-display font-extrabold text-base shadow-[0_10px_24px_rgba(15,92,110,0.2)] transition cursor-pointer"
+              >
+                Hantar Jawapan Bahagian A
+              </button>
+            </div>
+
+            <!-- Kad Keputusan Bahagian A -->
+            <div
+              id="result-box"
+              class="hidden rounded-2xl bg-gradient-to-br from-[#0b4452] via-[#0f5c6e] to-[#166d82] text-white p-6 sm:p-8 shadow-[0_18px_45px_rgba(11,68,82,0.25)]"
+            >
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold uppercase tracking-wider mb-2">
+                    Keputusan Bahagian A
+                  </span>
+                  <h2 id="score-text" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight"></h2>
+                  <p id="student-summary" class="text-sm sm:text-base text-cyan-100 mt-1.5"></p>
+                  <p id="answered-breakdown" class="text-xs text-cyan-200/90 mt-1"></p>
+                </div>
+
+                <div class="shrink-0">
+                  <button
+                    type="button"
+                    onclick="resetPartA()"
+                    class="px-5 py-3 rounded-xl bg-white hover:bg-amber-50 text-[#0b4452] font-bold text-sm shadow-sm transition cursor-pointer"
+                  >
+                    Ulang Semula Bahagian A
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== BAHAGIAN B & C (LATIHAN KENDIRI) ==================== -->
+          <section id="view-bc" class="hidden space-y-5" aria-label="Soalan Bahagian B dan C">
+            <div id="bc-container" class="space-y-4"></div>
+          </section>
+
+        </main>
+      </div>
     </div>
   </div>
-
-  <div id="selection-message" role="status" aria-live="polite">Pilih tahun kertas untuk melihat set yang tersedia.</div>
-
-  <div id="selected-set-heading" class="section-heading" style="display:none; margin-top:0;"></div>
-
-  <div class="tabs" id="quiz-tabs" style="display:none;">
-    <button class="tab-btn active" id="tab-a" onclick="switchTab('a')">Bahagian A (Objektif)</button>
-    <button class="tab-btn" id="tab-b" onclick="switchTab('b')">Bahagian B (Latihan Kendiri)</button>
-    <button class="tab-btn" id="tab-c" onclick="switchTab('c')">Bahagian C (Latihan Kendiri)</button>
-  </div>
-
-  <div id="view-a">
-    <div id="quiz-container"></div>
-    <button class="action-btn" id="submit-btn" onclick="submitQuiz()">Hantar Jawapan Bahagian A</button>
-    <div id="result-box">
-      <h2 id="score-text"></h2>
-      <p id="student-summary"></p>
-      <button onclick="renderPartA()" style="margin-top:12px; padding:10px 20px; border-radius:8px; border:none; cursor:pointer; font-weight:600;">Ulang Semula Bahagian A</button>
-    </div>
-  </div>
-
-  <div id="view-bc" style="display:none;">
-    <div id="bc-container"></div>
-  </div>
-  </main>
 
   <script>
     const allSets = {
@@ -585,7 +893,7 @@
           { q: "33. I: [r] | II: [x]\n(a) Apakah nama konsonan I dan II di atas? [2m]\n(b) Jelaskan cara penghasilan bunyi I. [2m]", skema: "(a) (i) I: Getaran gusi bersuara [1] | (ii) II: Geseran lelangit lembut tak bersuara [1].\n(b) Lelangit lembut dinaikkan untuk menutup rongga hidung; hujung/depan lidah dirapatkan pada gusi untuk menyekat laluan udara; udara yang keluar menggetarkan lidah; pita suara bergetar [2]." },
           { q: "34. P: Pul[au] | Q: L[au]t\n(a) Namakan bunyi yang bergaris pada perkataan P dan Q. [2m]\n(b) Jelaskan perbezaan bunyi yang bergaris pada perkataan P dan Q. [2m]", skema: "(a) (i) P: Diftong [1] | (ii) Q: Vokal rangkap [1].\n(b) Diftong ialah geluncuran yang berlaku pada dua huruf vokal dalam satu suku kata manakala vokal rangkap ialah kehadiran dua bunyi vokal secara berturutan yang membentuk dua suku kata secara berasingan [2]." },
           { q: "35. Ghaib\nTranskripsikan perkataan di atas dengan menggunakan Abjad Fonetik Antarabangsa. [2m]", skema: "[ɣa.ib] [2]" },
-          { q: "36. [to.loŋ di.am, pə.pə.riʔ.sa.ʔan sə.daŋ bər.laɲ.suŋ]\nBerdasarkan sebutan baku bahasa Melayu, betulkan kesalahan transkripsi fonetik dalam ayat di atas menggunakan IPA. [2m]", skema: "[to.loŋ di.jam pə.pə.riʔ.sa.ʔan sə.daŋ bər.laŋ.suŋ] [2]" },
+          { q: "36. [to.loŋ di.am, pə.pə.riʔ.sa.ʔan sə.daŋ bər.laɲ.suŋ]\nBerdasarkan sebutan baku bahasa Melayu, betulkan kesalahan transkripsi fonetik dalam ayat di atas dengan menggunakan IPA. [2m]", skema: "[to.loŋ di.jam pə.pə.riʔ.sa.ʔan sə.daŋ bər.laŋ.suŋ] [2]" },
           { q: "37. (a) Nyatakan definisi bagi:\n(i) Fonemik [1m]\n(ii) Suku kata [1m]\n(b) Berikan satu contoh pasangan minimal. [1m]", skema: "(a) (i) Fonemik: Kajian yang memfokuskan analisis sistem bunyi bahasa tertentu untuk mengenal pasti fonem bagi membina sistem tulisan [1].\n(ii) Suku kata: Kumpulan bunyi yang terdiri daripada vokal dan konsonan yang membentuk perkataan [1].\n(b) Contoh (pilih 1): tulang-dulang / pakar-bakar / tandan-dandan / mayang-wayang / talam-dalam [1]." },
           { q: "38. /botak/ → [bo.taʔ]\n(a) Nyatakan proses fonologi yang berlaku. [1m]\n(b) Apakah syarat lingkungan bagi proses fonologi di atas? [1m]", skema: "(a) Perubahan (pembentukan hentian glotis) [1].\n(b) Berlaku pembentukan hentian glotis pada suku kata akhir perkataan apabila diakhiri oleh konsonan /k/ [1]." },
           { q: "39. I: Semua | II: Bintang | III: Import\nTulis struktur suku kata bagi perkataan I, II, dan III di atas. [3m]", skema: "(a) I (Semua): KV + KV + V [1]\n(b) II (Bintang): KVK + KVK [1]\n(c) III (Import): VK + KVKK (Skema Kelantan: KVK + KVKK) [1]" },
@@ -743,408 +1051,1185 @@
           { q: "35. I: [z] | II: [dʒ]\n(a) Apakah nama konsonan I dan II di atas?\n(i) I [1m]\n(ii) II [1m]\n(b) Jelaskan cara penghasilan bunyi II. [2m]", skema: "(a) (i) I: Geseran gusi bersuara [1M]\n(ii) II: Letusan lelangit keras bersuara [1M]\n(b) Terima mana-mana 2 jawapan: Udara keluar dari paru-paru; Pita suara bergetar; Lelangit lembut dinaikkan untuk menutup rongga hidung; Depan lidah dinaikkan menyekat laluan udara; Udara dilepaskan perlahan-lahan. [2M]" },
           { q: "36. (a) mukmin — Transkripsikan perkataan di atas dengan menggunakan abjad fonetik antarabangsa. [1m]\n(b) Pantai di kampung itu sangat cantik. — Transkripsikan ayat di atas dengan menggunakan abjad fonetik antarabangsa. [2m]", skema: "(a) [muʔ.min] [1M]\n(b) [pan.taj di. kam.puŋ i.tu sa.ŋāt tʃan.tiʔ] [2M]" },
           { q: "37. (a) X: pa.kar - paʔ.sa | Y: satu - batu\nApakah istilah bagi kelainan fonem yang bergaris dalam X dan Y?\n(i) X [1m]\n(ii) Y [1m]\n(b) Berikan satu contoh variasi bebas. [1m]", skema: "(a) (i) X: alofon [1M]\n(ii) Y: pasangan minimal [1M]\n(b) agama-ugama / gersang-kersang / gerutu-kerutu [1M]" },
-          { q: "38. S: Musim, mengikut, mewah, naik | T: Berehat, beracun, berasa, beramai\n(a) Apakah proses fonologi yang berlaku pada S dan T di atas?\n(i) S [1m]\n(ii) T [1m]\n(b) Apakah syarat lingkungan bagi proses fonologi S di atas? [1m]", skema: "(a) (i) S: proses perubahan / perubahan [1M]\n(ii) T: proses pengguguran / pengguguran [1M]\n(b) Fonem vokal berada selepas bunyi nasal (konsonan sengauan) / Berlaku di sempadan awalan apabila kata dasar dimulai dengan bunyi vokal menerima imbuhan awalan yang mempunyai konsonan nasal / Penyengauan bersifat progresif apabila ciri nasal boleh disebarkan melewati konsonan /w/, /y/, /h/. [1M]" },
-          { q: "39. I: semua | II: import\nTulis struktur kata bagi perkataan I dan II di atas.\n(a) I [1m]\n(b) II [1m]", skema: "(a) I: KV+KV+KV [1M]\n(b) II: VK+KVKK [1M]" },
-          { q: "40. Wah! Cantiknya halaman rumah kamu, puji Ani kepada Shila.\n(a) Tulis semula ayat di atas dengan menggunakan tanda baca yang betul. [2m]\n(b) Berdasarkan ayat di atas, berikan dua contoh perkataan yang menepati pola keselarasan vokal Bahasa Melayu yang menggunakan pola keselarasan:\n(i) (a-i) [1m]\n(ii) (u-a) [1m]", skema: "(a) \"Wah, cantiknya halaman rumah kamu!\" puji Ani kepada Shila. [2M]\n(b) (i) (a-i): cantik [1M]\n(ii) (u-a): rumah [1M]" },
-          { q: "41. (Bahagian C) Jelaskan maksud frasa sikap individualistik akan menggugat keharmonian... (baris 2) [2m]", skema: "Sikap mementingkan diri sendiri akan menjejaskan hubungan baik. [2M]" },
-          { q: "42. (Bahagian C) Apakah adab yang perlu diamalkan dalam kehidupan berjiran? [4m]", skema: "a) Sentiasa mewujudkan suasana kemesraan melalui usaha kenal-mengenal dan saling menghormati. [1M]\nb) Menjaga perasaan jiran dengan menjaga tutur kata dan tingkah laku. [1M]\nc) Berusaha untuk mewujudkan suasana yang sejahtera dan ceria dalam kehidupan berjiran. [1M]\nd) Mengamalkan sikap prihatin dan menghulurkan pertolongan kepada jiran yang sedang ditimpa musibah. [1M]" },
-          { q: "43. (Bahagian C) Mengapakah hubungan yang baik sesama jiran mesti dihargai dalam kehidupan bermasyarakat? [4m]", skema: "(a) Dapat mewujudkan suasana harmoni, aman dan sejahtera. [1M]\n(b) Jiran ialah orang yang paling dekat dengan kita tatkala kita memerlukan pertolongan akibat ditimpa bencana atau musibah. [1M]\n(c) Mencetuskan toleransi dan keharmonian hidup bermasyarakat. [1M]\n(d) Sesuatu pekerjaan dapat dilaksanakan dengan cepat dan lancar dengan bantuan jiran tetangga. [1M]\n(e) Mewujudkan masyarakat yang bersatu padu dan perpaduan antara kaum menjadi lebih utuh. [1M]" },
-          { q: "44. (Bahagian C) Huraikan faktor-faktor semangat kejiranan kini semakin longgar dalam kalangan anggota masyarakat. [5m]", skema: "(a) Sesetengah anggota masyarakat kini lebih mengutamakan keluarga sendiri dan kerjaya masing-masing. [1M]\n(b) Ada ibu bapa yang tidak menggalakkan anak-anak mereka bergaul dengan anak-anak jiran yang berlainan kaum. [1M]\n(c) Tiada aktiviti rukun tetangga di sesetengah kawasan kediaman. [1M]\n(d) Amalan bergotong-royong dalam majlis kenduri dan sebagainya semakin ditinggalkan. [1M]\n(e) Tiada pemimpin masyarakat setempat yang berupaya untuk mengadakan program yang dapat memperkukuh hubungan dan menyatukan masyarakat. [1M]" },
-          { q: "45. (Bahagian C - Ulasan <= 200 patah perkataan) Persatuan penduduk kawasan perumahan dan anggota masyarakat kampung perlu bertindak secara proaktif untuk memastikan semangat kejiranan dalam kalangan penduduk setempat tidak luntur. (baris 26 hingga 27) Berikan ulasan anda tentang maklumat di atas dengan memperincikan aktiviti yang wajar dilaksanakan oleh penduduk setempat untuk memperkukuh semangat kejiranan. Panjang ulasan anda hendaklah tidak melebihi 200 patah perkataan. [25m]", skema: "Pemarkahan: 4 Isi (4 x 5m = 20m: IU [2m] + HIU [1m] + C [1m] + HC [1m]) + Bahasa [5m] (Pilih mana-mana 4 isi):\n- Idea 1: Penduduk kawasan perumahan atau kampung melaksanakan aktiviti gotong-royong (membersihkan kawasan perumahan, tanah perkuburan dan taman permainan).\n- Idea 2: Para penduduk perlu mengaktifkan institusi rukun tetangga (menyediakan jadual rondaan dan bergilir-gilir menjaga kawasan perumahan).\n- Idea 3: Penduduk setempat perlu mengadakan aktiviti ziarah-menziarahi sesama penduduk (bacaan Yasin atau majlis tahlil bulanan secara bergilir-gilir).\n- Idea 4: Penduduk setempat perlu mengadakan Hari Keluarga pada peringkat taman atau kampung (pertandingan sukaneka pelbagai peringkat umur).\n- Idea 5: Persatuan penduduk mengumpulkan maklumat penghuni taman atau kampung (nama, nombor telefon, pekerjaan dan waris).\n- Idea 6: Penduduk setempat mengadakan rumah terbuka semasa musim perayaan (Hari Raya Aidilfitri, Tahun Baharu Cina dan Deepavali)." }
+          { q: "38. [mə.ŋə.lap] | [mə.ŋə.pam] | [mə.ŋə.bom]\nBerdasarkan contoh perkataan di atas:\n(a) Nyatakan proses fonologi yang berlaku. [1m]\n(b) Apakah syarat lingkungan bagi proses fonologi di atas? [1m]", skema: "(a) Penyisipan schwa. [1M]\n(b) Kata dasarnya bersuku kata tunggal / sempadan awalan dan kata dasar ekasuku. [1M]" },
+          { q: "39. I: Penjagaan | II: Transkrip | III: Cendekiawan\nTulis struktur suku kata bagi perkataan I, II dan III di atas. [3m]", skema: "(a) I: KV + KVK + KV + KVK [1M]\n(b) II: KKVKK + KKVK [1M]\n(c) III: KVK + KV + KV + KV + V + KVK [1M]" },
+          { q: "40. (a) Tuliskan dua contoh kata majmuk yang terpisah dengan menggunakan tanda baca yang betul. [2m]\n(b) Berikan dua perkataan menepati keselarasan vokal bahasa Melayu yang bermula dengan vokal depan. [2m]", skema: "(a) air mata / rumah tangga / kaki bangku [2M]\n(b) ingat / elok / anak [2M]" },
+          { q: "41. (Bahagian C) Jelaskan maksud frasa:\n(a) \"...akan menggugat keharmonian hidup bermasyarakat.\" (Baris 3-4) [2m]\n(b) \"...sikap seperti ini masih mendarah dan mendaging...\" (Baris 22-23) [2m]", skema: "(a) Akan mengganggu gugat / merosakkan / menjejaskan kedamaian / ketenteraman hidup dalam kalangan masyarakat. [2M]\n(b) Perangai / amalan sedemikian masih sebati / menjadi kebiasaan / kekal dalam diri. [2M]" },
+          { q: "42. (Bahagian C) Jelaskan dua sifat yang merenggangkan hubungan kejiranan. [4m]", skema: "1. Sikap individualistik: hanya mementingkan diri sendiri tanpa mengambil peduli terhadap jiran sekeliling. [2M]\n2. Bersikap hidung tinggi: bersikap sombong atau angkuh terhadap jiran tetangga. [2M]" },
+          { q: "43. (Bahagian C) Nyatakan tiga kepentingan hidup berjiran seperti yang dinyatakan dalam petikan. [3m]", skema: "1. Dapat mewujudkan suasana harmoni dan aman. [1M]\n2. Dapat memberikan pertolongan tatkala ditimpa bencana atau musibah. [1M]\n3. Mencetuskan toleransi dan keharmonian hidup / sesuatu pekerjaan dapat dilaksanakan dengan cepat dan lancar / mewujudkan masyarakat bersatu padu dan perpaduan antara kaum lebih utuh. [1M]" },
+          { q: "44. (Bahagian C) Apakah faktor-faktor yang menyebabkan semangat kejiranan semakin luntur pada masa kini? [4m]", skema: "1. Lebih mengutamakan keluarga sendiri dan kerjaya. [1M]\n2. Ibu bapa tidak menggalakkan anak-anak bergaul dengan anak jiran yang berlainan kaum. [1M]\n3. Tiadanya aktiviti rukun tetangga di sesetengah kawasan kediaman / amalan bergotong-royong dalam majlis kenduri dan sebagainya sudah semakin ditinggalkan. [1M]\n4. Tiadanya pemimpin masyarakat setempat yang berupaya untuk mengadakan program yang dapat memperkukuh hubungan dan menyatukan masyarakat. [1M]" },
+          { q: "45. (Bahagian C - Ulasan <= 200 patah perkataan) \"Kita sebagai rakyat Malaysia haruslah bersatu dalam usaha untuk memupuk semangat kejiranan antara rakyat demi mencapai perpaduan kaum...\" (Baris 28-29) Berikan ulasan anda tentang usaha-usaha untuk memupuk semangat kejiranan dalam kalangan masyarakat majmuk di negara kita. Panjang jawapan anda hendaklah tidak melebihi 200 patah perkataan. [25m]", skema: "Pemarkahan: 4 Isi (4 x 5m = 20m: Idea Utama [2m] + Huraian Idea [1m] + Contoh [1m] + Huraian Contoh [1m]) + Bahasa [5m]:\n- Mengadakan aktiviti gotong-royong: penduduk membersihkan kawasan perumahan atau balai raya secara bersama-sama seperti membersihkan longkang dan menanam pokok bunga.\n- Menganjurkan program kemasyarakatan / rumah terbuka: sambutan hari perayaan seperti Hari Raya Aidilfitri, Tahun Baru Cina dan Deepavali diadakan secara terbuka untuk semua kaum.\n- Mengaktifkan Kawasan Rukun Tetangga (KRT) / rondaan keselamatan: penduduk bergilir-gilir menjalankan rondaan malam atau program komuniti setempat.\n- Menyertai aktiviti sukan dan riadah komuniti: mengadakan perlawanan bola sepak, badminton atau senamrobik di taman perumahan.\n- Amalan ziarah-menziarahi dan bertanya khabar: mengunjungi jiran yang sakit, kematian atau baru berpindah.\n- Menggunakan platform komunikasi komuniti: mewujudkan kumpulan WhatsApp kejiranan atau papan maklumat komuniti untuk berkongsi maklumat dan bantuan." }
         ]
       },
       set12: {
         partA: [
-          { q: "1. Apakah definisi bidang fonetik?", opts: ["A. Kajian tentang sistem bunyi sesuatu bahasa.", "B. Kajian tentang fungsi-fungsi bunyi dalam bahasa.", "C. Kajian tentang bunyi bahasa yang dituturkan oleh manusia.", "D. Kajian tentang bunyi bahasa yang dihasilkan oleh alat pertuturan manusia."], ans: 2 },
-          { q: "2. Apakah peranan pita suara dalam pertuturan?", opts: ["A. Menggetarkan aliran udara", "B. Mengawal kadar pernafasan", "C. Memproses makna perkataan", "D. Menyaring udara yang disebut"], ans: 3 },
-          { q: "3. • Lidah dinaikkan separuh tinggi\n• Lelangit lembut dinaikkan untuk menutup rongga hidung\n• Udara keluar dari paru-paru keluar melalui rongga mulut tanpa sekatan\n• Keadaan bibir terbundar\n\nPasangan perkataan yang manakah kedua-duanya mengandungi bunyi vokal yang terhasil dengan cara di atas?", opts: ["A. Alas, sikit", "B. Utus, obor", "C. Dodol, bolos", "D. Kuyup, dusun"], ans: 2 },
-          { q: "4. Pasangan bunyi yang manakah yang kedua-duanya merupakan vokal sempit?", opts: ["A. [i], [e]", "B. [o], [a]", "C. [i], [u]", "D. [u], [o]"], ans: 2 },
-          { q: "5. Perkataan yang manakah yang mengandungi vokal tengah pada suku kata pertama dan vokal depan separuh sempit pada suku kata kedua?\nI. Meter, tempe\nII. Keledek, merdeka\nIII. Sengketa, generasi\nIV. Selendang, pendeta", opts: ["A. I dan II", "B. I dan III", "C. II dan IV", "D. III dan IV"], ans: 2 },
-          { q: "6. Sengauan — Bibir (X) | Lelangit keras (Y)\nPasangan perkataan yang manakah mengandungi bunyi yang diwakili oleh X dan Y?", opts: ["A. X: Pulau | Y: Tangga", "B. X: Rendam | Y: Nyenyak", "C. X: Nyanyi | Y: Padam", "D. X: Jurang | Y: Syair"], ans: 1 },
-          { q: "7. Pasangan perkataan yang manakah suku kata praakhirnya dimulai oleh konsonan tidak bersuara?", opts: ["A. Pencuci, tadah", "B. Segak, lembayung", "C. Pengorek, perintang", "D. Gelombang, petunjuk"], ans: 0 },
-          { q: "8. • Udara tersekat pada pita suara\n• Pita suara tidak bergetar\n• Lelangit lembut dinaikkan\n• Sekatan udara dilepaskan secara berterusan\n\nPerkataan yang manakah yang mengandungi bunyi yang dihasilkan dengan cara di atas?", opts: ["A. Tarikh", "B. Ghaib", "C. Halang", "D. Sangkar"], ans: 2 },
-          { q: "9. Jenis konsonan & Contoh perkataan:\nI. Sisian gusi (R: Bekal) | II. Geseran gusi (S: Sekolah) | III. Letupan lelangit lembut bersuara (Q: Ragam) | IV. Separuh vokal lelangit keras (P: Payung)\n\nPadanan yang manakah yang betul antara jenis konsonan dengan contoh perkataannya?", opts: ["A. I-R, II-S, III-Q, IV-P", "B. I-S, II-P, III-Q, IV-R", "C. I-Q, II-P, III-S, IV-R", "D. I-R, II-Q, III-P, IV-S"], ans: 0 },
-          { q: "10. Persamaan bunyi [t], [d], dan [n] ialah ketiga-tiganya dihasilkan dengan", opts: ["A. getaran pada pita suara", "B. udara dilepaskan serta-merta", "C. keadaan lelangit lembut dinaikkan", "D. udara disekat pada titik artikulasi yang sama"], ans: 3 },
-          { q: "11. Konsonan pinjaman geseran mengikut daerah artikulasi:\nI: Bibir-gigi | II: Gusi-Lelangit keras | III: Lelangit lembut | IV: Rongga tekak\n\nPasangan yang manakah yang betul antara konsonan pinjaman I, II, III dan IV di atas?", opts: ["A. I: [v], II: [z], III: [ɣ], IV: [x]", "B. I: [f], II: [ʃ], III: [x], IV: [h]", "C. I: [f], II: [z], III: [x], IV: [ʔ]", "D. I: [v], II: [ɣ], III: [z], IV: [q]"], ans: 1 },
-          { q: "12. I: [ʃ] | II: [ɣ] | III: [x]\nPadanan yang manakah yang betul bagi perkataan yang mengandungi bunyi konsonan I, II, dan III di atas?", opts: ["A. I: Pensyarah | II: Akhlak | III: Baik", "B. I: Syarikat | II: Ghaib | III: Makrifah", "C. I: Isyarat | II: Maghrib | III: Khaliq", "D. I: Masyarakat | II: Khairat | III: Quran"], ans: 2 },
-          { q: "13. Kumpulan perkataan yang manakah yang kesemuanya mengandungi bunyi diftong?", opts: ["A. Bau, kain, ajaib", "B. Tauge, suai, dodoi", "C. Elaun, koir, terurai", "D. Aloi, mastautin, baur"], ans: 1 },
-          { q: "14. Pasangan perkataan yang manakah sewaktu penghasilannya, depan lidah berada pada kedudukan rendah, kemudian lidah digeluncurkan ke arah lelangit lembut?\nI. Sepoi, salai\nII. Garau, aura\nIII. Fauna, beliau\nIV. Sungai, halau", opts: ["A. I dan II", "B. I dan III", "C. II dan III", "D. III dan IV"], ans: 2 },
-          { q: "15. Ayat yang manakah yang mengandungi vokal rangkap?", opts: ["A. Dinding rumah usang itu telah dimakan oleh anai-anai.", "B. Pelajar yang menerima biasiswa dikehendaki membuka akaun bank.", "C. Kemarau yang berpanjangan akan memberikan kesan negatif kepada hidupan.", "D. Hutan paya bakau akan musnah sekiranya tidak dipelihara dengan bersungguh-sungguh."], ans: 1 },
-          { q: "16. Pernyataan yang manakah yang benar tentang konsonan rangkap?", opts: ["A. Boleh hadir di awal perkataan pinjaman sahaja.", "B. Dua huruf konsonan dengan satu lambang bunyi.", "C. Boleh hadir dalam perkataan asli bahasa Melayu.", "D. Setiap huruf boleh berdiri sendiri sebagai lambang setiap satu bunyi konsonan."], ans: 3 },
-          { q: "17. Kumpulan perkataan yang manakah yang kesemuanya mengandungi digraf?", opts: ["A. Nganga, sanggul, amoi", "B. Khairat, struktur, syarikat", "C. Sarang, nyanyuk, stadium", "D. Musyrikin, nyonya, baligh"], ans: 3 },
-          { q: "18. Apakah tujuan utama transkripsi fonetik dalam sebutan baku?", opts: ["A. Menukar tulisan jawi kepada rumi", "B. Membezakan kata pinjaman dengan kata asli", "C. Menyeragamkan ejaan mengikut dialek tempatan", "D. Mewakili sebutan sebenar mengikut sistem bunyi bahasa Melayu baku"], ans: 3 },
-          { q: "19. I: Tanggungjawab | II: Pancaroba\nYang manakah transkripsi fonetik yang betul bagi perkataan I dan II di bawah?", opts: ["A. I: [taŋ.guŋ.dʒa.wab] | II: [pan.tʃa.ro.ba]", "B. I: [tang.gung.ja.wab] | II: [pan.ca.roba]", "C. I: [tan.gun.ja.wab] | II: [pan.tʃa.ro.ba]", "D. I: [taŋ.gun.dʒa.wab] | II: [pan.tʃa.ro.ba]"], ans: 0 },
-          { q: "20. Pernyataan manakah yang benar tentang konsep fonologi?", opts: ["A. Kajian tentang cara penghasilan bunyi bahasa.", "B. Ilmu yang mengkaji bunyi bahasa yang dihasilkan oleh alat pertuturan manusia.", "C. Kajian tentang alat pertuturan manusia yang digunakan dalam penghasilan bunyi bahasa.", "D. Cabang ilmu linguistik yang mengkaji bunyi bahasa dan fungsinya dalam sistem bunyi sesuatu bahasa."], ans: 3 },
-          { q: "21. Antara berikut, yang manakah bukan ciri dasar sebutan baku?", opts: ["A. Huruf yang dieja mesti disebut", "B. Tidak dipengaruhi loghat daerah", "C. Boleh menggugurkan huruf akhir", "D. Setiap suku kata disebut dengan jelas"], ans: 2 },
-          { q: "22. Yang berikut benar tentang struktur suku kata asli bahasa Melayu, kecuali", opts: ["A. boleh bermula dengan vokal", "B. setiap suku kata mesti ada vokal", "C. boleh berakhir dengan konsonan", "D. tiga konsonan boleh hadir berturut-turut"], ans: 3 },
-          { q: "23. I: KVK+KVK | II: KV+KV+KV+KVK\nPerkataan yang manakah susunan pola suku katanya menepati pola I dan II?", opts: ["A. I: Haiwan | II: Pelampung", "B. I: Boikot | II: Masyarakat", "C. I: Pulau | II: Mesyuarat", "D. I: Bawang | II: Nyanyian"], ans: 1 },
-          { q: "24. Kumpulan perkataan yang manakah yang mengalami penyisipan geluncuran dalam sebutan pertuturan harian?", opts: ["A. Siul, buah, saat", "B. Biak, tuak, taun", "C. Muat, haus, hias", "D. Tuang, siang, kuah"], ans: 3 },
-          { q: "25. Pasangan yang manakah betul bagi perkataan dan proses fonologinya.", opts: ["A. Mainan — Pembentukan hentian glotis", "B. Mengepos — Penyisipan geluncuran", "C. Faedah — Penyisipan glotis", "D. Gelembung — Asimilasi nasal"], ans: 2 },
-          { q: "26. • Tanah\n• Benua\n\nPerkataan di atas merujuk kepada proses perubahan?", opts: ["A. Pembentukan hentian glotis", "B. Asimilasi nasal", "C. Penyengauan", "D. Penyisipan"], ans: 2 },
-          { q: "27. Yang manakah benar tentang pola keselarasan vokal dalam sistem ejaan baharu bahasa Melayu?", opts: ["A. Keselarasan vokal melibatkan ejaan kata pinjaman.", "B. Keselarasan vokal wujud dalam tiga suku kata sesuatu kata dasar.", "C. Keselarasan vokal melibatkan suku kata sebelum prakhir dan akhir tertutup.", "D. Keselarasan vokal melibatkan suku kata praakhir dan suku kata akhir tertutup."], ans: 1 },
-          { q: "28. Yang manakah perkataan yang ejaannya tidak menepati pola keselarasan vokal bahasa Melayu?", opts: ["A. Elok", "B. Buih", "C. Kulat", "D. Tulen"], ans: 3 },
-          { q: "29. Antara yang berikut, yang manakah perkataan yang mengandungi kesalahan ejaan?", opts: ["A. Syamil kelaparan sepanjang hari kerana wang sakunya tercicir.", "B. Tanaman yang kau usahakan tidak berjaya kerana sering diserang oleh haiwan liar.", "C. Obesiti dapat dielakkan dengan pengamalan aktiviti senaman serta pemakanan yang sihat.", "D. Ketidakhadirannya sudah dijangka kerana kesihatannya masih belum pulih sejak semalam."], ans: 1 },
-          { q: "30. Berikut adalah benar tentang penggunaan tanda sempang (-), kecuali", opts: ["A. merangkaikan huruf dengan angka", "B. menyatakan hubungan maksud setara", "C. merangkaikan imbuhan awalan dengan kata nama khas", "D. menyisipkan perkataan, frasa, atau klausa lain di celah ayat"], ans: 1 }
+          { q: "1. Apakah yang dikaji dalam bidang fonetik?", opts: ["A. Fungsi bunyi dalam sesuatu bahasa.", "B. Makna perkataan dalam sesuatu bahasa.", "C. Sistem ejaan bagi sesuatu bahasa.", "D. Penghasilan bunyi-bunyi bahasa oleh organ pertuturan manusia."], ans: 3 },
+          { q: "2. Yang manakah alat pertuturan aktif?", opts: ["A. Lidah, bibir bawah.", "B. Lidah, lelangit lembut.", "C. Bibir bawah, pita suara.", "D. Lelangit lembut, bibir bawah."], ans: 0 },
+          { q: "3. Pernyataan yang manakah yang benar tentang vokal dalam bahasa Melayu?", opts: ["A. Satu vokal membentuk dua suku kata.", "B. Kesemua bunyi vokal ialah bunyi bersuara.", "C. Terdapat lima jenis vokal dalam bahasa Melayu.", "D. Berlaku sekatan udara semasa penghasilan vokal."], ans: 1 },
+          { q: "4. • Belakang lidah dinaikkan tinggi.\n• Lelangit lembut dinaikkan.\n• Bibir berada dalam keadaan bundar.\n• Pita suara bergetar.\n\nPerkataan yang manakah yang mengandungi vokal yang dihasilkan dengan cara di atas?", opts: ["A. Bilik", "B. Borong", "C. Barang", "D. Dalang"], ans: 1 },
+          { q: "5. Pasangan perkataan yang manakah yang kedua-duanya mengandungi vokal hadapan sempit?", opts: ["A. lari, adik", "B. serang, dekat", "C. lalat, pasir", "D. cawan, makan"], ans: 0 },
+          { q: "6. Yang manakah ciri bunyi konsonan?\nI. Keadaan pita suara sama ada bergetar atau tidak.\nII. Cara arus udara yang keluar dari paru-paru dilepaskan.\nIII. Keadaan bibir sama ada hampar atau bundar.\nIV. Kedudukan lidah sama ada tinggi atau rendah.", opts: ["A. I dan II", "B. I dan III", "C. II dan IV", "D. III dan IV"], ans: 0 },
+          { q: "7. Perkataan yang manakah yang kesemua konsonannya merupakan konsonan bersuara?\nI. Garam\nII. Dagang\nIII. Pantang\nIV. Kandang", opts: ["A. I dan II", "B. I dan IV", "C. II dan III", "D. III dan IV"], ans: 0 },
+          { q: "8. Padanan jenis konsonan letupan dengan lambang fonetiknya:\nI. Letupan dua bibir tak bersuara — W: [g]\nII. Letupan lelangit lembut tak bersuara — X: [p]\nIII. Letupan dua bibir bersuara — Y: [k]\nIV. Letupan lelangit lembut bersuara — Z: [b]\n\nYang manakah padanan yang betul antara jenis konsonan letupan dengan lambang fonetiknya?", opts: ["A. I-X, II-Y, III-Z, IV-W", "B. I-Y, II-W, III-Z, IV-X", "C. I-W, II-Z, III-X, IV-Y", "D. I-Z, II-X, III-Y, IV-W"], ans: 0 },
+          { q: "9. • Dua bibir dirapatkan.\n• Udara keluar dari paru-paru melalui rongga hidung.\n• Pita suara bergetar.\n\nPasangan perkataan yang manakah yang kedua-duanya mengandungi bunyi konsonan yang terhasil dengan cara di atas?", opts: ["A. kulat, lebam", "B. pusing, harap", "C. wang, semak", "D. taman, saman"], ans: 3 },
+          { q: "10. Yang manakah perkataan yang mengandungi konsonan pinjaman [f]?", opts: ["A. Pahat", "B. Fikir", "C. Kertas", "D. Lantai"], ans: 1 },
+          { q: "11. Kumpulan perkataan yang manakah yang mengandungi bunyi diftong?", opts: ["A. Amboi, pantau, santai", "B. Konvoi, santau, naik", "C. Jauh, laut, langkau", "D. Saat, gulai, aurat"], ans: 0 },
+          { q: "12. Yang manakah pasangan perkataan yang mengandungi vokal rangkap?", opts: ["A. hairan, saing", "B. bau, daun", "C. laut, silau", "D. baik, salai"], ans: 1 },
+          { q: "13. Kumpulan perkataan yang manakah yang mengandungi digraf?", opts: ["A. Bunyi, ungu, bank", "B. Syak, langit, konkrit", "C. Ghaib, nganga, khabar", "D. Kompleks, khemah, syabas"], ans: 2 },
+          { q: "14. Pasangan perkataan yang manakah yang mengandungi konsonan rangkap?", opts: ["A. drama, kontra", "B. stesen, traktor", "C. praktikal, struktur", "D. nyamuk, masyarakat"], ans: 0 },
+          { q: "15. Yang manakah yang benar tentang fonem?", opts: ["A. Unit bahasa yang mempunyai makna.", "B. Unit bahasa yang boleh berdiri sendiri.", "C. Unit bahasa yang membezakan makna.", "D. Unit bahasa yang tidak mempunyai makna."], ans: 2 },
+          { q: "16. Yang manakah pasangan minimal?", opts: ["A. [patik] - [balik]", "B. [balang] - [palang]", "C. [agama] - [ugama]", "D. [perang] - [berang]"], ans: 1 },
+          { q: "17. Yang manakah yang benar tentang alofon?", opts: ["A. Kelainan bunyi bagi sesuatu fonem.", "B. Unit bahasa terkecil yang membezakan makna.", "C. Dua perkataan yang mempunyai perbezaan hanya pada satu bunyi.", "D. Sistem ejaan bagi sesuatu bahasa."], ans: 0 },
+          { q: "18. Yang manakah transkripsi fonetik yang betul bagi perkataan 'payung'?", opts: ["A. [pa.juŋ]", "B. [pa.yuŋ]", "C. [pa.juŋ.]", "D. [pa.juɲ]"], ans: 0 },
+          { q: "19. Perkataan yang manakah yang semua suku katanya ialah suku kata terbuka?", opts: ["A. Universiti", "B. Konduktor", "C. Intelektual", "D. Selesema"], ans: 3 },
+          { q: "20. Perkataan yang manakah yang kata dasarnya mempunyai pola suku kata KVK + KVK?\nI. Penjajahan\nII. Perkahwinan\nIII. Pembahagian\nIV. Perbandaran", opts: ["A. I dan II", "B. I dan IV", "C. II dan III", "D. II dan IV"], ans: 3 },
+          { q: "21. Yang manakah yang benar tentang sebutan baku?\nI. Intonasi suara hendaklah berdasarkan ragam ayat.\nII. Setiap perkataan hendaklah dieja mengikut sebutan.\nIII. Setiap huruf hendaklah dilafazkan mengikut bunyinya.\nIV. Sebutan kata hendaklah berdasarkan penyukuan suku kata.", opts: ["A. I dan IV", "B. II dan III", "C. I, III dan IV", "D. I, II, III dan IV"], ans: 2 },
+          { q: "22. Perkataan yang manakah yang mengalami proses pengguguran?", opts: ["A. bercakap", "B. bersilat", "C. menukar", "D. membaca"], ans: 2 },
+          { q: "23. Perkataan yang manakah yang mengalami penyisipan glotis ketika membunyikannya?\nI. soalan\nII. lautan\nIII. muatan\nIV. keadaan", opts: ["A. I dan III", "B. I dan IV", "C. II dan III", "D. II dan IV"], ans: 1 },
+          { q: "24. Perkataan yang manakah yang mengalami proses penyisipan schwa?", opts: ["A. mengelap", "B. mengetam", "C. mengetuai", "D. mengetahui"], ans: 0 },
+          { q: "25. Perkataan yang manakah yang mengalami proses penyisipan geluncuran?", opts: ["A. /saat/, /taun/", "B. /baik/, /tiup/", "C. /kuah/, /harian/", "D. /tiup/, /mengelap/"], ans: 2 },
+          { q: "26. Perkataan yang manakah yang ejaannya menepati pola keselarasan vokal bahasa Melayu?\nI. bukit\nII. calon\nIII. pamer\nIV. babak", opts: ["A. I dan II", "B. I dan IV", "C. II dan III", "D. III dan IV"], ans: 1 },
+          { q: "27. Yang manakah perkataan yang tidak mematuhi pola keselarasan vokal bahasa Melayu?", opts: ["A. diesel", "B. halaman", "C. lembayung", "D. sumbangsih"], ans: 0 },
+          { q: "28. Perkataan yang manakah yang dieja dengan betul?", opts: ["A. Di-Pertua", "B. Se-Malaysia", "C. Pro-Kerajaan", "D. Auto-Dinamik"], ans: 0 },
+          { q: "29. Kata majmuk yang berikut dieja dengan betul kecuali\nI. setiausaha\nII. tanda tangan\nIII. lebuhraya\nIV. suruhanjaya", opts: ["A. I dan III", "B. I dan IV", "C. II dan III", "D. II dan IV"], ans: 2 },
+          { q: "30. Yang manakah ayat yang betul penggunaan tanda bacanya?", opts: ["A. Buku yang bertajuk \"Susur Galur Bahasa Melayu\" sungguh laris.", "B. Wah! begitu bijaksana penulis cerpen 'Suatu Subuh yang Bening'.", "C. Pelajar Tingkatan Enam Sains perlu berada di dalam kelas, hanya 12 orang dibenarkan berada di kantin.", "D. Semua pelajar SMK Anchi perlulah membawa makanan sendiri; semasa perkhemahan di Gua Niah."], ans: 0 }
         ],
-        passage: "Petikan Bahagian C (Golongan Pempengaruh — Dewan Masyarakat, Bil. 03/2022):\nEra Revolusi Perindustrian 4.0 memberikan cabaran dari pelbagai sudut, terutamanya yang melibatkan kitaran media yang semakin bebas. Kebebasan ini terbentuk disebabkan oleh wujudnya liberalisasi media seperti kemunculan media baharu. Media baharu ialah media yang melalui proses peralihan teknologi komunikasi digital yang berpaksikan Internet seperti blog, media sosial, media pelayar video, dan laman web. Kemunculan media baharu di samping transisi media konvensional yang cuba untuk mengikut arus peredaran zaman menyebabkan golongan muda terdedah kepada pelbagai perkara yang diketengahkan oleh golongan pempengaruh. Perkataan pempengaruh semakin mendapat perhatian kini dan mempunyai tempat dalam masyarakat untuk memberikan impak kepada kitaran sosial.\n\nEkosistem media sosial yang bebas menjadikan sesiapa sahaja begitu mudah untuk menjadi terkenal dengan syarat individu itu mestilah mempunyai permintaan dalam pasaran sosial masyarakat di negara ini. Sesiapa sahaja boleh menjadi pempengaruh dalam media sosial jika memenuhi permintaan pasaran sosial masyarakat. Individu yang mempunyai pelbagai kemahiran seperti memasak dan bertukang akan menggunakannya untuk menarik minat warga maya. Mereka yang mempunyai rupa paras yang elok dan bijak berkata-kata juga sering mendapat tempat dalam ruang masyarakat maya. Media sosial seperti Facebook, Instagram, Twitter, You Tube, dan Tik Tok berfungsi sebagai \"kilang\" untuk melahirkan pempengaruh. Golongan ini juga terdiri daripada pelbagai profesion dan latar belakang seperti pendakwah, penjawat awam, pekerja profesional, dan golongan yang mempunyai keistimewaan tertentu.\n\nPengaruh yang diwujudkan oleh golongan pempengaruh amatlah besar. Mereka mampu membentuk kitaran pemikiran masyarakat melalui tindakan, pembawaan, dan contoh yang dipamerkan. Kecondongan yang berlaku pada hari ini memperlihatkan golongan muda begitu mengidolakan pempengaruh sehingga terikut-ikut dengan cara dan pembawaan mereka. Sistem sokongan yang terbentuk kadangkala begitu keterlaluan sehingga membawa kepada elemen taksub. Mereka sanggup \"menegakkan benang yang basah\" demi memastikan pempengaruh yang dikagumi oleh mereka mampu bertahan dalam ruang awam. Impak yang ditinggalkan oleh pempengaruh ada baik dan buruknya. Tidak adil untuk menyatakan kesemua tindakan pempengaruh menatijahkan sesuatu yang negatif. Walau bagaimanapun, tafsiran masyarakat yang rencam tentang pempengaruh kadangkala membawa kepada tafsiran yang tersasar lalu mewujudkan kesedaran palsu.\n\nTanggungjawab pempengaruh sangat besar kerana mereka menjadi ikutan dan contoh kepada ramai pengikut dan masyarakat umum. Kredibiliti, integriti, dan akauntabiliti menjadi asas pegangan yang perlu diamalkan oleh para pempengaruh. Mereka perlu sentiasa berwaspada dan menjaga batas semasa mempromosikan sesuatu, selalu membuat refleksi atas tindakan yang telah dilakukan, dan menghindari perkara yang sia-sia dan tidak memberikan nilai tambah negatif kepada kehidupan. Kemunculan pempengaruh kian meningkat kerana sesiapa sahaja mampu menjadi pempengaruh jika ada keberanian dan kelebihan. Namun begitu, golongan ini mestilah mempunyai azam untuk menjadi agen perubahan positif bagi masyarakat umum serta melaksanakan peranan sebagai pempengaruh yang amanah dan bertanggungjawab.\n\n(Disesuaikan daripada Dewan Masyarakat, Bil. 03/2022)",
+        passage: "Petikan Bahagian C (Pendidikan Digital dan Pembelajaran Abad ke-21):\nPendidikan digital merupakan satu daripada agenda utama dalam transformasi sistem pendidikan negara selaras dengan perkembangan teknologi maklumat dan komunikasi (TMK). Melalui pendekatan ini, proses pengajaran dan pembelajaran (PdP) tidak lagi terikat kepada ruang bilik darjah fizikal semata-mata, malah dapat berlangsung secara fleksibel pada bila-bila masa dan di mana-mana sahaja. Penggunaan peranti pintar, komputer riba, pelantar pembelajaran dalam talian serta bahan interaktif menjadikan pembelajaran lebih menarik dan berpusatkan murid.\n\nWalau bagaimanapun, pelaksanaan pendidikan digital turut berdepan dengan pelbagai cabaran. Antaranya termasuklah jurang digital antara kawasan bandar dengan kawasan luar bandar atau pedalaman yang masih wujud. Keterbatasan akses kepada Internet berkelajuan tinggi dan kekurangan peranti yang sesuai boleh menjejaskan peluang murid untuk mengikuti pembelajaran dalam talian secara berkesan. Selain itu, tahap kesediaan serta kemahiran digital dalam kalangan guru dan murid juga berbeza-beza, justeru latihan berterusan amat diperlukan agar teknologi dapat dimanfaatkan secara optimum.\n\nDi samping itu, isu keselamatan siber dan etika penggunaan teknologi perlu diberikan perhatian serius. Murid perlu didedahkan dengan kesedaran tentang ancaman siber seperti penipuan dalam talian, buli siber dan penyalahgunaan data peribadi. Pengawasan daripada pihak sekolah dan ibu bapa amat penting bagi memastikan murid menggunakan ruang digital secara bertanggungjawab dan beretika. Dengan pengurusan yang berkesan dan sokongan semua pihak, pendidikan digital berupaya melahirkan generasi yang celik teknologi, kreatif dan berdaya saing pada peringkat global.",
         partBC: [
-          { q: "31. Nyatakan perbezaan antara fon dengan huruf. [2m]", skema: "Fon ialah bunyi ujaran yang terhasil oleh alat artikulasi [1] manakala huruf ialah kod, tanda, atau lambang dalam tulisan yang digunakan oleh manusia untuk mewakili sesuatu fonem / bunyi yang dihasilkan oleh alat pertuturan [1]." },
-          { q: "32. Jelaskan maksud alat pertuturan aktif dan alat pertuturan pasif. [2m]", skema: "Alat pertuturan aktif ialah alat pertuturan yang bergerak apabila menghasilkan sesuatu bunyi [1] manakala alat pertuturan pasif ialah alat pertuturan yang statik atau tidak bergerak [1]." },
-          { q: "33. Nyatakan cara penghasilan bunyi III (berdasarkan rajah keratan rentas lidah). [2m]", skema: "Cara penghasilan bunyi III (vokal depan luas/rendah) — terima mana-mana dua jawapan [2]:\ni. bahagian depan lidah diturunkan pada kedudukan paling rendah [1]\nii. bibir dalam keadaan terhampar [1]\niii. lelangit lembut dinaikkan untuk menutup rongga hidung\niv. udara dari paru-paru keluar melalui rongga mulut tanpa sekatan\nv. pita suara bergetar" },
-          { q: "34. Perkataan: Piano\n(a) Apakah nama konsonan bagi suku kata pertama dalam perkataan di atas? [1m]\n(b) Jelaskan cara penghasilan bunyi konsonan tersebut? [3m]", skema: "(a) Konsonan letupan dua bibir tak bersuara [1]\n(b) Terima mana-mana tiga jawapan [3]:\n• Udara keluar dari paru-paru tanpa menggetarkan pita suara\n• Lelangit lembut dinaikkan untuk menutup rongga hidung\n• Kedua-dua bibir dirapatkan untuk menyekat laluan udara\n• Sekatan udara dilepaskan serta-merta" },
-          { q: "35. Tulis lambang bunyi bagi setiap konsonan yang berikut:\n(i) Geseran bibir gigi bersuara [1m]\n(ii) Geseran lelangit lembut tak bersuara [1m]", skema: "(i) [v] / v [1]\n(ii) [x] / x [1]\n(Catatan: lambang bunyi ditulis dalam kurung siku [] atau tanpa kurung siku; huruf besar dan tanda miring // tidak diterima)" },
-          { q: "36. Berikan dua perkataan yang mengandungi bunyi yang dimulai pada kedudukan bunyi IV kemudian digeluncurkan ke arah bunyi I (diftong /oi/). [2m]", skema: "(i) amboi, aloi, dodoi, sepoi, amoi, kaloi, oidium [1]\n(ii) boikot, sempoi, oi, boi, tampoi, peroi [1]" },
-          { q: "37. Transkripsikan perkataan di bawah dengan menggunakan Abjad Fonetik Antarabangsa:\n(i) Manusia [1m]\n(ii) Penghulu [1m]", skema: "(i) [mã.nu.si.ja] [1]\n(ii) [pəŋ.hu.lu] [1]\n(Semua lambang fonetik mesti betul)" },
-          { q: "38. Tukarkan bentuk transkripsi fonetik di bawah kepada bentuk ejaan baku:\n[pa.su.kan sə.pa.ɲol tə.lah mə.mən.dʒu.wa.ra.i pər.tan.di.ŋãn bo.la se.paʔ pi.ja.la du.ni.ja] [2m]", skema: "Pasukan Sepanyol telah menjuarai pertandingan bola sepak Piala Dunia. [2] (Semua ejaan baku mesti betul)" },
-          { q: "39. Nyatakan dua asas dasar sebutan baku dalam bahasa Melayu. [2m]", skema: "Terima mana-mana dua [2]:\n(i) Sebutan huruf [1]\n(ii) Sebutan kata [1]\n(iii) Intonasi [1]" },
-          { q: "40. Nyatakan pola suku kata bagi perkataan di bawah:\n(i) Keterpaksaan [1m]\n(ii) Kebolehupayaan [1m]", skema: "(i) KV+KVK+KVK+KV+VK [1]\n(ii) KV+KV+KVK+V+KV+VK [1]" },
-          { q: "41. (Bahagian C) Berdasarkan gambar rajah proses fonologi (P -> Penyengauan, Q, Asimilasi nasal):\n(a) Apakah P? [1m]\n(b) Nyatakan satu contoh perkataan yang mengalami proses Q? [1m]", skema: "(a) P: Proses perubahan [1]\n(b) Q: kotak / kekwa / kakak / pokok [1]" },
-          { q: "42. (Bahagian C) I: Diambil | II: Mengecam\nApakah proses penyisipan yang berlaku pada I dan II? [2m]", skema: "I: proses penyisipan hentian glotis [1]\nII: proses penyisipan schwa [1]" },
-          { q: "43. (Bahagian C) Betulkan kesalahan ejaan dalam ayat yang berikut:\nMasyarakat pendalaman kurang terdedah dengan media sosial kerana kurang capaian internet. [2m]", skema: "(i) Pedalaman [1]\n(ii) Internet [1]" },
-          { q: "44. (Bahagian C) Tulis semula ayat di atas menggunakan tanda baca yang betul:\nI: Eh! kau belum pergi kerja lagi Along.\nII: Bukankah engkau sepatutnya masuk kerja pukul 8:00. [2m]", skema: "I: Eh, kau belum pergi kerja lagi, Along! [1]\nII: Bukankah engkau sepatutnya masuk kerja pukul 8:00? [1]" },
-          { q: "45. (Bahagian C) Berdasarkan petikan tersebut, jelaskan maksud frasa yang berikut:\n(a) sanggup \"menegakkan benang yang basah\"... (baris 25) [1m]\n(b) ... tafsiran masyarakat yang rencam... (baris 28) [1m]", skema: "(a) ... mampu / rela mempertahankan sesuatu yang tidak betul... [1] / mampu / rela mengerjakan sesuatu yang mustahil hasilnya... [1]\n(b) ... tanggapan / kesimpulan / penjelasan masyarakat yang bermacam-macam / berbagai-bagai / banyak... [1]" },
-          { q: "46. (Bahagian C) Apakah syarat untuk menjadi seorang pempengaruh? [4m]", skema: "(i) Individu yang mempunyai pelbagai kemahiran seperti memasak dan bertukang akan menggunakannya untuk menarik minat warga maya. [2]\n(ii) Mereka yang mempunyai rupa paras yang elok dan bijak berkata-kata juga sering mendapat tempat dalam ruang masyarakat maya. [2]" },
-          { q: "47. (Bahagian C) Huraikan dua pengaruh yang diwujudkan oleh pempengaruh kepada masyarakat. [4m]", skema: "(i) Mereka mampu membentuk kitaran pemikiran masyarakat [1] melalui tindakan, pembawaan, dan contoh yang dipamerkan. [1]\n(ii) Golongan muda begitu mengidolakan pempengaruh [1] sehingga terikut-ikut dengan cara dan pembawaan mereka. [1]" },
-          { q: "48. (Bahagian C) Nyatakan tanggungjawab yang perlu dilaksanakan oleh pempengaruh. [5m]", skema: "Pilih mana-mana 5 jawapan [5]:\n(i) Mengamalkan kredibiliti, integriti, dan akauntabiliti [1]\n(ii) Mereka perlu sentiasa berwaspada [1]\n(iii) Menjaga batas semasa mempromosikan sesuatu [1]\n(iv) Selalu membuat refleksi atas tindakan yang telah dilakukan [1]\n(v) Menghindari perkara yang sia-sia [1]\n(vi) Tidak memberikan nilai tambah negatif kepada kehidupan [1]" },
-          { q: "49. (Bahagian C - Ulasan <= 200 patah perkataan) Impak yang ditinggalkan oleh pempengaruh ada baik dan buruknya. (baris 26-27) Bincangkan kesan pempengaruh kepada golongan remaja. Panjang jawapan anda mestilah tidak melebihi 200 patah perkataan. [25m]", skema: "Pemarkahan: 4 Isi (4 x 5m = 20m: IU [2m] + HIU [1m] + C [1m] + HC [1m]) + Bahasa [5m]:\n- IS 1: Pemangkin kecemerlangan akademik melalui perkongsian ilmu yang kreatif (edutainment).\n- IS 2: Menyuntik motivasi serta menyemai semangat keusahawanan dalam kalangan remaja.\n- IS 3: Membantu meningkatkan keyakinan diri dan kesedaran sosial remaja.\n- IS 4: Menjadi rujukan gaya hidup sihat dan produktif.\n- IS 5: Mendorong remaja menguasai kemahiran digital dan mengasah kreativiti.\n- IS 6: Terbentuknya komuniti sokongan rakan sebaya.\n- IS 7: Penularan budaya materialisme dalam kalangan remaja.\n- IS 8: Menghadapi masalah kesihatan mental dan krisis identiti.\n- IS 9: Kemerosotan akhlak dan penularan budaya hedonisme yang melampau.\n- IS 10: Menjejaskan akademik remaja akibat ketagihan gajet yang kronik." }
+          { q: "31. (a) Bezakan konsep fon dengan huruf. [2m]\n(b) Jelaskan konsep alat pertuturan aktif. [1m]", skema: "(a) Fon ialah unit bunyi bahasa yang dihasilkan oleh alat pertuturan manusia, manakala huruf ialah lambang tulisan yang mewakili bunyi bahasa. [2m]\n(b) Alat pertuturan aktif ialah organ pertuturan yang boleh digerakkan semasa menghasilkan bunyi bahasa. [1m]" },
+          { q: "32. (a) Berikan dua contoh perkataan yang mengandungi diftong. [2m]\n(b) Bezakan diftong dengan vokal rangkap. [2m]", skema: "(a) Contoh: pantai, pulau, amboi (mana-mana dua). [2m]\n(b) Diftong ialah rentetan dua bunyi vokal yang mempunyai satu puncak kelantangan dalam satu suku kata, manakala vokal rangkap mempunyai dua puncak kelantangan dan terpisah dalam suku kata yang berlainan. [2m]" },
+          { q: "33. (a) Namakan konsonan [ŋ] dan [ʃ]. [2m]\n(b) Jelaskan cara penghasilan bunyi [ŋ]. [2m]", skema: "(a) [ŋ]: Konsonan sengauan lelangit lembut bersuara [1m]; [ʃ]: Konsonan geseran gusi-lelangit keras tak bersuara [1m].\n(b) Belakang lidah dinaikkan ke lelangit lembut untuk menyekat udara; lelangit lembut diturunkan supaya udara keluar melalui rongga hidung; pita suara bergetar. [2m]" },
+          { q: "34. Transkripsikan perkataan 'menyeberang' dan 'mengait' dengan menggunakan IPA. [2m]", skema: "menyeberang: [mə.ɲə.bə.raŋ] [1m]; mengait: [mə.ŋa.ʔit] [1m]." },
+          { q: "35. (a) Nyatakan definisi pasangan minimal. [1m]\n(b) Berikan dua contoh pasangan minimal. [2m]", skema: "(a) Pasangan minimal ialah dua perkataan yang mempunyai perbezaan hanya pada satu fonem yang membezakan makna. [1m]\n(b) Contoh: padi - badi; karam - garam (mana-mana dua). [2m]" },
+          { q: "36. Tulis struktur suku kata bagi: (a) Transformasi (b) Elektronik (c) Keberkesanan. [3m]", skema: "(a) KVKK + KV + KVK + KV [1m]\n(b) V + KV + KVK + KV + KVK [1m]\n(c) KV + KV + KVK + KV + KV + KVK [1m]" },
+          { q: "37. (a) Nyatakan proses fonologi pada 'buah' [bu.wah] dan 'mengetin' [mə.ŋə.tin]. [2m]\n(b) Tulis semula ayat dengan tanda baca yang betul: guru itu berpesan, belajarlah bersungguh-sungguh demi masa depan kamu. [2m]", skema: "(a) buah: penyisipan geluncuran [1m]; mengetin: penyisipan schwa [1m].\n(b) Guru itu berpesan, \"Belajarlah bersungguh-sungguh demi masa depan kamu.\" [2m]" },
+          { q: "38. (Bahagian C) Jelaskan maksud frasa '...lebih menarik dan berpusatkan murid.' [2m]", skema: "Proses pembelajaran yang menyeronokkan serta memberi tumpuan utama kepada penglibatan aktif murid. [2m]" },
+          { q: "39. (Bahagian C) Nyatakan dua cabaran pelaksanaan pendidikan digital berdasarkan petikan. [4m]", skema: "1. Jurang digital antara kawasan bandar dengan kawasan luar bandar atau pedalaman seperti keterbatasan akses Internet berkelajuan tinggi dan kekurangan peranti. [2m]\n2. Perbezaan tahap kesediaan serta kemahiran digital dalam kalangan guru dan murid yang memerlukan latihan berterusan. [2m]" },
+          { q: "40. (Bahagian C - Ulasan <= 200 patah perkataan) Berikan ulasan anda tentang peranan ibu bapa dan pihak sekolah dalam memastikan pendidikan digital memberikan manfaat yang optimum kepada murid. [25m]", skema: "Isi utama (IU) + Huraian (HI) + Contoh (CT) + Kesan/Harapan (HC) (<= 200 patah perkataan):\n- Menyediakan kemudahan serta pemantauan penggunaan peranti di rumah.\n- Menganjurkan latihan peningkatan kemahiran digital untuk guru dan murid.\n- Memberikan pendidikan keselamatan siber dan etika penggunaan teknologi.\n- Memupuk budaya pembelajaran kendiri secara berdisiplin dan beretika." }
         ]
       },
       set13: {
         partA: [
-          { q: "1. Penyataan yang manakah benar tentang fon ?", opts: ["A. Fon merupakan bunyi yang dihasikan oleh alat artikulasi manusia", "B. Fon merupakan lambang yang diberikan kepada fonem", "C. Fon merupakan cabang yang mengkaji bunyi bahasa", "D. Fon merupakan tulisan dalam bahasa tersebut"], ans: 0 },
-          { q: "2. Berdasarkan rajah di atas, yang manakah alat pertuturan aktif?\n[Rajah alat pertuturan: I (rongga hidung/gigi atas), II (bibir atas), III (lelangit lembut), IV (hujung/depan lidah)]", opts: ["A. I", "B. II", "C. III", "D. IV"], ans: 3 },
-          { q: "3. • Udara dari paru-paru keluar tanpa sekatan\n• Depan lidah diturunkan rendah\n• Bibir dalam keadaan hampar\n• Pita suara bergetar\nPerkataan yang manakah mengandungi vokal di atas?", opts: ["A. Itik", "B. Cetek", "C. Kacang", "D. Kosong"], ans: 2 },
-          { q: "4. Berikut merupakan cara penghasilan vokal depan separuh luas\nI. pita suara bergetar\nII. lelangit lembut diturunkan\nIII. bibir dalam keadaan biasa\nIV. depan lidah berada pada kedudukan rendah", opts: ["A. I dan III", "B. I dan IV", "C. II dan III", "D. II dan IV"], ans: 1 },
-          { q: "5. Jenis Konsonan — Daerah Artikulasi (Gusi / Lelangit keras): Getaran [X], Letusan [Y]\nPasangan perkataan yang manakah yang mengandungi bunyi yang diwakili oleh X dan Y di atas?", opts: ["A. X: Rambutan | Y: Cangkul", "B. X: Lintasan | Y: Jaring", "C. X: Rambut | Y: Kipas", "D. X: Sumpit | Y: Cicak"], ans: 0 },
-          { q: "6. • Hujung lidah dinaikkan ke arah gusi untuk menyekat laluan udara\n• Lelangit lembut dinaikkan untuk menutup rongga hidung\n• Udara yang dikeluarkan melalui tepi lidah\n• Pita suara bergetar\nKonsonan yang terhasil dengan cara di atas terdapat dalam pasangan perkataan", opts: ["A. balingan, contengan", "B. menyiram, bola", "C. sambal, kalam", "D. potong, kuih"], ans: 2 },
-          { q: "7. Padanan yang manakah yang betul antara konsonan nasal (I: gusi, II: lelangit lembut, III: bibir, IV: lelangit keras) dengan lambang fonetiknya?", opts: ["A. I:[n], II:[m], III:[ŋ], IV:[p]", "B. I:[m], II:[p], III:[n], IV:[ŋ]", "C. I:[n], II:[ŋ], III:[m], IV:[p]", "D. I:[m], II:[ŋ], III:[p], IV:[n]"], ans: 2 },
-          { q: "8. Yang manakah perkataan yang mengandungi konsonan geseran gusi-lelangit keras tak bersuara?", opts: ["A. sosialiasi", "B. isyarat", "C. ziarah", "D. halau"], ans: 1 },
-          { q: "9. Padanan yang manakah yang betul antara cara penghasilan konsonan (I: Udara dilepaskan serta-merta, II: Udara dilepaskan perlahan-lahan, III: Udara keluar melalui rongga hidung, IV: Udara mengalami getaran) dengan contoh perkataannya (P: Kotak, Garang; Q: Congkak, jaring; R: Mangkuk, nyaring; S: Rangsangan, rebutan)?", opts: ["A. I:P, II:Q, III:R, IV:S", "B. I:R, II:Q, III:P, IV:S", "C. I:Q, II:P, III:S, IV:R", "D. I:Q, II:P, III:S, IV:R"], ans: 0 },
-          { q: "10. Nyatakan padanan daerah artikulasi dengan artikulator bagi setiap konsonan pinjaman yang terdapat pada perkataan 'Maghfirah'.\nI. Gigi Bawah — Bibir Atas\nII. Lelangit Lembut — Belakang Lidah\nIII. Lelangit keras — Depan lidah\nIV. Gigi Atas — Bibir Bawah", opts: ["A. I dan III", "B. I dan IV", "C. II dan III", "D. II dan IV"], ans: 3 },
-          { q: "11. Berdasarkan rajah trapezium vokal (anak panah dari bawah/hadapan ke belakang atas), pasangan perkataan yang manakah menggambarkan konsep di atas?", opts: ["A. Pisau, puaka", "B. Sauna, pulau", "C. Suasana, buana", "D. Melaut, jengkaut"], ans: 1 },
-          { q: "12. • Rentetan dua vokal secara berturutan dalam satu perkataan\n• Dua vokal itu terpisah dalam suku kata yang berlainan\n• Kedua-dua vokal disebut secara penuh\nPilih pasangan perkataan yang menepati ciri-ciri di atas", opts: ["A. Ketuanan, kedaulatan", "B. Keghaiban, perairan", "C. Kerisauan, seluar", "D. Keenakan, silau"], ans: 2 },
-          { q: "13. Ciri yang manakah menepati istilah diftong\nI. mengalami geluncuran\nII. dua puncak kelantangan\nIII. kelantangan berlaku pada vokal pertama\nIV. kedua-dua vokal disebut secara penuh apabila dibunyikan", opts: ["A. I dan III", "B. I dan IV", "C. II dan III", "D. II dan IV"], ans: 0 },
-          { q: "14. Kumpulan perkataan manakah yang suku kata akhirnya mengandungi dua huruf konsonan yang diwakili oleh satu lambang", opts: ["A. mubaligh, kemasyhuran", "B. mengelat, perkhabaran", "C. Gabungan, sembilang", "D. Khazanah, bumbung"], ans: 2 },
-          { q: "15. Antara persamaan ciri yang menggambarkan lambang bagi [x] dan [ɣ] ialah", opts: ["A. udara keluar secara perlahan-lahan", "B. udara keluar mengalami getaran", "C. lelangit lembut diturunkan", "D. pita suara tidak bergetar"], ans: 0 },
-          { q: "16. Kumpulan perkataan yang manakah menepati konsep gugus konsonan", opts: ["A. pentadbiran, kebarangkalian, kelestarian", "B. kebangkitan, kemasyhuran, kekhilafan", "C. linguistik, traktor, pembangunan", "D. kompleks, geografi, astronomi"], ans: 3 },
-          { q: "17. Pilih transkripsi yang betul bagi frasa 'ke menara condong'", opts: ["A. [kə mə.nã.ra tʃon.doŋ]", "B. [kə mə.nã.ra tʃon.doŋ]", "C. [ke me.na.ra tʃon.dʒon]", "D. [ke mẽ.nã.ra dʒon.tʃon]"], ans: 1 },
-          { q: "18. Pilih ayat sebutan baku yang betul bagi transkripsi [da.lam kə.ɣaj.ra.han mə.ŋɔ.dʒar a.xi.rat]", opts: ["A. dalam kejayaan mencapai akhirat", "B. dalam kesyarahan mengejar axirat", "C. dalam kengairahan mengecap axirat", "D. dalam keghairahan mengejar akhirat"], ans: 3 },
-          { q: "19. Pilih penyataan yang tepat tentang konsep transkripsi fonetik\nI. lambang bersifat universal untuk semua bahasa\nII. sistem ejaan mengikut perlambangan huruf\nIII. menterjemah ujaran dalam kurung siku\nIV. setiap huruf mengikut nilai bunyi", opts: ["A. I dan III", "B. I dan IV", "C. II dan III", "D. II dan IV"], ans: 0 },
-          { q: "20. Yang manakah benar tentang alofon?\nI. unit bahasa terkecil yang membezakan makna\nII. kelainan bunyi bagi sesuatu fonem dalam sesuatu bahasa\nIII. bunyi bagi setiap fonem akan berbeza bergantung pada kedudukan\nIV. menumpukan analisis sistem bunyi sesuatu bahasa secara sinkronik", opts: ["A. I dan III", "B. I dan IV", "C. II dan III", "D. II dan IV"], ans: 2 },
-          { q: "21. Yang berikut merupakan dasar sebutan baku, kecuali", opts: ["A. digunakan dalam situasi formal atau rasmi", "B. bunyi yang terdiri daripada vokal dan konsonan", "C. setiap huruf dilafazkan mengikut nilai bunyinya", "D. mengikut perlambangan huruf dan penyukuan suku kata"], ans: 1 },
-          { q: "22. Dasar sebutan baku merangkumi aspek berikut, kecuali", opts: ["A. sebutan huruf", "B. sebutan kata", "C. suku kata", "D. intonasi"], ans: 2 },
-          { q: "23. Padanan yang manakah tepat antara suku kata asli (I: V+KVK, II: KV+KV, III: VK+KVK, IV: KVK+KV+KVK) dengan perkataan (P: opah, arang; Q: topi, nyanyi; R: angkut, aurat; S: jangkitan, syafikah)?", opts: ["A. I:P, II:Q, III:R, IV:S", "B. I:R, II:Q, III:P, IV:S", "C. I:Q, II:P, III:S, IV:R", "D. I:Q, II:P, III:S, IV:R"], ans: 0 },
-          { q: "24. Jenis proses fonologi yang tepat bagi perkataan I (Mengarang) dan II (menulis) ialah", opts: ["A. I: Pengguguran | II: Asimilasi nasal", "B. I: Asimilasi nasal | II: Penyengauan", "C. I: Penyengauan | II: Asimilasi nasal", "D. I: Pengguguran | II: Pengguguran"], ans: 3 },
-          { q: "25. Kata terbitan yang manakah mengalami proses penyisipan glotis?", opts: ["A. menggulai", "B. mengecap", "C. akuan", "D. soal"], ans: 0 },
-          { q: "26. Berdasarkan perkataan I (berumput), II (diumpan), III (penjaring), apakah syarat lingkungan yang berlaku?", opts: ["A. I: pengguguran 'r' | II: penyengauan vokal selepas konsonan nasal | III: pengguguran konsonan tertentu di sempadan awalan", "B. I: fonem nasal diikuti konsonan tertentu | II: kata dasar obstruen + imbuhan | III: penyisipan glotis di sempadan awalan", "C. I: penyisipan di antara vokal rangkap vokal tinggi | II: imbuhan awalan nasal | III: penyisipan glotis di antara dua vokal selain vokal tinggi", "D. I: pengguguran konsonan 'r' | II: penyisipan glotis di antara dua vokal di sempadan awalan | III: pada fonem nasal yang diikuti konsonan tertentu di sempadan awalan"], ans: 3 },
-          { q: "27. Pasangan perkataan manakah yang mengalami kekecualian pola keselarasan vokal?", opts: ["A. Selempang, Pelosok", "B. Lembayung, Simen", "C. Objektif, Konduktor", "D. Gabenor, Temenggung"], ans: 3 },
-          { q: "28. Perkataan yang manakah ejaannya dieja mengikut pola keselarasan vokal?\nI. Perajurit | II. Parlimen | III. Produser | IV. Perintang", opts: ["A. I dan III", "B. I dan IV", "C. II dan III", "D. II dan IV"], ans: 1 },
-          { q: "29. Pilih ayat yang betul dari segi ejaan", opts: ["A. Pihak parlimen akan menempatkan ketua menteri-menteri pada Selasa ini.", "B. Semua calon STPM akan diberikan alatan - alat tulis yang lengkap untuk peperiksaan.", "C. Kegawatan ekonomi dunia turut mencemaskan pelabur asing-pelabur asing di seluruh dunia.", "D. Pihak Kebajikan Masyarakat akan mengunjungi rumah orang-orang tua di Cheras untuk menyalurkan bantuan."], ans: 3 },
-          { q: "30. Pilih ayat yang mengandungi tanda baca yang betul.\nI. Moto rasmi Jabatan Kebajikan Masyarakat: Berkat Berjasa.\nII. Ramai calon mendapat markah sembilan puluh peratus [90%].\nIII. \"Kamu belajarlah rajin-rajin\", kata Cikgu Ahmad kepada Sufian.\nIV. Athiah suka bermain bola jaring; kembarnya, Fathiah lebih berminat dengan badminton.", opts: ["A. I dan III", "B. I dan IV", "C. II dan III", "D. II dan IV"], ans: 3 }
+          { q: "1. Yang manakah alat pertuturan pasif?", opts: ["A. Lidah dan bibir bawah", "B. Lelangit keras dan gusi", "C. Bibir bawah dan lelangit lembut", "D. Lidah dan pita suara"], ans: 1 },
+          { q: "2. Vokal hadapan sempit terhasil apabila", opts: ["A. depan lidah dinaikkan paling tinggi ke arah lelangit keras tetapi tidak menyentuhnya", "B. belakang lidah dinaikkan ke arah lelangit lembut dan bibir dibundarkan", "C. tengah lidah berada pada kedudukan paling rendah", "D. lelangit lembut diturunkan untuk membuka rongga hidung"], ans: 0 },
+          { q: "3. Perkataan yang manakah yang mengandungi vokal tengah?", opts: ["A. Kucing", "B. Emas", "C. Pintu", "D. Gulai"], ans: 1 },
+          { q: "4. Konsonan letupan dua bibir bersuara dilambangkan dengan", opts: ["A. [p]", "B. [b]", "C. [m]", "D. [f]"], ans: 1 },
+          { q: "5. Perkataan yang manakah yang kesemua konsonannya ialah konsonan tidak bersuara?", opts: ["A. Patut", "B. Badak", "C. Gajah", "D. Rumah"], ans: 0 },
+          { q: "6. Yang manakah perkataan yang mengandungi diftong?", opts: ["A. Santai", "B. Laut", "C. Kain", "D. Buah"], ans: 0 },
+          { q: "7. Yang manakah perkataan yang mengandungi vokal rangkap?", opts: ["A. Pulau", "B. Amboi", "C. Daun", "D. Tupai"], ans: 2 },
+          { q: "8. Perkataan yang manakah yang mengandungi digraf?", opts: ["A. Khabar", "B. Blok", "C. Klinik", "D. Drama"], ans: 0 },
+          { q: "9. Perkataan yang manakah yang mengandungi konsonan rangkap?", opts: ["A. Nyanyi", "B. Syarikat", "C. Struktur", "D. Ghaib"], ans: 2 },
+          { q: "10. Pasangan minimal merujuk kepada", opts: ["A. dua kata yang berbeza pada satu fonem dan berbeza makna", "B. kelainan bunyi bagi satu fonem akibat lingkungan", "C. dua kata yang mempunyai maksud yang sama", "D. gabungan dua vokal dalam satu suku kata"], ans: 0 },
+          { q: "11. Transkripsi fonetik bagi perkataan 'menyanyi' ialah", opts: ["A. [mə.ɲa.ɲi]", "B. [mə.ŋa.ŋi]", "C. [mən.ja.ɲi]", "D. [mə.ɲa.ni]"], ans: 0 },
+          { q: "12. Perkataan yang manakah yang mempunyai struktur suku kata KV + KVK?", opts: ["A. Kasut", "B. Orang", "C. Blok", "D. Pelajar"], ans: 0 },
+          { q: "13. Perkataan yang manakah yang mengalami proses pengguguran?", opts: ["A. Menukar", "B. Membaca", "C. Berjalan", "D. Melukis"], ans: 0 },
+          { q: "14. Perkataan yang manakah yang mengalami penyisipan glotis?", opts: ["A. Keadaan", "B. Buah", "C. Mengelap", "D. Kuih"], ans: 0 },
+          { q: "15. Perkataan yang manakah yang menepati pola keselarasan vokal bahasa Melayu?", opts: ["A. Bukit", "B. Kolam", "C. Tulis", "D. Babak"], ans: 3 },
+          { q: "16. Perkataan yang manakah yang tidak menepati pola keselarasan vokal bahasa Melayu?", opts: ["A. Perabot", "B. Rumah", "C. Jalan", "D. Tidur"], ans: 0 },
+          { q: "17. Yang manakah penggunaan tanda baca yang betul?", opts: ["A. \"Saya akan hadir esok,\" kata Ali.", "B. \"Saya akan hadir esok\", kata Ali.", "C. Wah! cantiknya pemandangan itu.", "D. Dia membeli ikan sayur dan buah."], ans: 0 },
+          { q: "18. Yang manakah ejaan kata majmuk yang betul?", opts: ["A. Tanda tangan", "B. Lebuhraya", "C. Setiausaha", "D. Suruhanjaya"], ans: 0 },
+          { q: "19. Dasar sebutan baku bahasa Melayu menetapkan bahawa", opts: ["A. sebutan berdasarkan ejaan dan penyukuan kata", "B. sebutan mengikut loghat daerah masing-masing", "C. huruf vokal pada akhir kata disebut sebagai e pepet", "D. konsonan akhir /k/ digugurkan dalam semua kata"], ans: 0 },
+          { q: "20. Perkataan yang manakah yang mengandungi konsonan sengauan lelangit lembut?", opts: ["A. Bangun", "B. Makan", "C. Nanas", "D. Nyanyi"], ans: 0 }
         ],
-        passage: "Petikan Bahagian C (Dewan Siswa, bilangan 5/2015):\nSejak semalam hatinya digoncang debaran. Pagi ini, walaupun sudah keluar dari rumah dan ayahnya menghantarnya ke sekolah, debaran itu tidak surut malah berganda pula. Jantungnya bagaikan mahu tercabut. \"Apa-apa pun yang berlaku, terima seadanya. Bersyukur dan reda,\" ayah bersuara. Gelora di kolam hatinya mula reda. Terima kasih ayah! Hatinya bergumam tetapi suaranya terkulum di rengkung. Di rumah tadi, emak hanya diam. Mungkin itu cara emak meredakan resahnya.\n\nAyah menurunkan Adam dari motosikal di hadapan pintu pagar sekolah. Dia mula melangkah. Pagi ini ayah akan bersendirian meraih rezeki. Dia di sini. Tidak dapatlah dia membantu ayah. Semalam dia memberitahu ayah yang dia tidak kisah jika dia tidak ke sekolah pagi ini. Dia boleh sahaja ke sekolah seusai kerjanya nanti. \"Selesaikan hal sekolah itu dahulu. Itu lebih penting. Tempat kerja itu takkan ke mana-mana,\" tegas ayah. Begitulah ayah. Tiada tolak ansur kalau urusan berkaitan dengan pelajaran. \"Ayah tak ada harta nak tinggalkan kamu. Ayah hanya ada kudrat untuk cari duit dan hantar kamu ke sekolah. Selagi ayah masih gagah mencari wang, anak ayah mesti ke sekolah dan bersungguh-sungguh menimba ilmu. Sekarang, orang berlumba-lumba mencari ilmu dan kemahiran untuk persediaan sebelum ke alam kerjaya, walaupun sudah lulus universiti\". Modal itu selalu ayah ulang-ulang.\n\nKakinya tetap dihayun. Tiba-tiba ada suara yang menerpanya. \"Heh, datang juga kau hari ini? Tadi aku berselisih dengan ayah kau. Tak tolong ayah ke hari ini?\" Mazli teman sekelasnya dulu menegur dengan sengihan sinis. Beberapa kawannya yang lain turut tersenyum kambing. Adam tahu dirinya tidak dihiraukan rakannya kerana dia orang susah. Ayahnya mencari rezeki di tempat pelupusan sampah. Barang terpakai yang masih dapat digunakan, dikutip, kemudian dijual semula. Tetapi dia bukan sampah. Cuti sekolah, dia akan membantu ayahnya. Mazli dan rakan-rakannya sering menggelarnya budak sampah'. Pernah dia merajuk dan enggan ke sekolah dek ejekan itu tapi kata-kata emaknya telah membakar semangatnya untuk ke sekolah. \"Kalau kita boleh tukar sampah jadi duit, percayalah kita takkan gagal menukar usaha jadi kejayaan,\" pujuk emak yang bijak mencipta madah yang boleh melegakan hatinya.\n\nTanpa Adam sedar, dia telah tiba di dewan sekolahnya. Hatinya bergoncang kembali. Hari inilah keputusan STPM akan diketahuinya. Dia melihat Pengetua berada di atas pentas. Dalam masa beberapa minit, dia dapat mendengar jeritan dan ketawa kegembiraan. Dia menuju ke meja guru tingkatannya. \"Muhammad Adam Razali,\" sebut gurunya. Adam menggigil. Matanya ditutup. \"Adam, tahniah! 4A,\" beritahu gurunya. Perlahan-lahan. Adam mula membuka matanya dan saat itu jugalah air mata kegembiraan membasahi pipinya.",
+        passage: "Petikan Bahagian C (Kelestarian Sungai dan Sumber Air):\nSungai merupakan nadi kehidupan yang membekalkan sumber air bersih untuk kegunaan domestik, pertanian dan perindustrian. Namun demikian, pencemaran sungai akibat pembuangan sisa domestik, sisa industri dan hakisan tanah telah menjejaskan kualiti air sungai. Usaha memulihara sungai memerlukan kerjasama bersepadu antara pihak berkuasa, pihak industri dan masyarakat setempat agar kelestarian sumber air terus terpelihara untuk generasi akan datang.",
         partBC: [
-          { q: "31. Nyatakan konsep bagi setiap huraian di bawah.\n(a) Kajian tentang penghasilan bunyi-bunyi bahasa melalui alat artikulasi [1m]\n(b) Bunyi bahasa yang merujuk kepada bunyi yang dihasilkan oleh alat artikulasi manusia tanpa mengambil kira fungsinya dalam sistem bahasa tertentu [1m]", skema: "(a) Fonetik [1m]\n(b) Fon [1m]\n(*Salah ejaan = 0 markah)" },
-          { q: "32. Berdasarkan rajah alat pertuturan (X: lelangit keras, Y: bibir bawah, Z: gigi atas):\n(a)(i) Namakan alat pertuturan X. [1m]\n(a)(ii) Apakah nama konsonan yang terhasil apabila Y dirapatkan ke arah Z dan pita suara direnggangkan? [1m]", skema: "(a)(i) Lelangit keras [1m]\n(a)(ii) Konsonan geseran bibir-gigi tak bersuara [1m] (Catatan: [f] sahaja = 0m; tiada 'tak/tidak bersuara' = 0m)" },
-          { q: "33. Berdasarkan rajah kedudukan vokal bahasa Melayu:\n(a) Namakan bunyi Q. [1m]\n(b) Berikan satu contoh perkataan yang mengandungi (i) P dan (ii) R. [2m]", skema: "(a) Vokal depan separuh luas / rendah [1m] ([ɛ] sahaja = 0m)\n(b)(i) P (vokal [u]): ulat / ikut / pulut dll. [1m]\n(b)(ii) R (vokal e-taling): enak / etak / epal / engsel dll. [1m]" },
-          { q: "34. Lengkapkan jadual jenis konsonan dan cara udara dilepaskan:\n(a) Udara dilepaskan bergeser pada sempitan [1m]\n(b) Getaran [1m]\n(c) Letusan [1m]", skema: "(a) Geseran [1m] (salah ejaan = 0m)\n(b) Udara yang dilepaskan mengalami getaran/bergetar [1m]\n(c) Udara dilepaskan perlahan-lahan [1m]" },
-          { q: "35. Perkataan: ancaman\n(a) Tulis lambang bunyi bagi konsonan yang terdapat pada suku kata praakhir perkataan di atas. [1m]\n(b) Jelaskan cara penghasilan konsonan tersebut. [4m]", skema: "(a) [tʃ] [1m]\n(b) Terima mana-mana 4 isi (maksima 4m): lelangit lembut dinaikkan/dirapatkan ke dinding rongga tekak untuk menutup rongga hidung; depan lidah dirapatkan pada lelangit keras untuk menyekat/menghalang laluan udara; udara dilepaskan perlahan-lahan; udara keluar melalui rongga mulut; pita suara tidak bergetar/direnggangkan." },
-          { q: "36. I: lamp[au] | II: l[au]t\nJelaskan perbezaan bunyi yang bergaris pada I dan II. [2m]", skema: "Diftong (I) ialah rentetan/deretan dua bunyi vokal yang mempunyai satu puncak kelantangan / satu suku kata / vokal keduanya mengalami geluncuran [1m], MANAKALA vokal rangkap (II) ialah rentetan/deretan dua bunyi vokal secara berturutan dalam dua puncak kelantangan / membentuk dua suku kata [1m]." },
-          { q: "37. (a) Transkripsikan dengan IPA: (i) X: Kolektif [1m] (ii) Y: Pancung [1m]\n(b) Betulkan kesalahan transkripsi: [cə.ri.ta mã? i.kan ka.loj po.pu.lar pa.da za.mãn lam.paw] [2m]", skema: "(a)(i) [ko.lek.tif] [1m]\n(a)(ii) [pan.tʃuŋ] [1m]\n(b) [tʃə.ri.ta mã? i.kan ka.loj po.pu.lar pa.da za.mãn lam.paw] [2m]" },
-          { q: "38. (a) Jelaskan konsep fonemik. [1m]\n(b) Berikan contoh perkataan untuk menunjukkan perbezaan penggunaan (i) pasangan minimal [1m] dan (ii) variasi bebas [1m].", skema: "(a) Kajian linguistik tentang fonem dalam sistem bunyi bahasa. [1m]\n(b)(i) batu-bata / balik-baling dll. (beza 1 fonem, makna berbeza) [1m]\n(b)(ii) ugama-igama-agama / kerutu-gerutu / kersang-gersang dll. (beza 1 fonem, makna sama) [1m]" },
-          { q: "39. Perkataan: suis\n(a) Nyatakan proses fonologi yang berlaku. [1m]\n(b) Jelaskan syarat lingkungan bagi proses fonologi dalam (a). [1m]\n(c) Tuliskan struktur kata yang terdapat dalam perkataan di atas. [1m]", skema: "(a) Proses penyisipan (geluncuran) [1m]\n(b) Vokal rangkap yang didahului oleh vokal (belakang) tinggi ([u]) [1m]\n(c) KV + KVK [1m]" },
-          { q: "40. Ayat: Kata Cikgu Suriani kamu semua calon STPM perlu mengulang kaji pelajaran bukannya berkeliaran di luar kelas\n(a) Tulis semula ayat di atas menggunakan tanda baca yang betul. [1m]\n(b) Tulis satu contoh kata (i) mematuhi pola keselarasan vokal [1m] dan (ii) dikecualikan daripada pola keselarasan vokal [1m] dalam ayat di atas.", skema: "(a) Kata Cikgu Suriani, \"Kamu semua calon STPM perlu mengulang kaji pelajaran, bukannya berkeliaran di luar kelas.\" [1m]\n(b)(i) Mengulang/ulang, pelajaran/ajar, berkeliaran/liar, luar/kelas (mana-mana 1 kata) [1m]\n(b)(ii) Calon [1m]" },
-          { q: "41. (Bahagian C) Jelaskan maksud frasa:\n(a) '...suaranya terkulum di rengkung.' (baris 5) [1m]\n(b) '...tersenyum kambing...' (baris 21) [1m]", skema: "(a) Dia/Adam tidak berkata-kata / tiada perkataan yang terkeluar daripada mulut Adam [1m]\n(b) Senyum yang dibuat-buat / berpura-pura senyum [1m]" },
-          { q: "42. (Bahagian C) Apakah reaksi ayah dan emak Adam sebelum dia masuk ke sekolah pada pagi itu? [3m]", skema: "Ayah menasihati Adam supaya menerima apa-apa yang berlaku dengan seadanya [1m] serta sentiasa bersyukur dan reda [1m], manakala emaknya hanya diam [1m]." },
-          { q: "43. (Bahagian C) Apakah pendirian ayah Adam terhadap pendidikan anaknya? [4m]", skema: "Ayah Adam sangat mementingkan pendidikan anaknya [1m]; menganggap persekolahan lebih penting daripada pekerjaan [1m]; mahu Adam bersungguh-sungguh menimba ilmu [1m]; serta memperoleh kemahiran sebagai persediaan untuk alam kerjaya [1m]." },
-          { q: "44. (Bahagian C) Huraikan tiga nilai positif ayah Adam seperti yang digambarkan oleh penulis. [6m]", skema: "1. Bersyukur/reda akan ketentuan Allah [1m] — ayah menasihati Adam agar menerima apa-apa seadanya walau apa-apa pun yang berlaku [1m].\n2. Mementingkan ilmu/pelajaran [1m] — ayah mahu Adam ke sekolah dan belajar dengan bersungguh-sungguh [1m].\n3. Rajin [1m] — ayah tiada harta untuk ditinggalkan kepada anaknya tetapi hanya ada kudrat/tenaga untuk mencari duit dan menghantar anak ke sekolah [1m]." },
-          { q: "45. (Bahagian C - Ulasan <= 200 patah perkataan) \"Sekarang, orang berlumba-lumba mencari ilmu dan kemahiran untuk persediaan sebelum ke alam kerjaya, walaupun sudah lulus universiti.\" (baris 15-16)\nJelaskan ilmu dan kemahiran yang perlu anda kuasai atau peroleh agar peluang untuk anda mendapatkan pekerjaan lebih cerah. [25m]", skema: "4 Isi (4 x 5m = 20m: IU 2m + HIU 1m + C 1m + HC 1m) + Bahasa (5m):\n- Kemahiran komunikasi berkesan (interaksi dua hala, kesantunan berbahasa)\n- Kemahiran digital & teknologi maklumat (Excel, PowerPoint, AI)\n- Kemahiran insaniah (bekerjasama, bertolak ansur, berbahasa asing seperti bahasa Inggeris/Mandarin)\n- Ilmu/kemahiran khusus bidang kerjaya (perubatan, perakaunan)\n- Kemahiran berfikir kritis & menyelesaikan masalah\n- Kemahiran pengurusan masa & disiplin" }
+          { q: "31. (a) Bezakan fonetik dengan fonologi. [2m]\n(b) Berikan dua contoh konsonan sengauan. [2m]", skema: "(a) Fonetik mengkaji penghasilan dan sifat fizikal bunyi bahasa, manakala fonologi mengkaji fungsi dan sistem bunyi dalam sesuatu bahasa. [2m]\n(b) Contoh: [m], [n], [ɲ], [ŋ] (mana-mana dua). [2m]" },
+          { q: "32. (a) Transkripsikan perkataan 'berenang' dengan IPA. [1m]\n(b) Nyatakan pola suku kata bagi perkataan 'masyarakat'. [2m]", skema: "(a) [bə.rə.naŋ] [1m]\n(b) KV + KV + KV + KVK [2m]" },
+          { q: "33. (Bahagian C) Nyatakan tiga punca pencemaran sungai dan jelaskan kepentingan memulihara sungai. [5m]", skema: "Punca: pembuangan sisa domestik, sisa industri, hakisan tanah. Kepentingan: membekalkan air bersih untuk domestik, pertanian dan perindustrian serta mengekalkan kelestarian sumber air untuk generasi akan datang. [5m]" },
+          { q: "34. (Bahagian C - Ulasan <= 200 patah perkataan) Ulas peranan masyarakat dalam menjaga kebersihan sungai. [25m]", skema: "Isi utama + huraian + contoh + kesan/harapan (<= 200 patah perkataan): tidak membuang sampah ke sungai, menyertai gotong-royong, melaporkan pencemaran, mengamalkan penjimatan air." }
         ]
       },
       set14: {
         partA: [
-          { q: "1. Yang manakah pernyataan yang benar tentang fonetik?\nI. Menentukan lambang bunyi bahasa\nII. Menentukan sistem ejaan bagi sesuatu bahasa\nIII. Mengenal pasti fungsi bunyi dalam sesuatu bahasa\nIV. Mengkaji bunyi bahasa yang dihasilkan oleh alat pertuturan", opts: ["A. I dan II", "B. I dan IV", "C. II dan III", "D. III dan IV"], ans: 1 },
-          { q: "2. Berdasarkan rajah alat pertuturan (anak panah X menunjuk ke bahagian hadapan/tengah lelangit), apakah X?", opts: ["A. Gusi", "B. Anak tekak", "C. Lelangit keras", "D. Lelangit lembut"], ans: 2 },
-          { q: "3. Yang manakah alat pertuturan aktif?", opts: ["A. Lelangit lembut, anak tekak", "B. Depan lidah, bibir atas", "C. Bibir bawah, lidah", "D. Pita suara, lidah"], ans: 2 },
-          { q: "4. • Pita suara bergetar.\n• Bibir berada dalam keadaan bundar.\n• Belakang lidah dinaikkan paling tinggi menghampiri lelangit lembut.\n• Udara dari paru-paru keluar melalui rongga mulut tanpa sekatan.\nYang manakah perkataan yang mengandungi penghasilan vokal dengan cara di atas?", opts: ["A. Orang", "B. Emas", "C. Ulat", "D. Ikan"], ans: 2 },
-          { q: "5. • Menggunakan vokal depan sempit pada suku kata praakhir\n• Menggunakan vokal belakang separuh sempit pada suku kata akhir\nPerkataan yang manakah yang mengandungi bunyi vokal yang terhasil dengan cara di atas?", opts: ["A. Biro", "B. Pintu", "C. Tepis", "D. Psikologi"], ans: 0 },
-          { q: "6. Berdasarkan rajah trapezium vokal (Q berada pada aras separuh sempit belakang dan R pada aras sempit depan), yang manakah perkataan yang mengandungi bunyi Q yang digeluncurkan ke bunyi R?", opts: ["A. Aurat", "B. Amboi", "C. Hairan", "D. Aising"], ans: 1 },
-          { q: "7. Kumpulan perkataan yang manakah yang mengandungi vokal rangkap?", opts: ["A. Jauh, capai, kaut", "B. Gulai, pandai, galau", "C. Laut, selesai, biologi", "D. Muara, buaya, geografi"], ans: 3 },
-          { q: "8. Perkataan manakah yang suku kata akhirnya dimulai dengan konsonan bersuara?", opts: ["A. Zahir", "B. Cetak", "C. Kacang", "D. Jambang"], ans: 3 },
-          { q: "9. • Hujung lidah dirapatkan pada gusi untuk menyekat udara.\n• Udara dari paru-paru melalui rongga mulut mengalami sekatan pada gusi kemudian udara dikeluarkan secara bergetar.\n• Pita suara bergetar.\nKonsonan yang terhasil dengan cara di atas terdapat dalam perkataan", opts: ["A. sapu", "B. kasar", "C. bunga", "D. pangkal"], ans: 1 },
-          { q: "10. Perkataan yang manakah mengandungi konsonan yang dihasilkan dengan tidak menggetarkan pita suara?\nI. Bendera | II. Lorong | III. Panjat | IV. Kaki", opts: ["A. I dan II", "B. I dan IV", "C. II dan III", "D. III dan IV"], ans: 3 },
-          { q: "11. Perkataan yang manakah bermula dengan konsonan letupan dan berakhir dengan konsonan geseran?\nI. Tapis | II. Gelap | III. Kayuh | IV. Sentuh", opts: ["A. I dan II", "B. I dan III", "C. II dan IV", "D. III dan IV"], ans: 1 },
-          { q: "12. Kumpulan perkataan yang manakah menggunakan dua huruf konsonan bagi mewakili satu fonem?", opts: ["A. Syair, surau, plagiat", "B. Ghazal, khairat, stadium", "C. Payung, nyamuk, syariat", "D. Kampus, tayang, proaktif"], ans: 2 },
-          { q: "13. Ayat yang berikut mengandungi konsonan rangkap, kecuali", opts: ["A. Aisyah bermain badminton di gelanggang sekolah.", "B. Pemandu lori merah itu menekan brek secara tiba-tiba.", "C. Saya suka membaca buku klasik kerana bahasanya indah.", "D. Guru bahasa Melayu meminta kami untuk membuat persembahan drama."], ans: 0 },
-          { q: "14. Padanan yang manakah yang betul antara daerah artikulasi dengan artikulator dalam penghasilan bunyi [j]?", opts: ["A. Daerah artikulasi: Lelangit keras | Artikulator: Depan lidah", "B. Daerah artikulasi: Lelangit lembut | Artikulator: Hujung lidah", "C. Daerah artikulasi: Bibir bawah | Artikulator: Lelangit lembut", "D. Daerah artikulasi: Gusi | Artikulator: Pita suara"], ans: 0 },
-          { q: "15. Antara perkataan berikut, yang manakah mengandungi konsonan pinjaman?\nI. Pokok | II. Syarikat | III. Khurafat | IV. Simposium", opts: ["A. I dan II", "B. I dan IV", "C. II dan III", "D. III dan IV"], ans: 2 },
-          { q: "16. Yang manakah padanan yang betul antara jenis konsonan (I: Sengauan lelangit lembut bersuara, II: Sengauan lelangit keras bersuara, III: Geseran glotis tak bersuara, IV: Geseran bibir-gigi bersuara) dengan lambang fonetik (P:[h], Q:[ŋ], R:[v], S:[ɲ])?", opts: ["A. I:Q, II:S, III:R, IV:P", "B. I:S, II:Q, III:R, IV:P", "C. I:S, II:Q, III:P, IV:R", "D. I:Q, II:S, III:P, IV:R"], ans: 3 },
-          { q: "17. Transkripsi fonetik yang manakah yang betul?", opts: ["A. [kə.mũ.ru.ŋãn]", "B. [kə.mẽ.wa.hãn]", "C. [kə.can.ti.kan]", "D. [kə.dau.la.tan]"], ans: 1 },
-          { q: "18. Yang manakah transkripsi fonetik yang tepat bagi perkataan keilmiahan?", opts: ["A. [kə.il.mi.ja.hãn]", "B. [ke.il.mi.ja.han]", "C. [kə.il.mi.ya.hãn]", "D. [ke.il.mi.ya.hān]"], ans: 0 },
-          { q: "19. Yang manakah yang betul antara perkataan dengan transkripsi fonetik dalam sebutan baku?\nI. kesesuaian — [kə.sə.su.wa.yan]\nII. berleluasa — [bər.le.lu.wa.sa]\nIII. kunjungan — [kun.dʒu.ŋãn]\nIV. mengunci — [mə.ŋun.tʃi]", opts: ["A. I dan II", "B. I dan IV", "C. II dan III", "D. III dan IV"], ans: 3 },
-          { q: "20. Padanan yang manakah yang menepati pernyataan antara perkara (I: Fonem, II: Suku kata, III: Variasi bebas, IV: Pasangan minimal) dengan konsep (P: Kumpulan bunyi yang terdiri daripada vokal dan konsonan yang membentuk perkataan; Q: Unit bunyi bahasa terkecil yang membezakan perkataan dan makna; R: Dua perkataan yang dibezakan dengan satu fonem; S: Pasangan kata yang mempunyai perbezaan bunyi yang minimal tetapi tidak membezakan makna)?", opts: ["A. I:Q, II:S, III:R, IV:P", "B. I:P, II:Q, III:R, IV:S", "C. I:Q, II:P, III:S, IV:R", "D. I:S, II:P, III:Q, IV:R"], ans: 2 },
-          { q: "21. Pernyataan yang manakah benar tentang alofon?", opts: ["A. Kelainan bunyi bahasa yang dihasilkan oleh alat pertuturan manusia.", "B. Kelainan bunyi bagi sesuatu fonem yang tidak membezakan makna.", "C. Variasi bunyi bagi sesuatu fonem yang boleh membezakan makna.", "D. Bunyi bahasa yang terdiri daripada bunyi vokal dan konsonan."], ans: 1 },
-          { q: "22. Yang manakah perkataan yang mengandungi dua suku kata terbuka dan tiga suku kata tertutup?", opts: ["A. Keprofesionalan", "B. Kesempurnaan", "C. Keseimbangan", "D. Keprihatinan"], ans: 1 },
-          { q: "23. Pasangan perkataan yang manakah menepati struktur pola suku kata Asli dan Pinjaman?\nI. Asli: Eksposisi | Pinjaman: Kampus\nII. Asli: Tragedi | Pinjaman: Prosiding\nIII. Asli: Kancah | Pinjaman: Strata\nIV. Asli: Tangan | Pinjaman: Kritik", opts: ["A. I dan II", "B. I dan IV", "C. II dan III", "D. III dan IV"], ans: 3 },
-          { q: "24. I: Tarian | II: Berunding\nProses fonologi yang manakah yang terdapat pada perkataan I dan II?", opts: ["A. I: Penyisipan | II: Pengguguran", "B. I: Perubahan | II: Penyisipan", "C. I: Penyisipan | II: Perubahan", "D. I: Pengguguran | II: Penyisipan"], ans: 0 },
-          { q: "25. Pasangan perkataan yang manakah yang kedua-duanya mengalami proses perubahan?\nI. Emak, nyanyi | II. Memukul, laksa | III. Siang, menangis | IV. Penyakit, berehat", opts: ["A. I dan II", "B. I dan IV", "C. II dan III", "D. III dan IV"], ans: 0 },
-          { q: "26. Perkataan yang manakah yang mengalami proses penyisipan glotis ketika membunyikannya?", opts: ["A. Paluan", "B. Lautan", "C. Bualan", "D. Sapaan"], ans: 3 },
-          { q: "27. Pasangan perkataan yang manakah menepati pola keselarasan vokal bahasa Melayu?\nI. Selempang, selasih | II. Internet, plastik | III. Pulang, rempuh | IV. Skuter, aneh", opts: ["A. I dan II", "B. I dan III", "C. II dan IV", "D. III dan IV"], ans: 1 },
-          { q: "28. Pasangan perkataan yang manakah yang kedua-duanya tidak dieja mengikut pola keselarasan vokal bahasa Melayu?", opts: ["A. Kabinet, pengetahuan", "B. Organ, pameran", "C. Gabenor, cerek", "D. Pistol, perabot"], ans: 3 },
-          { q: "29. Ayat yang manakah mengandungi kata majmuk yang dieja dengan betul?", opts: ["A. Surat yang diterimanya itu tidak bertanda tangan.", "B. Afiq membeli alat tulis-alat tulis daripada pelbagai jenama.", "C. Bahasa pengaturcaraan merupakan salah satu teknik komunikasi.", "D. Generasi muda perlu berdayasaing pada zaman yang penuh pancaroba ini."], ans: 2 },
-          { q: "30. Padanan yang manakah yang betul antara tanda baca (I: Tanda seru (!), II: Tanda petik (\"\"), III: Tanda kurung (), IV: Tanda titik tiga / elipsis (...)) dengan penggunaannya (P: Pengguguran pada bahagian awal ayat; Q: Memberikan penerangan lanjut tentang sesuatu yang telah disebut sebelumnya; R: judul sesuatu; S: Penanda perasaan dalam ayat)?", opts: ["A. I:S, II:R, III:Q, IV:P", "B. I:P, II:Q, III:R, IV:S", "C. I:S, II:P, III:R, IV:Q", "D. I:R, II:Q, III:P, IV:S"], ans: 0 }
+          { q: "1. Yang manakah alat pertuturan aktif?", opts: ["A. Lidah dan bibir bawah", "B. Lelangit keras dan gigi atas", "C. Gusi dan lelangit keras", "D. Gigi atas dan pita suara"], ans: 0 },
+          { q: "2. Vokal belakang sempit terhasil apabila", opts: ["A. belakang lidah dinaikkan paling tinggi ke arah lelangit lembut dan bibir dibundarkan", "B. depan lidah dinaikkan paling tinggi dan bibir dihamparkan", "C. lidah berada di tengah rongga mulut", "D. lelangit lembut diturunkan"], ans: 0 },
+          { q: "3. Perkataan yang manakah yang mengandungi vokal depan separuh sempit?", opts: ["A. Belek", "B. Makan", "C. Rumah", "D. Pintu"], ans: 0 },
+          { q: "4. Konsonan geseran gusi tak bersuara dilambangkan dengan", opts: ["A. [s]", "B. [z]", "C. [f]", "D. [v]"], ans: 0 },
+          { q: "5. Perkataan yang manakah yang mengandungi diftong?", opts: ["A. Pulau", "B. Laut", "C. Kain", "D. Buah"], ans: 0 },
+          { q: "6. Perkataan yang manakah yang mengandungi vokal rangkap?", opts: ["A. Kail", "B. Santai", "C. Amboi", "D. Tupai"], ans: 0 },
+          { q: "7. Perkataan yang manakah yang mengandungi digraf?", opts: ["A. Syarat", "B. Blok", "C. Klinik", "D. Drama"], ans: 0 },
+          { q: "8. Perkataan yang manakah yang mengandungi konsonan rangkap?", opts: ["A. Klasik", "B. Nyanyi", "C. Khabar", "D. Ghaib"], ans: 0 },
+          { q: "9. Variasi bebas merujuk kepada", opts: ["A. kelainan bunyi yang boleh saling menggantikan tanpa mengubah makna kata", "B. dua kata yang berbeza pada satu fonem dan berbeza makna", "C. bunyi vokal yang bergeluncur dalam satu suku kata", "D. gabungan dua konsonan dalam satu suku kata"], ans: 0 },
+          { q: "10. Transkripsi fonetik bagi perkataan 'mengelap' ialah", opts: ["A. [mə.ŋə.lap]", "B. [mə.ŋə.laʔ]", "C. [mə.ŋə.lap.]", "D. [mən.gə.lap]"], ans: 0 },
+          { q: "11. Perkataan yang manakah yang mempunyai struktur suku kata KVK + KV + KVK?", opts: ["A. Jambatan", "B. Buku", "C. Ikan", "D. Blok"], ans: 0 },
+          { q: "12. Perkataan yang manakah yang mengalami proses penyisipan geluncuran?", opts: ["A. Buah", "B. Menukar", "C. Mengelap", "D. Keadaan"], ans: 0 },
+          { q: "13. Perkataan yang manakah yang menepati pola keselarasan vokal bahasa Melayu?", opts: ["A. Babak", "B. Calon", "C. Pamer", "D. Perabot"], ans: 0 },
+          { q: "14. Yang manakah penggunaan tanda baca yang betul?", opts: ["A. Ibu membeli sayur, ikan, dan buah di pasar.", "B. Ibu membeli sayur ikan dan buah di pasar.", "C. \"Tolong tutup pintu itu\", kata ayah.", "D. Wah! indahnya pemandangan."], ans: 0 },
+          { q: "15. Yang manakah ejaan kata yang betul?", opts: ["A. Menengah", "B. Menengahkan", "C. Tengahari", "D. Tanda-tangan"], ans: 1 },
+          { q: "16. Dalam sebutan baku bahasa Melayu,", opts: ["A. sebutan hendaklah berdasarkan ejaan dan penyukuan kata", "B. setiap perkataan dieja mengikut loghat", "C. vokal akhir /a/ disebut sebagai e pepet", "D. konsonan /r/ di akhir kata digugurkan"], ans: 0 },
+          { q: "17. Perkataan yang manakah yang mengandungi konsonan letupan lelangit lembut bersuara?", opts: ["A. Gajah", "B. Kucing", "C. Paku", "D. Baju"], ans: 0 },
+          { q: "18. Perkataan yang manakah yang mengandungi konsonan sengauan dua bibir bersuara?", opts: ["A. Malam", "B. Nanas", "C. Nyamuk", "D. Singa"], ans: 0 },
+          { q: "19. Perkataan yang manakah yang mengalami proses penyisipan glotis?", opts: ["A. Keadaan", "B. Buah", "C. Mengelap", "D. Kuih"], ans: 0 },
+          { q: "20. Perkataan yang manakah yang mengalami proses pengguguran?", opts: ["A. Menukar", "B. Membaca", "C. Berjalan", "D. Melukis"], ans: 0 }
         ],
-        passage: "Petikan Bahagian C (Utusan Malaysia, 16 Oktober 2025):\nIsu penderaan di pusat jagaan kanak-kanak semakin menimbulkan kebimbangan dalam kalangan masyarakat dan pihak berkuasa, terutamanya dengan peningkatan kes yang melibatkan keselamatan dan kebajikan kanak-kanak. Walaupun pusat jagaan di negara ini diwujudkan untuk memberikan perlindungan atau penjagaan kepada kanak-kanak namun kejadian penderaan yang berlaku sering menimbulkan persoalan mengenai keberkesanan sistem pengawasan dan pemantauan yang sedia ada.\n\nKementerian Pembangunan Wanita, Keluarga dan Masyarakat (KPWKM) mengarahkan pusat jagaan kanak-kanak di Cheras, Selangor, ditutup serta-merta setelah terdapat dakwaan penderaan terhadap penghuni di pusat tersebut. Tindakan itu diambil selepas pemeriksaan mengejut dilakukan oleh pegawai Jabatan Kebajikan Masyarakat (JKM) Daerah Hulu Langat bersama-sama dengan polis dari Bahagian Siasatan Jenayah Seksual, Wanita dan Kanak-Kanak, Ibu Pejabat Polis Daerah (IPD) Kajang. Selepas penutupan pusat jagaan tersebut, seramai 18 orang kanak-kanak telah diselamatkan dan dibawa untuk pemeriksaan kesihatan di Hospital Kajang. Mereka dipindahkan ke Pejabat Kebajikan Masyarakat Daerah Hulu Langat untuk proses saringan awal sementara dua penjaga pusat jagaan tersebut dipanggil untuk memberikan keterangan lebih lanjut mengenai kejadian tersebut.\n\nMenurut Ketua Polis Daerah Kajang, Asisten Komisioner Naazron Abdul Yusof, pasangan berusia 66 dan 68 tahun itu kini direman untuk membantu siasatan lanjut mengikut Seksyen 31(1)(a) Akta Kanak-kanak 2001. Mereka ditahan selepas polis menerima satu laporan pada jam 10.08 malam, 1 April lalu daripada seorang remaja lelaki berusia 16 tahun yang mendakwa bahawa dia didera dengan cara dimarahi dan ditampar pada pipi kiri oleh pemilik dan penjaga premis tersebut. Kejadian ini menimbulkan persoalan tentang keberkesanan langkah pencegahan yang ada untuk mengelakkan penderaan di pusat jagaan kanak-kanak.\n\nPihak berkuasa perlu melaksanakan pemantauan secara berkala terhadap pusat jagaan kanak-kanak agar kejadian penderaan dapat dielakkan pada masa hadapan. Pemeriksaan yang lebih ketat dan memastikan sistem pengawasan yang lebih baik menjadi kunci untuk menangani masalah itu. Selain itu, keselamatan kanak-kanak di pusat jagaan bergantung kepada latihan dan kelayakan yang dimiliki oleh pengasuh yang menjaga mereka. Oleh itu, lebih banyak usaha perlu dilakukan oleh pihak berkenaan untuk memastikan pusat jagaan kanak-kanak mematuhi piawaian keselamatan yang ketat demi kesejahteraan generasi muda. Kes ini juga mengingatkan agar anggota masyarakat lebih prihatin terhadap pusat jagaan kanak-kanak yang ada di kawasan mereka. Langkah tersebut penting untuk memastikan hak kanak-kanak dilindungi dan mengelakkan mereka daripada menjadi mangsa penderaan.",
+        passage: "Petikan Bahagian C (Amalan Gaya Hidup Sihat):\nAmalan gaya hidup sihat amat penting bagi menjamin kesejahteraan fizikal dan mental seseorang. Pemakanan seimbang, senaman berkala, rehat yang mencukupi serta pengurusan stres yang berkesan merupakan antara tunjang gaya hidup sihat. Kesedaran tentang kepentingan amalan ini perlu dipupuk sejak kecil agar menjadi budaya dalam kehidupan seharian.",
         partBC: [
-          { q: "31. Nyatakan dua alat pertuturan pasif. [2m]", skema: "Bibir atas [1m]; Gigi [1m]; Gusi [1m]; Lelangit keras [1m]; Lelangit lembut [1m]; Anak tekak [1m]. (Terima 2 jawapan teratas)" },
-          { q: "32. (a) Huraikan cara penghasilan bunyi vokal belakang separuh sempit. [4m]\n(b) Berikan satu contoh perkataan yang mengandungi vokal depan separuh sempit. [1m]", skema: "(a) Terima mana-mana 4: udara dari paru-paru keluar melalui rongga mulut tanpa sekatan [1m]; belakang lidah dinaikkan ke arah lelangit lembut tetapi tidak setinggi vokal [u] [1m]; lelangit lembut dan anak tekak dinaikkan untuk menutup rongga hidung [1m]; bibir dalam keadaan bundar [1m]; pita suara bergetar [1m].\n(b) Contoh: ekor, elak, enak, leher, petak, sembang, boleh, bela, sate [1m]." },
-          { q: "33. I: [f] | II: [dʒ]\n(a) Apakah nama konsonan bagi (i) I dan (ii) II di atas? [2m]\n(b) Jelaskan cara penghasilan bunyi II. [2m]", skema: "(a)(i) Konsonan geseran bibir-gigi tak bersuara [1m]\n(a)(ii) Konsonan letusan lelangit keras bersuara [1m]\n(b) Terima mana-mana 2: depan lidah dirapatkan pada lelangit keras untuk menyekat udara [1m]; lelangit lembut dan anak tekak dinaikkan untuk menutup rongga hidung [1m]; udara dari paru-paru keluar melalui rongga mulut mengalami sekatan pada lelangit keras kemudian dilepaskan secara perlahan-lahan [1m]; pita suara bergetar [1m]." },
-          { q: "34. (a) Transkripsikan frasa 'panduan pekerjaan' dengan IPA. [2m]\n(b) Betulkan kesalahan transkripsi fonetik bagi frasa [ran.tai.an mã.ka.nãn a.kan tər.jə.jas]. [2m]", skema: "(a) [pan.du.wan [1m] pə.kər.dʒa.ʔan [1m]]\n(b) [ran.ta.jan [1m] mã.ka.nãn a.kan tər.dʒə.dʒas [1m]]" },
-          { q: "35. Tulis lambang fonetik yang mewakili bunyi digraf berdasarkan perkataan (i) Telinga [1m] dan (ii) Khasiat [1m].", skema: "(i) [ŋ] [1m]\n(ii) [x] [1m]" },
-          { q: "36. Jelaskan konsep fonemik. [2m]", skema: "Fonemik ialah bidang kajian linguistik tentang fonem [1m]; analisis sistem bunyi sesuatu bahasa secara sinkronik untuk menghasilkan sistem tulisan [1m]." },
-          { q: "37. Dasar sebutan baku terdiri daripada: (i) ... [1m] (ii) ... [1m]", skema: "Terima mana-mana 2: Sebutan huruf [1m]; Sebutan kata [1m]; Intonasi [1m]." },
-          { q: "38. Tuliskan struktur suku kata bagi: I. puas [1m] | II. kenyang [1m] | III. keistimewaan [1m]", skema: "I. KV+KVK [1m]\nII. KV+KVK [1m]\nIII. KV+KVK+KV+KV+KV+KVK [1m]" },
-          { q: "39. /tujuan/ → [tu.dʒu.wan], /larian/ → [la.ri.jan], mengarang\n(a) Nyatakan proses fonologi yang berlaku pada tujuan/larian. [1m]\n(b) Nyatakan dua proses perubahan yang berlaku pada 'mengarang'. [2m]\n(c) Apakah syarat lingkungan bagi perkataan 'keindahan'? [2m]", skema: "(a) Proses penyisipan [1m]\n(b)(i) Penyengauan [1m] | (b)(ii) Asimilasi nasal [1m]\n(c) Di antara dua vokal di sempadan awalan [1m] / vokal tengah [ə] diikuti oleh vokal depan sempit [i] di sempadan awalan [1m]." },
-          { q: "40. (a) Tulis semula dengan tanda baca betul: Saya akan ke Johor pada minggu hadapan kata Amni kepada rakannya. [2m]\n(b) Betulkan kesalahan ejaan: Anis gembira kerana keputusan peperiksaan STPMnya sangat cemerlang. [1m]", skema: "(a) \"Saya akan ke Johor pada minggu hadapan,\" kata Amni kepada rakannya. [2m]\n(b) Anis gembira kerana keputusan peperiksaan STPM-nya sangat cemerlang. [1m]" },
-          { q: "41. (Bahagian C) Jelaskan maksud frasa '...menimbulkan kebimbangan dalam kalangan masyarakat...' (baris 1 hingga 2). [2m]", skema: "Menyebabkan / mengakibatkan / mencetuskan kerisauan / kegusaran / keresahan / ketakutan [1m] dalam kalangan orang ramai / komuniti / orang awam / penduduk / khalayak [1m]." },
-          { q: "42. (Bahagian C) Nyatakan tindakan yang telah diambil terhadap kes penderaan kanak-kanak di pusat jagaan tersebut. [5m]", skema: "(a) KPWKM mengarahkan pusat jagaan tersebut ditutup serta-merta [1m].\n(b) Pemeriksaan mengejut dilakukan oleh pegawai JKM Daerah Hulu Langat bersama pihak polis [1m].\n(c) Kesemua 18 orang kanak-kanak diselamatkan [1m].\n(d) Dibawa ke Hospital Kajang untuk pemeriksaan kesihatan [1m].\n(e) Dipindahkan ke Pejabat Kebajikan Masyarakat Daerah Hulu Langat untuk proses saringan awal [1m].\n(f) Dua orang penjaga pusat jagaan dipanggil untuk memberikan keterangan lanjut [1m]." },
-          { q: "43. (Bahagian C) Apakah langkah yang perlu diambil untuk memastikan kes penderaan di pusat jagaan kanak-kanak dapat dielakkan? [4m]", skema: "(a) Pihak berkuasa perlu melaksanakan pemantauan / pengawasan secara berkala terhadap pusat jagaan [1m].\n(b) Pemeriksaan yang lebih ketat [1m].\n(c) Memastikan sistem pengawasan yang lebih baik [1m].\n(d) Latihan dan kelayakan yang dimiliki oleh pengasuh yang menjaga mereka [1m]." },
-          { q: "44. (Bahagian C) Jelaskan dua mesej yang ingin disampaikan oleh penulis. [4m]", skema: "(a) Lebih banyak usaha perlu dilakukan oleh pihak berkenaan [1m] untuk memastikan pusat jagaan kanak-kanak mematuhi piawaian keselamatan yang ketat [1m] demi kesejahteraan generasi muda.\n(b) Kes ini juga mengingatkan agar anggota masyarakat lebih prihatin terhadap pusat jagaan kanak-kanak [1m] yang ada di kawasan mereka untuk memastikan hak kanak-kanak dilindungi dan mengelakkan mereka daripada menjadi mangsa penderaan [1m]." },
-          { q: "45. (Bahagian C - Ulasan <= 200 patah perkataan) \"Langkah tersebut penting untuk memastikan hak kanak-kanak dilindungi dan mengelakkan mereka daripada menjadi mangsa penderaan.\" (baris 33-35)\nJelaskan kesan penderaan terhadap kanak-kanak. [25m]", skema: "4 Isi (4 x 5m = 20m: IU 2m + HIU 1m + C 1m + HC 1m) + Bahasa (5m):\n- Kesihatan fizikal terjejas (lebam, luka, patah tulang, kecacatan)\n- Kesihatan emosi/mental terganggu (takut, tertekan, menangis, sukar kawal emosi)\n- Keyakinan diri/harga diri terhakis (rendah diri, menyendiri, pasif)\n- Hubungan persekitaran terjejas (agresif, memberontak, konflik)\n- Prestasi akademik merosot (sukar tumpuan, tidak siap kerja sekolah)\n- Masalah sosial meningkat (vandalisme, penyalahgunaan dadah)" }
+          { q: "31. (a) Bezakan konsonan asli dengan konsonan pinjaman. [2m]\n(b) Berikan dua contoh konsonan pinjaman. [2m]", skema: "(a) Konsonan asli ialah konsonan yang sedia ada dalam sistem bunyi bahasa Melayu asli, manakala konsonan pinjaman ialah konsonan yang diserap daripada bahasa asing seperti bahasa Arab dan bahasa Inggeris. [2m]\n(b) Contoh: [f], [v], [z], [ʃ], [x], [ɣ] (mana-mana dua). [2m]" },
+          { q: "32. (a) Transkripsikan perkataan 'bersiar-siar' dengan IPA. [1m]\n(b) Nyatakan struktur suku kata bagi perkataan 'pendidikan'. [2m]", skema: "(a) [bər.si.jar.si.jar] [1m]\n(b) KV + KV + KV + KV + KVK [2m]" },
+          { q: "33. (Bahagian C) Nyatakan empat amalan gaya hidup sihat berdasarkan petikan dan jelaskan kepentingannya. [5m]", skema: "Empat amalan: pemakanan seimbang, senaman berkala, rehat yang mencukupi, pengurusan stres yang berkesan. Kepentingan: menjamin kesejahteraan fizikal dan mental serta menjadi budaya kehidupan seharian. [5m]" },
+          { q: "34. (Bahagian C - Ulasan <= 200 patah perkataan) Ulas peranan institusi keluarga dalam memupuk gaya hidup sihat. [25m]", skema: "Isi utama + huraian + contoh + kesan/harapan (<= 200 patah perkataan): menyediakan makanan berkhasiat, beriadah bersama-sama, menjadi teladan, memantau masa skrin dan tidur anak-anak." }
         ]
-       }
+      }
     };
 
-    let activeTab = "a";
-    let activeSetKey = null;
-    let userAnswers = {};
-    let bcAnswers = {};
-    let submitted = false;
+    const setTitles = {
+      set1: "Set 1 — Percubaan STPM 910/1 (SMK Tinggi Bukit Mertajam)",
+      set2: "Set 2 — Percubaan STPM 910/1 (SMK Three Rivers, Mukah)",
+      set3: "Set 3 — Percubaan STPM 910/1 (SMK Balai Ringin)",
+      set4: "Set 4 — Percubaan STPM 910/1 (Percubaan Negeri Sarawak)",
+      set5: "Set 5 — Percubaan STPM 910/1 (Percubaan Negeri Perlis)",
+      set6: "Set 6 — Percubaan STPM 910/1 (Percubaan Daerah Muar, Johor)",
+      set7: "Set 7 — Percubaan STPM 910/1 (Prapentaksiran1 KTE Pontian, Johor)",
+      set8: "Set 8 — Percubaan STPM 910/1 (Percubaan Negeri Kelantan)",
+      set9: "Set 9 — Percubaan STPM 910/1 (Percubaan Negeri Pahang)",
+      set10: "Set 10 — Percubaan STPM 910/1 (Percubaan Negeri Kelantan)",
+      set11: "Set 11 — Percubaan STPM 910/1 (Persatuan Guru Bahasa Melayu Tingkatan 6 Waris Negeri Sembilan)",
+      set12: "Set 12 — Percubaan STPM 910/1 (Percubaan Negeri Terengganu)",
+      set13: "Set 13 — Percubaan STPM 910/1 (Percubaan Negeri Pahang)",
+      set14: "Set 14 — Percubaan STPM 910/1 (Percubaan Negeri Kedah)"
+    };
+
+    const yearSetsMap = {
+      2026: ["set1", "set2", "set3", "set4", "set5", "set6", "set7", "set8", "set9"],
+      2027: ["set10", "set11", "set12", "set13", "set14"]
+    };
+
+    const STORAGE_KEY_STATE = "stpm9101_portal_state_v1";
+    const STORAGE_KEY_NAME = "stpm9101_student_name_v1";
+
+    // Keadaan dalaman memori (diselaraskan dengan localStorage jika tersedia)
+    let memoryStudentName = "";
+    let memoryState = {
+      year: "",
+      setKey: "",
+      tab: "a",
+      answersA: {},
+      submittedA: {},
+      answersBC: {},
+      skemaOpen: {}
+    };
+
+    function safeStorageGet(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function safeStorageSet(key, val) {
+      try {
+        window.localStorage.setItem(key, val);
+      } catch (err) {
+        // Mengabaikan ralat penyimpanan secara selamat dalam persekitaran terhad
+      }
+    }
+
+    function loadPersistedState() {
+      const savedName = safeStorageGet(STORAGE_KEY_NAME);
+      if (typeof savedName === "string") {
+        memoryStudentName = savedName;
+      }
+
+      const raw = safeStorageGet(STORAGE_KEY_STATE);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            memoryState = {
+              year: parsed.year || "",
+              setKey: parsed.setKey && allSets[parsed.setKey] ? parsed.setKey : "",
+              tab: ["a", "b", "c"].includes(parsed.tab) ? parsed.tab : "a",
+              answersA: parsed.answersA && typeof parsed.answersA === "object" ? parsed.answersA : {},
+              submittedA: parsed.submittedA && typeof parsed.submittedA === "object" ? parsed.submittedA : {},
+              answersBC: parsed.answersBC && typeof parsed.answersBC === "object" ? parsed.answersBC : {},
+              skemaOpen: parsed.skemaOpen && typeof parsed.skemaOpen === "object" ? parsed.skemaOpen : {}
+            };
+          }
+        } catch (err) {
+          // Kekalkan keadaan lalai sekiranya JSON tidak sah
+        }
+      }
+    }
+
+    function savePersistedState() {
+      safeStorageSet(STORAGE_KEY_STATE, JSON.stringify(memoryState));
+    }
+
+    function showToast(message, actions = []) {
+      const toast = document.getElementById("portal-toast");
+      const msgEl = document.getElementById("portal-toast-msg");
+      const actEl = document.getElementById("portal-toast-actions");
+      if (!toast || !msgEl || !actEl) return;
+
+      msgEl.textContent = message;
+      actEl.innerHTML = "";
+
+      actions.forEach((act) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = act.label;
+        btn.className = act.primary
+          ? "px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition cursor-pointer"
+          : "px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition cursor-pointer";
+        btn.onclick = () => {
+          hideToast();
+          if (typeof act.onClick === "function") act.onClick();
+        };
+        actEl.appendChild(btn);
+      });
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.textContent = "Tutup";
+      closeBtn.className = "px-2.5 py-1 rounded-lg text-cyan-200 hover:text-white text-xs font-semibold transition cursor-pointer";
+      closeBtn.onclick = hideToast;
+      actEl.appendChild(closeBtn);
+
+      toast.classList.remove("hidden");
+    }
+
+    function hideToast() {
+      const toast = document.getElementById("portal-toast");
+      if (toast) toast.classList.add("hidden");
+    }
 
     function startPractice() {
-      document.getElementById("welcome-screen").style.display = "none";
-      document.getElementById("app-shell").style.display = "block";
-      document.getElementById("year-selector").focus();
+      const welcome = document.getElementById("welcome-screen");
+      const shell = document.getElementById("app-shell");
+      if (welcome) welcome.style.display = "none";
+      if (shell) shell.style.display = "flex";
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function switchTab(tab) {
-      activeTab = tab;
-      document.getElementById("tab-a").classList.toggle("active", tab === "a");
-      document.getElementById("tab-b").classList.toggle("active", tab === "b");
-      document.getElementById("tab-c").classList.toggle("active", tab === "c");
-      renderCurrentView();
+    function returnToWelcome() {
+      closeMobileSidebar();
+      const welcome = document.getElementById("welcome-screen");
+      const shell = document.getElementById("app-shell");
+      if (shell) shell.style.display = "none";
+      if (welcome) welcome.style.display = "flex";
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function updateSetOptions() {
-      const year = document.getElementById("year-selector").value;
-      const selector = document.getElementById("set-selector");
-      selector.innerHTML = "";
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById("portal-sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      const btn = document.getElementById("mobile-drawer-btn");
+      if (!sidebar || !backdrop) return;
 
-      const placeholder = document.createElement("option");
-      placeholder.value = "";
-      placeholder.selected = true;
-
-      if (year === "2026") {
-        placeholder.textContent = "Pilih set kertas 2026";
-        selector.disabled = false;
-        selector.appendChild(placeholder);
-        [
-          ["set1", "Set 1 (2026): SMK Tinggi Bukit Mertajam"],
-          ["set2", "Set 2 (2026): SMK Three Rivers, Mukah"],
-          ["set3", "Set 3 (2026): SMK Balai Ringin"],
-          ["set4", "Set 4 (2026): Percubaan Negeri Sarawak"],
-          ["set5", "Set 5 (2026): Percubaan Negeri Perlis"],
-          ["set6", "Set 6 (2026): Percubaan Daerah Muar, Johor"],
-          ["set7", "Set 7 (2026): Prapentaksiran 1 KTE Pontian, Johor"],
-          ["set8", "Set 8 (2026): Percubaan Negeri Kelantan"]
-        ].forEach(([value, label]) => selector.add(new Option(label, value)));
-        selector.add(new Option("Set 9 (2026): Percubaan Negeri Pahang", "set9"));
-      } else if (year === "2027") {
-        placeholder.textContent = "Pilih set kertas 2027";
-        selector.disabled = false;
-        selector.appendChild(placeholder);
-        [
-          ["set10", "Percubaan Negeri Kelantan"],
-          ["set11", "Persatuan Guru Bahasa Melayu Tingkatan 6 Waris Negeri Sembilan"],
-          ["set12", "Percubaan Negeri Terengganu"],
-          ["set13", "Percubaan Negeri Pahang"],
-          ["set14","Percubaan Negeri Kedah"]
-        ].forEach(([value, label]) => selector.add(new Option(label, value)));
+      const isClosed = sidebar.classList.contains("-translate-x-full");
+      if (isClosed) {
+        sidebar.classList.remove("-translate-x-full");
+        backdrop.classList.remove("hidden");
+        if (btn) btn.setAttribute("aria-expanded", "true");
       } else {
-        placeholder.textContent = "Pilih tahun dahulu";
-        selector.appendChild(placeholder);
-        selector.disabled = true;
+        closeMobileSidebar();
       }
-
-      renderCurrentView();
     }
 
-    function renderCurrentView() {
-      const year = document.getElementById("year-selector").value;
-      const setKey = document.getElementById("set-selector").value;
-      const hasSet = Boolean(setKey && allSets[setKey]);
-      const message = document.getElementById("selection-message");
+    function closeMobileSidebar() {
+      const sidebar = document.getElementById("portal-sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      const btn = document.getElementById("mobile-drawer-btn");
+      if (!sidebar || !backdrop) return;
 
-      if (setKey !== activeSetKey) {
-        activeSetKey = setKey || null;
-        userAnswers = {};
-        submitted = false;
-        document.getElementById("result-box").style.display = "none";
-        document.getElementById("submit-btn").style.display = "block";
+      sidebar.classList.add("-translate-x-full");
+      backdrop.classList.add("hidden");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+
+    function getStudentDisplayName() {
+      const cleaned = (memoryStudentName || "").trim();
+      return cleaned.length > 0 ? cleaned : "Pelajar";
+    }
+
+    function handleStudentNameInput() {
+      const input = document.getElementById("student-name");
+      memoryStudentName = input ? input.value : "";
+      safeStorageSet(STORAGE_KEY_NAME, memoryStudentName);
+      updateStudentHeaderBadge();
+
+      const setKey = getSelectedSetKey();
+      if (setKey && memoryState.submittedA[setKey]) {
+        const data = allSets[setKey];
+        const answers = memoryState.answersA[setKey] || {};
+        let score = 0;
+        let answeredCount = 0;
+        data.partA.forEach((item, idx) => {
+          if (answers[idx] !== undefined) {
+            answeredCount++;
+            if (answers[idx] === item.ans) score++;
+          }
+        });
+        renderResultSummary(score, data.partA.length, answeredCount);
+      }
+    }
+
+    function updateStudentHeaderBadge() {
+      const span = document.getElementById("topbar-student-name");
+      if (span) {
+        span.textContent = getStudentDisplayName();
+      }
+    }
+
+    function getSelectedYear() {
+      const el = document.getElementById("year-selector");
+      return el ? el.value : "";
+    }
+
+    function getSelectedSetKey() {
+      const el = document.getElementById("set-selector");
+      return el ? el.value : "";
+    }
+
+    function updateSetOptions(preferredSetKey = "") {
+      const year = getSelectedYear();
+      const setSelector = document.getElementById("set-selector");
+      const quickListWrap = document.getElementById("quick-set-list-wrap");
+      const quickList = document.getElementById("quick-set-list");
+      const msgBox = document.getElementById("selection-message");
+      const msgText = document.getElementById("selection-message-text");
+
+      memoryState.year = year;
+      savePersistedState();
+
+      if (!setSelector) return;
+
+      if (!year || !yearSetsMap[year]) {
+        setSelector.innerHTML = '<option value="" selected>Pilih tahun dahulu</option>';
+        setSelector.disabled = true;
+        setSelector.value = "";
+        if (quickListWrap) quickListWrap.classList.add("hidden");
+        if (quickList) quickList.innerHTML = "";
+        hideWorkspace();
+        if (msgBox) msgBox.classList.remove("hidden");
+        if (msgText) msgText.textContent = "Pilih tahun kertas untuk melihat set yang tersedia.";
+        updateTopbarStatus();
+        return;
       }
 
-      if (hasSet) {
-        message.style.display = "none";
+      const availableSets = yearSetsMap[year];
+      setSelector.disabled = false;
+      setSelector.innerHTML = '<option value="" selected>Pilih set kertas</option>';
+
+      availableSets.forEach((key) => {
+        const opt = document.createElement("option");
+        opt.value = key;
+        opt.textContent = setTitles[key] || key.toUpperCase();
+        setSelector.appendChild(opt);
+      });
+
+      if (quickListWrap && quickList) {
+        quickListWrap.classList.remove("hidden");
+        quickList.innerHTML = "";
+
+        availableSets.forEach((key) => {
+          const itemBtn = document.createElement("button");
+          itemBtn.type = "button";
+          const isCurrent = key === (preferredSetKey || getSelectedSetKey());
+          itemBtn.className = isCurrent
+            ? "w-full text-left px-3 py-2 rounded-xl bg-[#e8f3f6] border border-[#0f5c6e]/40 text-[#0b4452] text-xs font-bold transition cursor-pointer"
+            : "w-full text-left px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/70 text-slate-700 text-xs font-medium transition cursor-pointer";
+          itemBtn.textContent = setTitles[key] || key.toUpperCase();
+          itemBtn.onclick = () => {
+            setSelector.value = key;
+            onSetSelectorChange();
+            closeMobileSidebar();
+          };
+          quickList.appendChild(itemBtn);
+        });
+      }
+
+      if (preferredSetKey && availableSets.includes(preferredSetKey)) {
+        setSelector.value = preferredSetKey;
+        loadSet(preferredSetKey);
       } else {
-        message.style.display = "block";
-        if (year === "2027") message.textContent = "Pilih set kertas 2027 untuk memulakan latihan.";
-        else if (year === "2026") message.textContent = "Pilih set kertas 2026 untuk memulakan latihan.";
-        else message.textContent = "Pilih tahun kertas untuk melihat set yang tersedia.";
+        hideWorkspace();
+        if (msgBox) msgBox.classList.remove("hidden");
+        if (msgText) {
+          msgText.textContent = `Tahun ${year} dipilih (${availableSets.length} set tersedia). Sila pilih set kertas untuk mula menjawab.`;
+        }
+        updateTopbarStatus();
+      }
+    }
+
+    function onSetSelectorChange() {
+      const setKey = getSelectedSetKey();
+      memoryState.setKey = setKey;
+      savePersistedState();
+      updateSetOptions(setKey);
+      if (!setKey) return;
+      loadSet(setKey);
+    }
+
+    function hideWorkspace() {
+      const header = document.getElementById("active-workspace-header");
+      const viewA = document.getElementById("view-a");
+      const viewBC = document.getElementById("view-bc");
+      const paletteCard = document.getElementById("question-palette-card");
+      if (header) header.classList.add("hidden");
+      if (viewA) viewA.classList.add("hidden");
+      if (viewBC) viewBC.classList.add("hidden");
+      if (paletteCard) paletteCard.classList.add("hidden");
+    }
+
+    function loadSet(setKey) {
+      const data = allSets[setKey];
+      if (!data) return;
+
+      memoryState.setKey = setKey;
+      if (!memoryState.answersA[setKey]) memoryState.answersA[setKey] = {};
+      if (!memoryState.answersBC[setKey]) memoryState.answersBC[setKey] = {};
+      if (!memoryState.skemaOpen[setKey]) memoryState.skemaOpen[setKey] = {};
+      savePersistedState();
+
+      const msgBox = document.getElementById("selection-message");
+      const header = document.getElementById("active-workspace-header");
+      const yearBadge = document.getElementById("active-year-badge");
+      const heading = document.getElementById("selected-set-heading");
+      const paletteCard = document.getElementById("question-palette-card");
+
+      if (msgBox) msgBox.classList.add("hidden");
+      if (header) header.classList.remove("hidden");
+      if (paletteCard) paletteCard.classList.remove("hidden");
+
+      const year = getSelectedYear() || (yearSetsMap["2027"].includes(setKey) ? "2027" : "2026");
+      if (yearBadge) yearBadge.textContent = `TAHUN ${year}`;
+      if (heading) heading.textContent = setTitles[setKey] || setKey.toUpperCase();
+
+      renderPartA(setKey, data);
+
+      const activeTab = memoryState.tab || "a";
+      switchTab(activeTab, false);
+      updateQuestionPalette(setKey, data);
+      updateTopbarStatus();
+    }
+
+    function updateTopbarStatus() {
+      const statusEl = document.getElementById("topbar-status");
+      if (!statusEl) return;
+
+      const setKey = getSelectedSetKey();
+      const year = getSelectedYear();
+      if (!setKey || !allSets[setKey]) {
+        statusEl.textContent = year ? `Tahun ${year} • Pilih set kertas` : "Belum memilih set kertas";
+        return;
       }
 
-      const selectedHeading = document.getElementById("selected-set-heading");
-      const quizTabs = document.getElementById("quiz-tabs");
-      selectedHeading.style.display = hasSet ? "block" : "none";
-      quizTabs.style.display = hasSet ? "flex" : "none";
-      if (hasSet) {
-        const selectedOption = document.getElementById("set-selector").selectedOptions[0];
-        const sectionName = activeTab === "a"
+      const tabLabel =
+        memoryState.tab === "a"
           ? "Bahagian A (Objektif)"
-          : activeTab === "b" ? "Bahagian B (Latihan Kendiri)" : "Bahagian C (Latihan Kendiri)";
-        selectedHeading.textContent = `${selectedOption.textContent} — ${sectionName}`;
-      }
+          : memoryState.tab === "b"
+            ? "Bahagian B (Latihan Kendiri)"
+            : "Bahagian C (Latihan Kendiri)";
 
-      document.getElementById("view-a").style.display = hasSet && activeTab === "a" ? "block" : "none";
-      document.getElementById("view-bc").style.display = hasSet && activeTab !== "a" ? "block" : "none";
-      if (!hasSet) return;
-
-      if (activeTab === "a") renderPartA();
-      else renderPartBC();
+      statusEl.textContent = `${setTitles[setKey] || setKey.toUpperCase()} • ${tabLabel}`;
     }
 
-    function renderPartA() {
-      const setKey = document.getElementById("set-selector").value;
-      const questions = allSets[setKey].partA;
-      document.getElementById("result-box").style.display = submitted ? "block" : "none";
-      document.getElementById("submit-btn").style.display = submitted ? "none" : "block";
+    function switchTab(tab, shouldScroll = false) {
+      const setKey = getSelectedSetKey();
+      if (!setKey || !allSets[setKey]) return;
 
+      memoryState.tab = tab;
+      savePersistedState();
+
+      const tabs = {
+        a: document.getElementById("tab-a"),
+        b: document.getElementById("tab-b"),
+        c: document.getElementById("tab-c")
+      };
+
+      Object.entries(tabs).forEach(([key, btn]) => {
+        if (!btn) return;
+        const isActive = key === tab;
+        btn.setAttribute("aria-current", isActive ? "page" : "false");
+        btn.className = isActive
+          ? "tab-btn py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-center transition cursor-pointer bg-[#0f5c6e] text-white shadow-sm"
+          : "tab-btn py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-center transition cursor-pointer text-slate-600 hover:bg-white/80 hover:text-slate-900";
+      });
+
+      const viewA = document.getElementById("view-a");
+      const viewBC = document.getElementById("view-bc");
+      const subtitle = document.getElementById("active-section-subtitle");
+      const btnJumpUnanswered = document.getElementById("btn-jump-unanswered");
+      const btnToggleAllSkema = document.getElementById("btn-toggle-all-skema");
+
+      if (tab === "a") {
+        if (viewA) viewA.classList.remove("hidden");
+        if (viewBC) viewBC.classList.add("hidden");
+        if (subtitle) subtitle.textContent = "Bahagian A (Objektif) — Pilih satu jawapan terbaik bagi setiap soalan dan klik Hantar Jawapan Bahagian A.";
+        if (btnJumpUnanswered) btnJumpUnanswered.classList.remove("hidden");
+        if (btnToggleAllSkema) btnToggleAllSkema.classList.add("hidden");
+      } else {
+        if (viewA) viewA.classList.add("hidden");
+        if (viewBC) viewBC.classList.remove("hidden");
+        if (btnJumpUnanswered) btnJumpUnanswered.classList.add("hidden");
+        if (btnToggleAllSkema) btnToggleAllSkema.classList.remove("hidden");
+
+        if (subtitle) {
+          subtitle.textContent =
+            tab === "b"
+              ? "Bahagian B (Latihan Kendiri) — Catat jawapan anda pada ruang disediakan dan semak skema jawapan."
+              : "Bahagian C (Latihan Kendiri) — Baca petikan dengan teliti, jawab soalan pemahaman serta ulasan, dan semak skema jawapan.";
+        }
+        renderPartBC(setKey, allSets[setKey], tab);
+      }
+
+      updateTopbarStatus();
+
+      if (shouldScroll) {
+        const header = document.getElementById("active-workspace-header");
+        if (header) {
+          header.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+
+    function renderPartA(setKey, data) {
       const container = document.getElementById("quiz-container");
+      const resultBox = document.getElementById("result-box");
+      if (!container) return;
+
       container.innerHTML = "";
+      if (resultBox) resultBox.classList.add("hidden");
 
-      questions.forEach((item, qIdx) => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.id = `card-${qIdx}`;
+      const savedAnswers = memoryState.answersA[setKey] || {};
+      const isSubmitted = Boolean(memoryState.submittedA[setKey]);
+      const letters = ["A", "B", "C", "D"];
 
-        const title = document.createElement("div");
-        title.className = "q-title";
-        title.textContent = item.q;
-        card.appendChild(title);
+      data.partA.forEach((item, idx) => {
+        const card = document.createElement("article");
+        card.id = `q-card-a-${idx}`;
+        card.className = "bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-[0_8px_24px_rgba(19,41,54,0.04)] transition";
+
+        const qHeader = document.createElement("div");
+        qHeader.className = "flex items-start justify-between gap-3 mb-4";
+
+        const qText = document.createElement("div");
+        qText.className = "q-text font-semibold text-[#132936] text-sm sm:text-base flex-1";
+        qText.textContent = item.q;
+
+        const statusBadge = document.createElement("span");
+        statusBadge.id = `q-badge-a-${idx}`;
+        statusBadge.className = "text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 bg-slate-100 text-slate-500";
+        statusBadge.textContent = savedAnswers[idx] !== undefined ? "Dijawab" : "Belum dijawab";
+
+        qHeader.appendChild(qText);
+        qHeader.appendChild(statusBadge);
+        card.appendChild(qHeader);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "space-y-2.5";
 
         item.opts.forEach((optText, oIdx) => {
-          const btn = document.createElement("button");
-          btn.className = "opt-btn";
-          btn.textContent = optText;
-          btn.onclick = () => selectOption(qIdx, oIdx);
-          if (submitted) {
-            btn.disabled = true;
-            if (oIdx === item.ans) btn.classList.add("correct");
-            if (userAnswers[qIdx] === oIdx && oIdx !== item.ans) btn.classList.add("wrong");
-          } else if (userAnswers[qIdx] === oIdx) {
-            btn.classList.add("selected");
-          }
-          card.appendChild(btn);
+          const label = document.createElement("label");
+          label.htmlFor = `q${idx}_opt${oIdx}`;
+          const isSelected = savedAnswers[idx] === oIdx;
+
+          label.className = isSelected
+            ? "flex items-center gap-3.5 p-3.5 rounded-xl border border-[#0f5c6e] bg-[#e8f3f6]/80 text-[#0b4452] font-medium text-sm sm:text-[15px] cursor-pointer transition"
+            : "flex items-center gap-3.5 p-3.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-[#0f5c6e]/50 hover:bg-[#e8f3f6]/40 text-slate-700 text-sm sm:text-[15px] cursor-pointer transition";
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `q${idx}`;
+          radio.id = `q${idx}_opt${oIdx}`;
+          radio.value = oIdx;
+          radio.checked = isSelected;
+          radio.className = "sr-only";
+
+          radio.onchange = () => {
+            if (!memoryState.answersA[setKey]) memoryState.answersA[setKey] = {};
+            memoryState.answersA[setKey][idx] = oIdx;
+            savePersistedState();
+            updateOptionStylesForQuestion(setKey, idx, data.partA[idx]);
+            updateQuestionPalette(setKey, data);
+          };
+
+          const letterPill = document.createElement("span");
+          letterPill.className = isSelected
+            ? "w-7 h-7 rounded-lg bg-[#0f5c6e] text-white text-xs font-extrabold flex items-center justify-center shrink-0 transition"
+            : "w-7 h-7 rounded-lg bg-slate-100 border border-slate-300/80 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0 transition";
+          letterPill.textContent = letters[oIdx] || String(oIdx + 1);
+
+          const textSpan = document.createElement("span");
+          textSpan.className = "flex-1 leading-relaxed";
+          textSpan.textContent = optText;
+
+          label.appendChild(radio);
+          label.appendChild(letterPill);
+          label.appendChild(textSpan);
+          optsWrap.appendChild(label);
         });
+
+        card.appendChild(optsWrap);
         container.appendChild(card);
+      });
+
+      if (isSubmitted) {
+        applyGradingVisuals(setKey, data, false);
+      }
+    }
+
+    function updateOptionStylesForQuestion(setKey, qIdx, qItem) {
+      const savedAnswers = memoryState.answersA[setKey] || {};
+      const selectedVal = savedAnswers[qIdx];
+      const letters = ["A", "B", "C", "D"];
+      const badge = document.getElementById(`q-badge-a-${qIdx}`);
+
+      if (badge) {
+        badge.textContent = selectedVal !== undefined ? "Dijawab" : "Belum dijawab";
+        badge.className = selectedVal !== undefined
+          ? "text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 bg-[#e8f3f6] text-[#0f5c6e]"
+          : "text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 bg-slate-100 text-slate-500";
+      }
+
+      qItem.opts.forEach((_, oIdx) => {
+        const radio = document.getElementById(`q${qIdx}_opt${oIdx}`);
+        if (!radio) return;
+        const label = radio.parentElement;
+        const pill = label ? label.querySelector("span") : null;
+        const isSelected = selectedVal === oIdx;
+
+        if (label) {
+          label.className = isSelected
+            ? "flex items-center gap-3.5 p-3.5 rounded-xl border border-[#0f5c6e] bg-[#e8f3f6]/80 text-[#0b4452] font-medium text-sm sm:text-[15px] cursor-pointer transition"
+            : "flex items-center gap-3.5 p-3.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-[#0f5c6e]/50 hover:bg-[#e8f3f6]/40 text-slate-700 text-sm sm:text-[15px] cursor-pointer transition";
+        }
+
+        if (pill) {
+          pill.className = isSelected
+            ? "w-7 h-7 rounded-lg bg-[#0f5c6e] text-white text-xs font-extrabold flex items-center justify-center shrink-0 transition"
+            : "w-7 h-7 rounded-lg bg-slate-100 border border-slate-300/80 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0 transition";
+          pill.textContent = letters[oIdx] || String(oIdx + 1);
+        }
       });
     }
 
-    function selectOption(qIdx, oIdx) {
-      if (submitted) return;
-      userAnswers[qIdx] = oIdx;
-      const buttons = document.getElementById(`card-${qIdx}`).querySelectorAll(".opt-btn");
-      buttons.forEach((btn, idx) => btn.classList.toggle("selected", idx === oIdx));
+    function applyGradingVisuals(setKey, data, scrollToResult = true) {
+      const answers = memoryState.answersA[setKey] || {};
+      let score = 0;
+      let answeredCount = 0;
+
+      data.partA.forEach((item, idx) => {
+        const userAns = answers[idx];
+        const card = document.getElementById(`q-card-a-${idx}`);
+        const badge = document.getElementById(`q-badge-a-${idx}`);
+        if (userAns !== undefined) answeredCount++;
+
+        const isCorrect = userAns !== undefined && userAns === item.ans;
+        if (isCorrect) score++;
+
+        if (card) {
+          card.classList.remove("border-slate-200/90", "border-emerald-500", "border-rose-500", "bg-emerald-50/20", "bg-rose-50/20");
+          if (userAns === undefined) {
+            card.classList.add("border-amber-300");
+          } else if (isCorrect) {
+            card.classList.add("border-emerald-500");
+          } else {
+            card.classList.add("border-rose-500");
+          }
+        }
+
+        if (badge) {
+          if (userAns === undefined) {
+            badge.textContent = "Tidak dijawab";
+            badge.className = "text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 bg-amber-100 text-amber-800";
+          } else if (isCorrect) {
+            badge.textContent = "Betul";
+            badge.className = "text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 bg-[#dcfce7] text-[#15803d]";
+          } else {
+            badge.textContent = "Salah";
+            badge.className = "text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 bg-[#fee2e2] text-[#b91c1c]";
+          }
+        }
+
+        item.opts.forEach((_, oIdx) => {
+          const radio = document.getElementById(`q${idx}_opt${oIdx}`);
+          if (!radio) return;
+          const label = radio.parentElement;
+          const pill = label ? label.querySelector("span") : null;
+
+          if (label) {
+            label.classList.remove(
+              "border-[#0f5c6e]", "bg-[#e8f3f6]/80", "text-[#0b4452]", "font-medium",
+              "border-slate-200", "bg-[#fbfdfd]", "text-slate-700",
+              "border-emerald-600", "bg-emerald-50", "text-emerald-950", "font-semibold",
+              "border-rose-600", "bg-rose-50", "text-rose-950"
+            );
+
+            if (oIdx === item.ans) {
+              label.classList.add("border-emerald-600", "bg-emerald-50", "text-emerald-950", "font-semibold");
+              if (pill) {
+                pill.className = "w-7 h-7 rounded-lg bg-[#15803d] text-white text-xs font-extrabold flex items-center justify-center shrink-0";
+              }
+            } else if (userAns === oIdx) {
+              label.classList.add("border-rose-600", "bg-rose-50", "text-rose-950", "font-semibold");
+              if (pill) {
+                pill.className = "w-7 h-7 rounded-lg bg-[#b91c1c] text-white text-xs font-extrabold flex items-center justify-center shrink-0";
+              }
+            } else {
+              label.classList.add("border-slate-200", "bg-[#fbfdfd]", "text-slate-600");
+              if (pill) {
+                pill.className = "w-7 h-7 rounded-lg bg-slate-100 border border-slate-300/80 text-slate-500 text-xs font-bold flex items-center justify-center shrink-0";
+              }
+            }
+          }
+        });
+      });
+
+      renderResultSummary(score, data.partA.length, answeredCount);
+      updateQuestionPalette(setKey, data);
+
+      const box = document.getElementById("result-box");
+      if (box) {
+        box.classList.remove("hidden");
+        if (scrollToResult) {
+          box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+    }
+
+    function renderResultSummary(score, total, answeredCount) {
+      const percentage = total > 0 ? ((score / total) * 100).toFixed(1) : "0.0";
+      const displayName = getStudentDisplayName();
+
+      const scoreText = document.getElementById("score-text");
+      const studentSummary = document.getElementById("student-summary");
+      const answeredBreakdown = document.getElementById("answered-breakdown");
+
+      if (scoreText) scoreText.textContent = `Markah: ${score} / ${total} (${percentage}%)`;
+      if (studentSummary) studentSummary.textContent = `Calon: ${displayName}`;
+      if (answeredBreakdown) answeredBreakdown.textContent = `Bilangan soalan dijawab: ${answeredCount} daripada ${total} soalan.`;
     }
 
     function submitQuiz() {
-      const setKey = document.getElementById("set-selector").value;
-      const questions = allSets[setKey].partA;
-      const name = document.getElementById("student-name").value.trim() || "Pelajar";
-      submitted = true;
-      let score = 0;
+      const setKey = getSelectedSetKey();
+      if (!setKey || !allSets[setKey]) return;
 
-      questions.forEach((item, qIdx) => {
-        const buttons = document.getElementById(`card-${qIdx}`).querySelectorAll(".opt-btn");
-        buttons.forEach((btn, oIdx) => {
-          btn.disabled = true;
-          btn.classList.remove("selected");
-          if (oIdx === item.ans) btn.classList.add("correct");
-          if (userAnswers[qIdx] === oIdx && oIdx !== item.ans) btn.classList.add("wrong");
-        });
-        if (userAnswers[qIdx] === item.ans) score++;
-      });
+      const data = allSets[setKey];
+      const answers = memoryState.answersA[setKey] || {};
+      const answeredCount = Object.keys(answers).length;
 
-      const percent = Math.round((score / questions.length) * 100);
-      document.getElementById("score-text").textContent = `Markah: ${score} / ${questions.length} (${percent}%)`;
-      document.getElementById("student-summary").textContent = `Tahniah ${name}! Semak jawapan berwarna hijau untuk pembetulan.`;
-      document.getElementById("result-box").style.display = "block";
-      document.getElementById("submit-btn").style.display = "none";
-      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+      if (answeredCount < data.partA.length) {
+        const baki = data.partA.length - answeredCount;
+        showToast(
+          `Masih ada ${baki} soalan Bahagian A belum dijawab. Anda tetap boleh menghantar jawapan sekarang.`,
+          [
+            {
+              label: "Hantar Sekarang",
+              primary: true,
+              onClick: () => finalizeSubmitPartA(setKey, data)
+            },
+            {
+              label: "Pergi ke Soalan Kosong",
+              primary: false,
+              onClick: () => jumpToNextUnanswered()
+            }
+          ]
+        );
+        return;
+      }
+
+      finalizeSubmitPartA(setKey, data);
     }
 
-    function renderPartBC() {
-      const setKey = document.getElementById("set-selector").value;
+    function finalizeSubmitPartA(setKey, data) {
+      memoryState.submittedA[setKey] = true;
+      savePersistedState();
+      applyGradingVisuals(setKey, data, true);
+    }
+
+    function resetPartA() {
+      const setKey = getSelectedSetKey();
+      if (!setKey || !allSets[setKey]) return;
+
+      memoryState.answersA[setKey] = {};
+      memoryState.submittedA[setKey] = false;
+      savePersistedState();
+
+      renderPartA(setKey, allSets[setKey]);
+      updateQuestionPalette(setKey, allSets[setKey]);
+      showToast("Jawapan dan markah Bahagian A telah dikosongkan untuk latihan semula.");
+    }
+
+    function updateQuestionPalette(setKey, data) {
+      const card = document.getElementById("question-palette-card");
+      const grid = document.getElementById("question-palette-grid");
+      const progText = document.getElementById("palette-progress-text");
+      const progBar = document.getElementById("palette-progress-bar");
+      const legendGraded = document.getElementById("legend-graded");
+
+      if (!card || !grid || !data || !Array.isArray(data.partA)) return;
+
+      card.classList.remove("hidden");
+      grid.innerHTML = "";
+
+      const total = data.partA.length;
+      const answers = memoryState.answersA[setKey] || {};
+      const isSubmitted = Boolean(memoryState.submittedA[setKey]);
+
+      let answeredCount = 0;
+      data.partA.forEach((item, idx) => {
+        if (answers[idx] !== undefined) answeredCount++;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = String(idx + 1);
+        btn.title = `Soalan ${idx + 1}`;
+
+        let cls = "h-8 rounded-lg text-xs font-bold transition cursor-pointer flex items-center justify-center ";
+        if (isSubmitted) {
+          const userAns = answers[idx];
+          if (userAns === undefined) {
+            cls += "bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200";
+          } else if (userAns === item.ans) {
+            cls += "bg-[#15803d] text-white hover:bg-emerald-800";
+          } else {
+            cls += "bg-[#b91c1c] text-white hover:bg-rose-800";
+          }
+        } else if (answers[idx] !== undefined) {
+          cls += "bg-[#0f5c6e] text-white hover:bg-[#0b4452]";
+        } else {
+          cls += "bg-slate-100 text-slate-700 border border-slate-200 hover:border-[#0f5c6e]/50 hover:bg-[#e8f3f6]";
+        }
+
+        btn.className = cls;
+        btn.onclick = () => {
+          closeMobileSidebar();
+          if (memoryState.tab !== "a") {
+            switchTab("a", false);
+          }
+          const targetCard = document.getElementById(`q-card-a-${idx}`);
+          if (targetCard) {
+            targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        };
+
+        grid.appendChild(btn);
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      if (progText) progText.textContent = `${answeredCount} / ${total} dijawab`;
+      if (progBar) progBar.style.width = `${pct}%`;
+
+      if (legendGraded) {
+        if (isSubmitted) {
+          legendGraded.classList.remove("hidden");
+          legendGraded.classList.add("inline-flex");
+        } else {
+          legendGraded.classList.add("hidden");
+          legendGraded.classList.remove("inline-flex");
+        }
+      }
+    }
+
+    function jumpToNextUnanswered() {
+      const setKey = getSelectedSetKey();
+      if (!setKey || !allSets[setKey]) return;
+
+      if (memoryState.tab !== "a") {
+        switchTab("a", false);
+      }
+
       const data = allSets[setKey];
+      const answers = memoryState.answersA[setKey] || {};
+      const nextIdx = data.partA.findIndex((_, idx) => answers[idx] === undefined);
+
+      if (nextIdx === -1) {
+        showToast("Semua soalan Bahagian A dalam set ini telah dijawab.");
+        return;
+      }
+
+      const card = document.getElementById(`q-card-a-${nextIdx}`);
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function isPartCQuestion(qText) {
+      const firstLine = (qText || "").split("\n")[0] || "";
+      return firstLine.includes("(Bahagian C)");
+    }
+
+    function isUlasanQuestion(qText) {
+      const firstLine = (qText || "").split("\n")[0] || "";
+      return firstLine.includes("<= 200 patah perkataan") || firstLine.toLowerCase().includes("ulasan");
+    }
+
+    function countWordsMalay(text) {
+      const trimmed = (text || "").trim();
+      if (!trimmed) return 0;
+      return trimmed.split(/\s+/).filter(Boolean).length;
+    }
+
+    function getFilteredQuestionsForTab(data, tab) {
+      const list = Array.isArray(data.partBC) ? data.partBC : [];
+      if (tab === "b") {
+        return list
+          .map((item, originalIdx) => ({ item, originalIdx }))
+          .filter(({ item }) => !isPartCQuestion(item.q));
+      }
+      if (tab === "c") {
+        return list
+          .map((item, originalIdx) => ({ item, originalIdx }))
+          .filter(({ item }) => isPartCQuestion(item.q));
+      }
+      return [];
+    }
+
+    function renderPartBC(setKey, data, tab) {
       const container = document.getElementById("bc-container");
+      if (!container) return;
+
       container.innerHTML = "";
 
-      if (activeTab === "c") {
-        const passageCard = document.createElement("div");
-        passageCard.className = "passage-box";
-        passageCard.textContent = data.passage;
+      if (!memoryState.answersBC[setKey]) memoryState.answersBC[setKey] = {};
+      if (!memoryState.skemaOpen[setKey]) memoryState.skemaOpen[setKey] = {};
+
+      if (tab === "c" && data.passage) {
+        const passageCard = document.createElement("article");
+        passageCard.className = "bg-white border-l-4 border-l-[#d97706] border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-[0_10px_28px_rgba(19,41,54,0.06)]";
+
+        const pHeader = document.createElement("div");
+        pHeader.className = "flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100";
+
+        const pTitle = document.createElement("h3");
+        pTitle.className = "font-display font-bold text-base sm:text-lg text-[#0b4452]";
+        pTitle.textContent = "Petikan Bahagian C";
+
+        const pMeta = document.createElement("span");
+        pMeta.className = "text-xs font-semibold px-3 py-1 rounded-full bg-[#fef6e7] text-[#b45309]";
+        pMeta.textContent = `${countWordsMalay(data.passage)} patah perkataan`;
+
+        pHeader.appendChild(pTitle);
+        pHeader.appendChild(pMeta);
+
+        const pBody = document.createElement("div");
+        pBody.className = "passage-text text-sm sm:text-base text-slate-800";
+        pBody.textContent = data.passage;
+
+        passageCard.appendChild(pHeader);
+        passageCard.appendChild(pBody);
         container.appendChild(passageCard);
       }
 
-      data.partBC.forEach((item, idx) => {
-        const isPartC = item.q.includes("(Bahagian C");
-        if ((activeTab === "c") !== isPartC) return;
+      const items = getFilteredQuestionsForTab(data, tab);
 
-        const card = document.createElement("div");
-        card.className = "card";
+      if (items.length === 0) {
+        const emptyCard = document.createElement("div");
+        emptyCard.className = "bg-white border border-slate-200/90 rounded-2xl p-6 text-sm text-slate-600";
+        emptyCard.textContent = "Tiada soalan untuk bahagian ini dalam set yang dipilih.";
+        container.appendChild(emptyCard);
+        return;
+      }
 
-        const title = document.createElement("div");
-        title.className = "q-title";
-        title.textContent = item.q;
-        card.appendChild(title);
+      items.forEach(({ item, originalIdx }) => {
+        const storageKey = `${setKey}_bc_${originalIdx}`;
+        const savedText = memoryState.answersBC[setKey][originalIdx] || "";
+        const isSkemaVisible = Boolean(memoryState.skemaOpen[setKey][originalIdx]);
+        const isUlasan = isUlasanQuestion(item.q);
 
-        const ta = document.createElement("textarea");
-        const answerKey = `${setKey}-${idx}`;
-        ta.placeholder = "Taip jawapan anda di sini untuk latihan kendiri...";
-        ta.value = bcAnswers[answerKey] || "";
-        ta.addEventListener("input", () => {
-          bcAnswers[answerKey] = ta.value;
-        });
-        card.appendChild(ta);
+        const card = document.createElement("article");
+        card.className = "bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-[0_8px_24px_rgba(19,41,54,0.04)] space-y-4";
 
-        const btn = document.createElement("button");
-        btn.className = "skema-btn";
-        btn.textContent = "Semak Skema Jawapan";
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text font-semibold text-[#132936] text-sm sm:text-base";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
 
-        const skemaBox = document.createElement("div");
-        skemaBox.className = "skema-box";
-        skemaBox.textContent = item.skema;
+        const textarea = document.createElement("textarea");
+        textarea.rows = isUlasan ? 9 : 4;
+        textarea.placeholder = isUlasan
+          ? "Tulis ulasan lengkap anda di sini (maksimum 200 patah perkataan)..."
+          : "Taip jawapan latihan kendiri anda di sini...";
+        textarea.value = savedText;
+        textarea.setAttribute("aria-label", `Jawapan untuk ${item.q.split("\n")[0]}`);
+        textarea.className = "w-full p-4 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-[#0f5c6e]/40 focus:outline-none focus:border-[#0f5c6e] focus:ring-4 focus:ring-[#0f5c6e]/10 text-sm sm:text-[15px] text-slate-800 leading-relaxed transition";
 
-        btn.onclick = () => {
-          skemaBox.style.display = skemaBox.style.display === "block" ? "none" : "block";
+        let wordCounterEl = null;
+        if (isUlasan) {
+          wordCounterEl = document.createElement("div");
+          wordCounterEl.className = "flex items-center justify-between text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80";
+          updateUlasanWordCounter(wordCounterEl, savedText);
+        }
+
+        textarea.oninput = () => {
+          if (!memoryState.answersBC[setKey]) memoryState.answersBC[setKey] = {};
+          memoryState.answersBC[setKey][originalIdx] = textarea.value;
+          savePersistedState();
+          if (wordCounterEl) {
+            updateUlasanWordCounter(wordCounterEl, textarea.value);
+          }
         };
 
-        card.appendChild(btn);
+        card.appendChild(textarea);
+        if (wordCounterEl) {
+          card.appendChild(wordCounterEl);
+        }
+
+        const skemaBox = document.createElement("div");
+        skemaBox.className = isSkemaVisible
+          ? "skema-text p-4 sm:p-5 rounded-xl bg-[#f2f9f6] border-l-4 border-l-[#15803d] border border-emerald-200/80 text-sm text-slate-800"
+          : "skema-text hidden p-4 sm:p-5 rounded-xl bg-[#f2f9f6] border-l-4 border-l-[#15803d] border border-emerald-200/80 text-sm text-slate-800";
+
+        const skemaHeading = document.createElement("div");
+        skemaHeading.className = "font-display font-bold text-xs uppercase tracking-wider text-[#15803d] mb-2";
+        skemaHeading.textContent = "Skema Jawapan Rujukan";
+
+        const skemaContent = document.createElement("div");
+        skemaContent.textContent = item.skema;
+
+        skemaBox.appendChild(skemaHeading);
+        skemaBox.appendChild(skemaContent);
+
+        const actionRow = document.createElement("div");
+        actionRow.className = "flex flex-wrap items-center justify-between gap-3 pt-1";
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.textContent = isSkemaVisible ? "Sembunyikan Skema Jawapan" : "Semak Skema Jawapan";
+        toggleBtn.className = isSkemaVisible
+          ? "px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition cursor-pointer"
+          : "px-4 py-2.5 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer";
+
+        toggleBtn.onclick = () => {
+          const currentOpen = Boolean(memoryState.skemaOpen[setKey][originalIdx]);
+          const nextOpen = !currentOpen;
+          if (!memoryState.skemaOpen[setKey]) memoryState.skemaOpen[setKey] = {};
+          memoryState.skemaOpen[setKey][originalIdx] = nextOpen;
+          savePersistedState();
+
+          if (nextOpen) {
+            skemaBox.classList.remove("hidden");
+            toggleBtn.textContent = "Sembunyikan Skema Jawapan";
+            toggleBtn.className = "px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition cursor-pointer";
+          } else {
+            skemaBox.classList.add("hidden");
+            toggleBtn.textContent = "Semak Skema Jawapan";
+            toggleBtn.className = "px-4 py-2.5 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer";
+          }
+        };
+
+        const clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.textContent = "Kosongkan Jawapan";
+        clearBtn.className = "px-3 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-700 hover:bg-rose-50 transition cursor-pointer";
+        clearBtn.onclick = () => {
+          textarea.value = "";
+          if (memoryState.answersBC[setKey]) {
+            delete memoryState.answersBC[setKey][originalIdx];
+          }
+          savePersistedState();
+          if (wordCounterEl) {
+            updateUlasanWordCounter(wordCounterEl, "");
+          }
+          showToast(`Ruang jawapan (${storageKey.replace("_bc_", " Soalan ")}) telah dikosongkan.`);
+        };
+
+        actionRow.appendChild(toggleBtn);
+        actionRow.appendChild(clearBtn);
+
+        card.appendChild(actionRow);
         card.appendChild(skemaBox);
         container.appendChild(card);
       });
     }
 
-    updateSetOptions();
+    function updateUlasanWordCounter(el, text) {
+      if (!el) return;
+      const wc = countWordsMalay(text);
+      const limit = 200;
+      const isOver = wc > limit;
+
+      el.innerHTML = "";
+      const leftSpan = document.createElement("span");
+      leftSpan.textContent = `Pembilang patah perkataan ulasan: ${wc} / ${limit} patah perkataan`;
+
+      const rightSpan = document.createElement("span");
+      if (isOver) {
+        el.className = "flex items-center justify-between text-xs font-bold px-3 py-2 rounded-xl bg-[#fee2e2] border border-rose-300 text-[#b91c1c]";
+        rightSpan.textContent = `Melebihi had (${wc - limit} patah perkataan)`;
+      } else {
+        el.className = "flex items-center justify-between text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-600";
+        rightSpan.textContent = `Baki: ${Math.max(0, limit - wc)} patah perkataan`;
+      }
+
+      el.appendChild(leftSpan);
+      el.appendChild(rightSpan);
+    }
+
+    function toggleAllSkema() {
+      const setKey = getSelectedSetKey();
+      if (!setKey || !allSets[setKey]) return;
+
+      const tab = memoryState.tab;
+      if (tab !== "b" && tab !== "c") return;
+
+      const items = getFilteredQuestionsForTab(allSets[setKey], tab);
+      if (items.length === 0) return;
+
+      if (!memoryState.skemaOpen[setKey]) memoryState.skemaOpen[setKey] = {};
+      const allCurrentlyOpen = items.every(({ originalIdx }) => Boolean(memoryState.skemaOpen[setKey][originalIdx]));
+      const targetState = !allCurrentlyOpen;
+
+      items.forEach(({ originalIdx }) => {
+        memoryState.skemaOpen[setKey][originalIdx] = targetState;
+      });
+
+      savePersistedState();
+      renderPartBC(setKey, allSets[setKey], tab);
+      showToast(targetState ? "Semua skema jawapan bagi bahagian ini telah dipaparkan." : "Semua skema jawapan bagi bahagian ini telah disembunyikan.");
+    }
+
+    function confirmOrResetAllProgress() {
+      showToast(
+        "Adakah anda pasti ingin menetapkan semula semua jawapan, markah dan pilihan set?",
+        [
+          {
+            label: "Ya, Set Semula",
+            primary: true,
+            onClick: () => {
+              memoryState = {
+                year: "",
+                setKey: "",
+                tab: "a",
+                answersA: {},
+                submittedA: {},
+                answersBC: {},
+                skemaOpen: {}
+              };
+              savePersistedState();
+
+              const yearSel = document.getElementById("year-selector");
+              if (yearSel) yearSel.value = "";
+              updateSetOptions("");
+              showToast("Semua kemajuan latihan telah ditetapkan semula.");
+            }
+          }
+        ]
+      );
+    }
+
+    function initPortal() {
+      loadPersistedState();
+
+      const nameInput = document.getElementById("student-name");
+      if (nameInput) {
+        nameInput.value = memoryStudentName;
+      }
+      updateStudentHeaderBadge();
+
+      const yearSel = document.getElementById("year-selector");
+      if (yearSel && memoryState.year && yearSetsMap[memoryState.year]) {
+        yearSel.value = memoryState.year;
+        updateSetOptions(memoryState.setKey || "");
+      } else {
+        updateSetOptions("");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", initPortal);
   </script>
 </body>
 </html>
